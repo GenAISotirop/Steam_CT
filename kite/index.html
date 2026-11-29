@@ -92,8 +92,8 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
   </div>
   <div class="card">
     <h3>Στοιχεία συμμετοχής</h3>
-    <p class="small"><b>Προσωπικός κωδικός</b> — ίδια φόρμουλα με τα ερωτηματολόγια PRE/POST: τα 2 πρώτα γράμματα του ονόματος της μητέρας + ημέρα γέννησης (π.χ. ΜΑ15). Με τον ίδιο κωδικό συνδέονται ανώνυμα οι απαντήσεις σας στα ερωτηματολόγια και στην προσομοίωση.</p>
-    <input type="text" id="jCode" maxlength="10" placeholder="π.χ. ΜΑ15" style="text-transform:uppercase">
+    <p class="small"><b>Προσωπικός κωδικός</b> — ο ίδιος με τα ερωτηματολόγια PRE/POST, με <b>λατινικούς</b> χαρακτήρες: το 1ο γράμμα της χώρας όπου κατοικείτε (G) · το 3ο γράμμα του μικρού σας ονόματος · το 1ο γράμμα του ονόματος της μητέρας σας · το 3ο γράμμα του ονόματος του πατέρα σας · την ημέρα γενεθλίων ενός συγγενικού σας προσώπου (1–31). Π.χ. <b>GMCJ10</b>. Με τον ίδιο κωδικό συνδέονται ανώνυμα οι απαντήσεις σας στα ερωτηματολόγια και στην προσομοίωση.</p>
+    <input type="text" id="jCode" maxlength="12" placeholder="π.χ. GMCJ10" style="text-transform:uppercase">
     <div class="grid2" style="margin-top:10px">
       <div><p class="small"><b>Ιδιότητα</b></p><select id="jRole"><option value="">— επιλέξτε —</option><option value="preservice">Φοιτητής/τρια (μελλοντικός/ή εκπαιδευτικός)</option><option value="inservice">Εν ενεργεία εκπαιδευτικός</option><option value="other">Άλλο</option></select></div>
       <div><p class="small"><b>Μορφή συμμετοχής</b></p><select id="jMode"><option value="">— επιλέξτε —</option><option value="inperson">Δια ζώσης</option><option value="online">Εξ αποστάσεως</option><option value="hybrid">Υβριδικά</option><option value="self">Μόνος/η (εκτός workshop)</option></select></div>
@@ -296,7 +296,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
   <div class="card" id="submitCard">
     <h3>Ολοκλήρωση</h3>
     <p class="small">Πατήστε όταν τελειώσετε, για να σταλεί η τελική εικόνα των απαντήσεών σας στην έρευνα. Μπορείτε να το πατήσετε ξανά αν αλλάξετε κάτι.</p>
-    <div class="row"><button class="btn acc" id="subBtn">Υποβολή για την έρευνα</button><button class="btn sec" id="jsonBtn">Λήψη αρχείου καταγραφής (.json)</button></div>
+    <div class="row"><button class="btn acc" id="subBtn">Υποβολή για την έρευνα</button><a class="btn" id="postBtn" target="_blank" rel="noopener" style="display:none;text-decoration:none">📝 POST ερωτηματολόγιο →</a><button class="btn sec" id="jsonBtn">Λήψη αρχείου καταγραφής (.json)</button></div>
     <div class="fb" id="subFb"></div>
   </div>
 </section>
@@ -603,7 +603,7 @@ document.getElementById('boardBtn').onclick=()=>{const fb=document.getElementByI
 (function(){const m=RES.meta;['code','role','mode','group','exp'].forEach(k=>{const el=document.getElementById('j'+k[0].toUpperCase()+k.slice(1));if(el&&m[k])el.value=m[k]})})();
 document.getElementById('jYes').onclick=()=>{const fb=document.getElementById('jFb');const cons=[...document.querySelectorAll('.cons')].every(c=>c.checked);
   const meta={code:document.getElementById('jCode').value.trim().toUpperCase(),role:document.getElementById('jRole').value,mode:document.getElementById('jMode').value,group:document.getElementById('jGroup').value.trim().toUpperCase(),exp:document.getElementById('jExp').value};
-  const miss=[];if(!cons)miss.push('τσεκάρετε και τις τρεις δηλώσεις');if(meta.code.length<3)miss.push('συμπληρώστε τον προσωπικό κωδικό');if(!meta.role)miss.push('επιλέξτε ιδιότητα');
+  const miss=[];if(!cons)miss.push('τσεκάρετε και τις τρεις δηλώσεις');if(meta.code.length<3)miss.push('συμπληρώστε τον προσωπικό κωδικό');if(/[\u0370-\u03FF\u1F00-\u1FFF]/.test(meta.code))miss.push('γράψτε τον κωδικό με λατινικούς χαρακτήρες, όπως στο ερωτηματολόγιο (π.χ. GMCJ10)');if(!meta.role)miss.push('επιλέξτε ιδιότητα');
   if(miss.length){fb.className='fb no';fb.textContent='Για να συμμετέχετε: '+miss.join(', ')+'.';return}
   RES.on=true;RES.decided=true;RES.meta=meta;store.set('res_on',true);store.set('res_decided',true);store.set('res_meta',meta);
   LOG('session_start',Object.assign({ua_mobile:/Mobi/.test(navigator.userAgent),lang:navigator.language,resumed_trials:S.trials.length},meta));
@@ -621,9 +621,10 @@ document.getElementById('subBtn').onclick=()=>{const fb=document.getElementById(
   trackPhase();const snap=snapshot();LOG('submit',{n_trials:snap.n_trials});
   if(!CONFIG.research.endpoint){fb.className='fb info';fb.textContent='Η αυτόματη αποστολή δεν έχει ρυθμιστεί. Κατεβάστε το αρχείο καταγραφής (.json) και στείλτε το στον υπεύθυνο του workshop.';return}
   fb.className='fb info';fb.textContent='Αποστολή…';
-  RES.post(snap).then(()=>{RES.flush();fb.className='fb ok';fb.textContent='Στάλθηκε. Ευχαριστούμε! Κρατήστε τον κωδικό σας ('+RES.meta.code+') για το ερωτηματολόγιο POST.'})
+  RES.post(snap).then(()=>{RES.flush();fb.className='fb ok';fb.textContent='Στάλθηκε. Ευχαριστούμε! Τώρα συμπληρώστε το POST ερωτηματολόγιο με τον ίδιο κωδικό ('+RES.meta.code+').'})
     .catch(()=>{fb.className='fb no';fb.textContent='Δεν υπάρχει σύνδεση. Οι απαντήσεις έμειναν στη συσκευή· πατήστε ξανά αργότερα ή κατεβάστε το .json.'})};
 document.getElementById('jsonBtn').onclick=()=>{trackPhase();dl('htkite_log_'+(RES.meta.code||'anon')+'_'+RES.sid+'.json',JSON.stringify({snapshot:snapshot(),events:RES.all},null,1),'application/json')};
+(function(){const u=window.KITE_POST_URL||'';if(/^https:\/\//.test(u)&&!/\/edit(\?|$)/.test(u)){const b=document.getElementById('postBtn');b.href=u;b.style.display='inline-block';b.onclick=()=>LOG('open_post',{})}})();
 renderData();go(RES.decided?store.get('phase','INTRO'):'JOIN');
 </script>
 </body>
