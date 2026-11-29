@@ -92,7 +92,15 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
   </div>
   <div class="card">
     <h3>Στοιχεία συμμετοχής</h3>
-    <p class="small"><b>Προσωπικός κωδικός</b> — ο ίδιος με τα ερωτηματολόγια PRE/POST, με <b>λατινικούς</b> χαρακτήρες: το 1ο γράμμα της χώρας όπου κατοικείτε (G) · το 3ο γράμμα του μικρού σας ονόματος · το 1ο γράμμα του ονόματος της μητέρας σας · το 3ο γράμμα του ονόματος του πατέρα σας · την ημέρα γενεθλίων ενός συγγενικού σας προσώπου (1–31). Π.χ. <b>GMCJ10</b>. Με τον ίδιο κωδικό συνδέονται ανώνυμα οι απαντήσεις σας στα ερωτηματολόγια και στην προσομοίωση.</p>
+    <p class="small"><b>Προσωπικός κωδικός</b> — ο ίδιος με τα ερωτηματολόγια PRE/POST. Χρησιμοποιώντας τους παρακάτω κανόνες, δημιουργήστε έναν ανώνυμο κωδικό αναγνώρισης στα <b>ΛΑΤΙΝΙΚΑ</b>:</p>
+    <ul class="small" style="margin:4px 0 8px;padding-left:20px">
+      <li>Το 1ο γράμμα της χώρας στην οποία κατοικείτε (G), ακολουθούμενο από</li>
+      <li>το 3ο γράμμα του μικρού σας ονόματος, ακολουθούμενο από</li>
+      <li>το 1ο γράμμα του μικρού ονόματος της μητέρας σας, ακολουθούμενο από</li>
+      <li>το 3ο γράμμα του μικρού ονόματος του πατέρα σας, ακολουθούμενο από</li>
+      <li>την ημέρα των γενεθλίων κάποιου συγγενικού σας προσώπου (1–31).</li>
+    </ul>
+    <p class="small">π.χ. <b>GMCJ10</b></p>
     <input type="text" id="jCode" maxlength="12" placeholder="π.χ. GMCJ10" style="text-transform:uppercase">
     <div class="grid2" style="margin-top:10px">
       <div><p class="small"><b>Ιδιότητα</b></p><select id="jRole"><option value="">— επιλέξτε —</option><option value="preservice">Φοιτητής/τρια (μελλοντικός/ή εκπαιδευτικός)</option><option value="inservice">Εν ενεργεία εκπαιδευτικός</option><option value="other">Άλλο</option></select></div>
@@ -304,7 +312,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
 </main>
 <footer>STEAM-CT Erasmus+ · Science View · Ποιοτικό μοντέλο για διδακτική χρήση — δεν αντικαθιστά το πραγματικό πείραμα.</footer>
 
-<script src="config.js"></script>
+<script>document.write('<script src="config.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 /* ================= CONFIG (επεξεργάσιμο) ================= */
 const CONFIG={

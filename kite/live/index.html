@@ -92,7 +92,7 @@ th{color:var(--text-secondary);font-weight:600}
   <div class="card"><details><summary>Πίνακας με όλες τις τιμές</summary><div id="table"></div></details></div>
 </main>
 <div class="tip" id="tip"></div>
-<script src="../config.js"></script>
+<script>document.write('<script src="../config.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 const P=new URLSearchParams(location.search);
 const SESSION=(P.get('s')||'default').replace(/[^\w-]/g,'').slice(0,30)||'default';
