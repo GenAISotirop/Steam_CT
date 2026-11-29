@@ -218,12 +218,12 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
   <div class="card">
     <div class="ct">TEST · Ελεγχόμενο πείραμα</div>
     <h2>Ο χαρταετός μπροστά στον ανεμιστήρα</h2>
-    <p class="lead">Όψη από τη θέση του ανεμιστήρα, με το πλέγμα των 5 εκ. στον τοίχο πίσω από τον χαρταετό. Νήμα πρόσδεσης 1 μ. Κάθε δοκιμή διαρκεί 12 δευτερόλεπτα· μετράμε από το 2ο δευτερόλεπτο και μετά.</p>
+    <p class="lead">Όψη από τη θέση του ανεμιστήρα. Στον τοίχο πίσω από τον χαρταετό, δύο λωρίδες ταινίας ορίζουν τη <b>ζώνη ±15 εκ.</b> Νήμα πρόσδεσης 60 εκ. Κάθε δοκιμή διαρκεί 30 δευτερόλεπτα (μετά από 2 δευτερόλεπτα για να σταθεροποιηθεί)· μετράμε πόσες φορές ο χαρταετός <b>βγαίνει από τη ζώνη</b>.</p>
   </div>
   <div class="grid2">
     <div class="card">
       <canvas id="cv" width="640" height="440"></canvas>
-      <div class="readout"><span>t = <b id="roT">0.0</b> s</span><span>πλευρικά: <b id="roX">0</b> εκ.</span><span>ύψος: <b id="roY">0</b> εκ.</span></div>
+      <div class="readout"><span>t = <b id="roT">0.0</b> s</span><span>πλευρικά: <b id="roX">0</b> εκ.</span><span>έξοδοι από τη ζώνη: <b id="roE">0</b></span><span>ύψος: <b id="roY">0</b> εκ.</span></div>
     </div>
     <div class="card">
       <h3>Ρυθμίσεις</h3>
@@ -240,7 +240,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
   </div>
   <div class="card">
     <h3>Δεδομένα</h3>
-    <table><thead><tr><th>#</th><th>Ουρά</th><th>Βρόχος</th><th>Ανεμιστήρας</th><th>Σχήμα</th><th>Υλικό</th><th>Μέγ. πλευρική απόκλιση (εκ.)</th><th>Μέσο ύψος (εκ.)</th><th>Βουτιές</th><th></th></tr></thead><tbody id="dataBody"></tbody></table>
+    <table><thead><tr><th>#</th><th>Ουρά</th><th>Βρόχος</th><th>Ανεμιστήρας</th><th>Σχήμα</th><th>Υλικό</th><th>Έξοδοι από τη ζώνη (30″)</th><th>Μέσο ύψος (εκ.)</th><th>Βουτιές</th><th></th></tr></thead><tbody id="dataBody"></tbody></table>
     <div class="row" style="margin-top:8px"><button class="btn sec" id="csvBtn">Λήψη CSV</button><button class="btn sec" id="clrBtn">Διαγραφή όλων</button></div>
   </div>
   <div class="card">
@@ -250,7 +250,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
     <div class="row" style="margin-top:12px;align-items:flex-start"><button class="btn acc" id="boardBtn">📤 Στείλε στον κοινό πίνακα</button><span class="small" style="flex:1;min-width:220px">Ανώνυμα, μόνο οι αριθμοί σας (μέσοι όροι, εύρη, σήμα/θόρυβος), για να τους δούμε όλοι/ες μαζί στην κοινή οθόνη. Μπορείτε να ξαναστείλετε αν κάνετε κι άλλες δοκιμές.</span></div>
     <div class="fb" id="boardFb"></div>
   </div>
-  <div class="real"><b class="h">🪁 Στο πραγματικό πέταγμα</b><b>Με πραγματικό ανεμιστήρα:</b> ίδια θέση ανεμιστήρα και ίδιο σημείο πρόσδεσης (σημαδεμένα με ταινία στο πάτωμα), πλέγμα στον τοίχο και βίντεο από κινητό για να μετρήσετε, τουλάχιστον 3 δοκιμές ανά συνθήκη. <b>Έξω:</b> τον άνεμο δεν τον κλειδώνει κανείς. Αν πετάξετε πρώτα τον έναν χαρταετό και μετά τον άλλον, συγκρίνετε και τον αέρα των δύο στιγμών· γι' αυτό δύο χαρταετοί συγκρίνονται καλύτερα όταν πετούν ταυτόχρονα, δίπλα-δίπλα, με ίδιο μήκος νήματος.</div>
+  <div class="real"><b class="h">🪁 Στο πραγματικό πέταγμα</b><b>Με πραγματικό ανεμιστήρα:</b> ίδια θέση ανεμιστήρα και ίδιο σημείο πρόσδεσης (σημαδεμένα με ταινία στο πάτωμα), νήμα 60 εκ., δύο λωρίδες ταινίας στον τοίχο στα ±15 εκ. και χρονόμετρο κινητού: σε 30 δευτερόλεπτα μετράτε πόσες φορές ο χαρταετός βγαίνει από τη ζώνη, όπως εδώ. Τουλάχιστον 3 δοκιμές ανά συνθήκη. <b>Έξω:</b> τον άνεμο δεν τον κλειδώνει κανείς. Αν πετάξετε πρώτα τον έναν χαρταετό και μετά τον άλλον, συγκρίνετε και τον αέρα των δύο στιγμών· γι' αυτό δύο χαρταετοί συγκρίνονται καλύτερα όταν πετούν ταυτόχρονα, δίπλα-δίπλα, με ίδιο μήκος νήματος.</div>
 </section>
 
 <!-- ===================== REFLECT ===================== -->
@@ -317,7 +317,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
 <script>
 /* ================= CONFIG (επεξεργάσιμο) ================= */
 const CONFIG={
-  trialSeconds:12, measureFrom:2, minTrials:3,
+  trialSeconds:32, measureFrom:2, minTrials:3, zone:15, // εκ.: λωρίδες ταινίας ±15 εκ. από το κέντρο, νήμα 60 εκ.
   // Κανόνας σήματος: διαφορά = σήμα όταν τα εύρη (min–max) δεν επικαλύπτονται
   reference:{tail:'X',bridle:'mid',speed:2,shape:'rhombus',material:'nylon'},
   kite:{spine:24,spar:16,sparFromTop:7,bridle:35,loopFromTop:14.5,lowerTieFromBottom:4.5}, // εκ., πρότυπο A4
@@ -339,8 +339,8 @@ const VARSHORT={tail:'την ουρά',bridle:'τον βρόχο',speed:'την 
 /* ================= MODEL ================= */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function gauss(r){let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
-const MODEL={L:100,
-  tail:{none:{damp:0,massDeg:0,len:0},X:{damp:1.7,massDeg:4,len:40},X2:{damp:3.8,massDeg:4,len:80}},
+const MODEL={L:60,
+  tail:{none:{damp:0,massDeg:0,len:0},X:{damp:2.0,massDeg:4,len:40},X2:{damp:3.8,massDeg:4,len:80}},
   bridle:{high:{mu:1.6,phi:56},mid:{mu:1.2,phi:48},low:{mu:0.8,phi:38}},
   speed:{1:{w:1.0,noise:0.55,phi:-6},2:{w:1.15,noise:0.75,phi:0},3:{w:1.3,noise:1.0,phi:4}},beta:4,
   // ΠΑΡΑΔΟΧΕΣ (ποιοτικές, όχι μετρήσεις): muMul>1 = λιγότερο σταθερός, phi = αλλαγή γωνίας ανύψωσης (μοίρες), noiseMul = ευαισθησία στις ριπές
@@ -349,14 +349,15 @@ const MODEL={L:100,
 function makeTrial(cfg,seed){const r=mulberry32(seed),tl=MODEL.tail[cfg.tail],br=MODEL.bridle[cfg.bridle],sp=MODEL.speed[cfg.speed],
   sh=MODEL.shape[cfg.shape||'rhombus'],ma=MODEL.material[cfg.material||'nylon'];
   const phi0=(br.phi+sp.phi+sh.phi+ma.phi-tl.massDeg+2*gauss(r))*Math.PI/180;
-  return{r,mu:br.mu*sh.muMul*ma.muMul*(1+0.2*gauss(r))-tl.damp,w:2*Math.PI/1.6*sp.w,gustScale:sp.noise*sh.noiseMul*ma.noiseMul*(0.8+0.4*r()),phi0,psi:0.05*gauss(r),dpsi:0,phi:phi0,g:0,t:0,maxX:0,sumY:0,n:0,dives:0,inDive:false}}
+  return{r,mu:br.mu*sh.muMul*ma.muMul*(1+0.2*gauss(r))-tl.damp,w:2*Math.PI/1.6*sp.w,gustScale:sp.noise*sh.noiseMul*ma.noiseMul*(0.8+0.4*r()),phi0,psi:0.05*gauss(r),dpsi:0,phi:phi0,g:0,t:0,maxX:0,sumY:0,n:0,dives:0,inDive:false,ex:0,out:false,tout:0}}
 function stepSim(s,dt){s.g+=-s.g*dt/0.4+s.gustScale*Math.sqrt(dt)*gauss(s.r)*2.2;
   const acc=-s.w*s.w*Math.sin(s.psi)+(s.mu-MODEL.beta*s.psi*s.psi)*s.dpsi*s.w*0.5+s.g*s.w*0.9;
   s.dpsi+=acc*dt;s.psi+=s.dpsi*dt;
   if(s.psi>1.45){s.psi=1.45;s.dpsi*=-0.3}if(s.psi<-1.45){s.psi=-1.45;s.dpsi*=-0.3}
   s.phi+=(s.phi0-0.6*Math.abs(s.psi)-s.phi)*dt*2;s.t+=dt;
   const L=MODEL.L,x=L*Math.cos(s.phi)*Math.sin(s.psi),y=L*Math.sin(s.phi)*Math.cos(s.psi);
-  if(s.t>CONFIG.measureFrom){s.maxX=Math.max(s.maxX,Math.abs(x));s.sumY+=y;s.n++;const d=Math.abs(s.psi)>1.0;if(d&&!s.inDive)s.dives++;s.inDive=d}
+  if(s.t>CONFIG.measureFrom){const ax=Math.abs(x);if(!s.out&&ax>CONFIG.zone){s.tout+=dt;if(s.tout>0.15){s.ex++;s.out=true}}else if(!s.out)s.tout=0;if(s.out&&ax<CONFIG.zone*0.7){s.out=false;s.tout=0}
+    s.maxX=Math.max(s.maxX,Math.abs(x));s.sumY+=y;s.n++;const d=Math.abs(s.psi)>1.0;if(d&&!s.inDive)s.dives++;s.inDive=d}
   return{x,y}}
 
 /* ================= STATE / STORAGE ================= */
@@ -471,9 +472,10 @@ const CRITS=[['stab','πετά πιο σταθερά',1],['height','πετά ψ�
 const VARS=[['shape','σχήμα (ρόμβος / εξάγωνο)',1],['tail','μήκος ουράς',1],['material','υλικό (χαρτί / νάιλον)',1],['bridle','σημείο πρόσδεσης',1],['size','μέγεθος',0]];
 function radios(id,list,key){document.getElementById(id).innerHTML=list.map(([v,t,en])=>'<label class="opt'+(en?'':' dis')+'"><input type="radio" name="'+id+'" value="'+v+'" '+(en?'':'disabled')+' '+(S[key]===v?'checked':'')+'> '+t+'</label>').join('');
   document.querySelectorAll('#'+id+' input').forEach(i=>i.onchange=()=>{const old=S[key];S[key]=i.value;store.set(key,i.value);S.cv={};store.set('cv',{});LOG('argue_select',{field:key,from:old,to:i.value});renderArgue()})}
-function dvText(){return S.crit==='stab'?'η μέγιστη πλευρική απόκλιση':'το μέσο ύψος'}
+function dvText(){return S.crit==='stab'?'ο αριθμός των εξόδων από τη ζώνη':'το μέσο ύψος'}
+function unitTxt(){return S.crit==='stab'?'φορές':'εκ.'}
 function ivLevels(){return Object.keys(LABELS[S.iv])}
-function cvList(){const base=[['speed','Ταχύτητα ανεμιστήρα'],['dist','Απόσταση από τον ανεμιστήρα'],['tether','Μήκος νήματος πρόσδεσης (1 μ.)']];
+function cvList(){const base=[['speed','Ταχύτητα ανεμιστήρα'],['dist','Απόσταση από τον ανεμιστήρα'],['tether','Μήκος νήματος πρόσδεσης (60 εκ.)']];
   const extra={
     tail:[['kite','Ίδιος χαρταετός σε όλες τις δοκιμές'],['bridle','Θέση βρόχου χαλινού'],['tailmass','Μάζα ουράς (κορδέλα 2Χ = μάζα Χ)'],['wrong','Το μήκος της ουράς']],
     bridle:[['kite','Ίδιος χαρταετός σε όλες τις δοκιμές'],['tailfix','Ουρά Χ σε όλες τις δοκιμές'],['wrong','Η θέση του βρόχου']],
@@ -481,11 +483,11 @@ function cvList(){const base=[['speed','Ταχύτητα ανεμιστήρα'],
     material:[['tailfix','Ουρά Χ σε όλες τις δοκιμές'],['bridle','Θέση βρόχου χαλινού'],['shapefix','Ίδιο σχήμα και μέγεθος'],['frame','Ίδιος σκελετός (ίδια ξυλάκια)'],['wrong','Το υλικό']]};
   return base.concat(extra[S.iv])}
 function renderArgue(){radios('critOpts',CRITS,'crit');radios('varOpts',VARS,'iv');
-  document.getElementById('opText').innerHTML='Θα μετρήσουμε <b>'+(S.crit==='stab'?'τη μέγιστη πλευρική απόκλιση του χαρταετού από το κέντρο':'το μέσο ύψος του χαρταετού πάνω από το σημείο πρόσδεσης')+'</b> με <b>το πλέγμα των 5 εκ. στον τοίχο (και βίντεο από κινητό)</b> (μονάδα: <b>εκ.</b>), σε 10 δευτερόλεπτα πτήσης. '+(S.crit==='stab'?'Μικρότερη τιμή = πιο σταθερός.':'Μεγαλύτερη τιμή = ψηλότερα.');
+  document.getElementById('opText').innerHTML=(S.crit==='stab'?'Θα μετρήσουμε <b>πόσες φορές ο χαρταετός βγαίνει από τη ζώνη</b> που ορίζουν δύο λωρίδες ταινίας στον τοίχο, <b>±15 εκ. από το κέντρο</b>, σε <b>30 δευτερόλεπτα</b> πτήσης. Δεν χρειάζεται χάρακας: απλώς μετράμε. Μικρότερος αριθμός = πιο σταθερός.':'Θα μετρήσουμε <b>το μέσο ύψος του χαρταετού πάνω από το σημείο πρόσδεσης</b> με πλέγμα στον τοίχο (μονάδα: <b>εκ.</b>), σε 30 δευτερόλεπτα πτήσης. Μεγαλύτερη τιμή = ψηλότερα.');
   document.getElementById('hIf').innerHTML='<b>'+VARNAME[S.iv]+'</b> ('+ivLevels().map(v=>LABELS[S.iv][v]).join(' / ')+')';
   document.getElementById('hY').innerHTML='<b>'+dvText()+'</b>';document.getElementById('hDir').value=S.dir;
   document.getElementById('tcIV').textContent=VARNAME[S.iv]+': '+ivLevels().map(v=>LABELS[S.iv][v]).join(', ');
-  document.getElementById('tcDV').textContent=dvText()+' (εκ.), 3 δοκιμές ανά συνθήκη';
+  document.getElementById('tcDV').textContent=dvText()+' ('+unitTxt()+'), 3 δοκιμές ανά συνθήκη';
   document.getElementById('tcCV').innerHTML=cvList().map(([k,t])=>'<label class="opt" style="display:flex"><input type="checkbox" data-cv="'+k+'" '+(S.cv[k]?'checked':'')+'> '+t+'</label>').join('');
   document.querySelectorAll('[data-cv]').forEach(c=>c.onchange=()=>{LOG('constant_tick',{item:c.dataset.cv,on:c.checked});S.cv[c.dataset.cv]=c.checked;store.set('cv',S.cv)});
   document.getElementById('hFb').className='fb';document.getElementById('cvFb').className='fb'}
@@ -517,13 +519,15 @@ function buildControls(){const el=document.getElementById('ctrls');let h='';
   el.querySelectorAll('[data-unl]').forEach(c=>c.onchange=()=>{const k=c.dataset.unl;S.unlocked[k]=c.checked;LOG('unlock',{var:k,on:c.checked});if(!c.checked)S.cfg[k]=CONFIG.reference[k];buildControls();noteLock()});noteLock()}
 function confounded(cfg){return Object.keys(CONFIG.reference).filter(k=>k!==S.iv&&String(cfg[k])!==String(CONFIG.reference[k]))}
 function noteLock(){const c=confounded(S.cfg);document.getElementById('lockNote').innerHTML=c.length?'<span style="color:var(--bad)">⚠ Αλλάξατε και '+c.map(k=>VARSHORT[k]).join(', ')+'. Οι δοκιμές θα σημειωθούν ως πιθανός συγχυτικός παράγοντας και δεν θα μπουν στη σύγκριση.</span>':'Οι σταθερές μεταβλητές είναι κλειδωμένες στις τιμές του χαρταετού αναφοράς. Για να δείτε τι θα γινόταν αν άλλαζαν, ξεκλειδώστε τες.'}
-function toPx(x,y){const sc=Math.min(cv.width/230,(cv.height-60)/100);return[cv.width/2+x*sc,cv.height-30-y*sc,sc]}
+function toPx(x,y){const sc=Math.min(cv.width/150,(cv.height-60)/66);return[cv.width/2+x*sc,cv.height-30-y*sc,sc]}
 function drawFrame(st){const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);const sc=toPx(0,0)[2];
-  for(let x=-115;x<=115;x+=5){const p=toPx(x,0)[0];ctx.strokeStyle=x%25===0?'#c8d9de':'#e7f0f2';ctx.beginPath();ctx.moveTo(p,0);ctx.lineTo(p,H-30);ctx.stroke()}
-  for(let y=0;y<=110;y+=5){const p=toPx(0,y)[1];ctx.strokeStyle=y%25===0?'#c8d9de':'#e7f0f2';ctx.beginPath();ctx.moveTo(0,p);ctx.lineTo(W,p);ctx.stroke()}
-  ctx.fillStyle='#4a626b';ctx.font='12px sans-serif';for(let x=-100;x<=100;x+=25){const p=toPx(x,0);ctx.fillText(x,p[0]-8,H-14)}
-  for(let y=25;y<=100;y+=25){const p=toPx(0,y);ctx.fillText(y,4,p[1]+4)}
-  ctx.textAlign='right';ctx.fillText('εκ. (πλέγμα 5 εκ.)',W-6,16);ctx.textAlign='left';
+  for(let x=-75;x<=75;x+=5){const p=toPx(x,0)[0];ctx.strokeStyle=x%20===0?'#c8d9de':'#e7f0f2';ctx.beginPath();ctx.moveTo(p,0);ctx.lineTo(p,H-30);ctx.stroke()}
+  for(let y=0;y<=70;y+=5){const p=toPx(0,y)[1];ctx.strokeStyle=y%20===0?'#c8d9de':'#e7f0f2';ctx.beginPath();ctx.moveTo(0,p);ctx.lineTo(W,p);ctx.stroke()}
+  ctx.fillStyle='#4a626b';ctx.font='12px sans-serif';for(let x=-60;x<=60;x+=20){const p=toPx(x,0);ctx.fillText(x,p[0]-8,H-14)}
+  for(let y=20;y<=60;y+=20){const p=toPx(0,y);ctx.fillText(y,4,p[1]+4)}
+  ctx.save();ctx.strokeStyle='#e07a1f';ctx.lineWidth=3;ctx.setLineDash([8,6]);[-CONFIG.zone,CONFIG.zone].forEach(z=>{const p=toPx(z,0)[0];ctx.beginPath();ctx.moveTo(p,0);ctx.lineTo(p,H-30);ctx.stroke()});ctx.restore();
+  ctx.fillStyle='#b55f12';ctx.fillText('ζώνη ±'+CONFIG.zone+' εκ.',toPx(CONFIG.zone,0)[0]+5,36);ctx.fillStyle='#4a626b';
+  ctx.textAlign='right';ctx.fillText('εκ. · νήμα '+MODEL.L+' εκ.',W-6,16);ctx.textAlign='left';
   const a=toPx(0,0);ctx.fillStyle='#16313a';ctx.beginPath();ctx.arc(a[0],a[1],5,0,7);ctx.fill();
   const pos=st?st.pos:{x:0,y:MODEL.L*Math.sin((MODEL.bridle[S.cfg.bridle].phi+MODEL.speed[S.cfg.speed].phi+MODEL.shape[S.cfg.shape].phi+MODEL.material[S.cfg.material].phi-MODEL.tail[S.cfg.tail].massDeg)*Math.PI/180)};
   const roll=st?(st.s.psi*0.9+st.s.dpsi*0.06):0;const k=toPx(pos.x,pos.y);
@@ -551,21 +555,21 @@ document.getElementById('runBtn').onclick=()=>{if(running)return;const cfg=Objec
   function frame(now){const pb=+document.getElementById('pb').value;let el=Math.min(0.05,(now-last)/1000)*pb;last=now;let pos;
     while(el>0&&s.t<CONFIG.trialSeconds){pos=stepSim(s,dt);el-=dt}
     if(!pos){const L=MODEL.L;pos={x:L*Math.cos(s.phi)*Math.sin(s.psi),y:L*Math.sin(s.phi)*Math.cos(s.psi)}}
-    drawFrame({s,pos});document.getElementById('roT').textContent=s.t.toFixed(1);document.getElementById('roX').textContent=Math.round(pos.x);document.getElementById('roY').textContent=Math.round(pos.y);
+    drawFrame({s,pos});document.getElementById('roT').textContent=s.t.toFixed(1);document.getElementById('roX').textContent=Math.round(pos.x);document.getElementById('roE').textContent=s.ex;document.getElementById('roY').textContent=Math.round(pos.y);
     if(s.t<CONFIG.trialSeconds)requestAnimationFrame(frame);else finish()}
-  function finish(){running=null;btn.disabled=false;const res={id:S.trials.length?Math.max(...S.trials.map(t=>t.id))+1:1,cfg,sway:Math.round(s.maxX),height:Math.round(s.sumY/s.n),dives:s.dives,pilot:document.getElementById('pilotChk').checked,conf:confounded(cfg)};
+  function finish(){running=null;btn.disabled=false;const res={id:S.trials.length?Math.max(...S.trials.map(t=>t.id))+1:1,cfg,sway:Math.round(s.maxX),exits:s.ex,height:Math.round(s.sumY/s.n),dives:s.dives,pilot:document.getElementById('pilotChk').checked,conf:confounded(cfg)};
     S.trials.push(res);store.set('trials',S.trials);renderData();
-    LOG('trial',{id:res.id,iv:S.iv,crit:S.crit,tail:cfg.tail,bridle:cfg.bridle,speed:cfg.speed,shape:cfg.shape,material:cfg.material,sway:res.sway,height:res.height,dives:res.dives,pilot:res.pilot,confounded:res.conf.join('|'),n_valid_by_level:groups().map(g=>g.l+':'+g.n).join(' ')});RES.flush();const fb=document.getElementById('runFb');fb.className='fb info';
-    fb.innerHTML='Δοκιμή #'+res.id+': μέγ. πλευρική απόκλιση <b>'+res.sway+' εκ.</b>, μέσο ύψος <b>'+res.height+' εκ.</b>'+(res.dives?', <b>'+res.dives+'</b> βουτιές/στριφογυρίσματα':'')+'.'+(res.pilot?' (πιλότος)':'')}
+    LOG('trial',{id:res.id,iv:S.iv,crit:S.crit,tail:cfg.tail,bridle:cfg.bridle,speed:cfg.speed,shape:cfg.shape,material:cfg.material,exits:res.exits,sway:res.sway,height:res.height,dives:res.dives,pilot:res.pilot,confounded:res.conf.join('|'),n_valid_by_level:groups().map(g=>g.l+':'+g.n).join(' ')});RES.flush();const fb=document.getElementById('runFb');fb.className='fb info';
+    fb.innerHTML='Δοκιμή #'+res.id+': <b>'+res.exits+'</b> έξοδοι από τη ζώνη σε 30″, μέσο ύψος <b>'+res.height+' εκ.</b>'+(res.dives?', <b>'+res.dives+'</b> βουτιές/στριφογυρίσματα':'')+'.'+(res.pilot?' (πιλότος)':'')}
   requestAnimationFrame(frame)};
 function renderData(){const tb=document.getElementById('dataBody');
-  tb.innerHTML=S.trials.map(t=>'<tr><td>'+t.id+'</td><td>'+LABELS.tail[t.cfg.tail]+'</td><td>'+LABELS.bridle[t.cfg.bridle]+'</td><td>'+t.cfg.speed+'</td><td>'+LABELS.shape[t.cfg.shape||'rhombus']+'</td><td>'+LABELS.material[t.cfg.material||'paper']+'</td><td>'+t.sway+'</td><td>'+t.height+'</td><td>'+t.dives+'</td><td>'+(t.pilot?'<span class="tag pilot">πιλότος</span>':'')+(t.conf.length?'<span class="tag flag">συγχυτικός</span>':'')+' <a href="#" data-del="'+t.id+'" class="small">διαγραφή</a></td></tr>').join('')||'<tr><td colspan="10" class="small">Καμία δοκιμή ακόμη.</td></tr>';
+  tb.innerHTML=S.trials.map(t=>'<tr><td>'+t.id+'</td><td>'+LABELS.tail[t.cfg.tail]+'</td><td>'+LABELS.bridle[t.cfg.bridle]+'</td><td>'+t.cfg.speed+'</td><td>'+LABELS.shape[t.cfg.shape||'rhombus']+'</td><td>'+LABELS.material[t.cfg.material||'paper']+'</td><td>'+(t.exits??'—')+'</td><td>'+t.height+'</td><td>'+t.dives+'</td><td>'+(t.pilot?'<span class="tag pilot">πιλότος</span>':'')+(t.conf.length?'<span class="tag flag">συγχυτικός</span>':'')+' <a href="#" data-del="'+t.id+'" class="small">διαγραφή</a></td></tr>').join('')||'<tr><td colspan="10" class="small">Καμία δοκιμή ακόμη.</td></tr>';
   tb.querySelectorAll('[data-del]').forEach(a=>a.onclick=e=>{e.preventDefault();LOG('trial_delete',{id:+a.dataset.del});S.trials=S.trials.filter(t=>t.id!==+a.dataset.del);store.set('trials',S.trials);renderData()});renderCompare()}
-function groups(){const key=S.crit==='stab'?'sway':'height';const valid=S.trials.filter(t=>!t.pilot&&!t.conf.length);
+function groups(){const key=S.crit==='stab'?'exits':'height';const valid=S.trials.filter(t=>!t.pilot&&!t.conf.length&&t[key]!==undefined);
   return ivLevels().map(l=>{const v=valid.filter(t=>String(t.cfg[S.iv])===l).map(t=>t[key]);return{l,v,n:v.length,mean:v.length?v.reduce((a,b)=>a+b,0)/v.length:null,min:v.length?Math.min(...v):null,max:v.length?Math.max(...v):null}})}
-function renderCompare(){for(const k in VERDICTS)delete VERDICTS[k];const G=groups(),ref=CONFIG.reference[S.iv],unit=S.crit==='stab'?'μέγ. πλευρική απόκλιση (εκ.)':'μέσο ύψος (εκ.)';
-  const W=620,H=200,pad=50,max=Math.max(100,...G.flatMap(g=>g.v));let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%"><text x="4" y="14" font-size="12" fill="#4a626b">'+unit+'</text>';
-  for(let y=0;y<=max;y+=25){const py=H-30-(y/max)*(H-50);s+='<line x1="'+pad+'" x2="'+(W-10)+'" y1="'+py+'" y2="'+py+'" stroke="#e7f0f2"/><text x="'+(pad-6)+'" y="'+(py+4)+'" font-size="11" text-anchor="end" fill="#4a626b">'+y+'</text>'}
+function renderCompare(){for(const k in VERDICTS)delete VERDICTS[k];const G=groups(),ref=CONFIG.reference[S.iv],unit=S.crit==='stab'?'έξοδοι από τη ζώνη σε 30″ (φορές)':'μέσο ύψος (εκ.)';
+  const W=620,H=200,pad=50,stepY=S.crit==='stab'?5:25,max=Math.ceil(Math.max(S.crit==='stab'?10:100,...G.flatMap(g=>g.v))/stepY)*stepY;let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%"><text x="4" y="14" font-size="12" fill="#4a626b">'+unit+'</text>';
+  for(let y=0;y<=max;y+=stepY){const py=H-30-(y/max)*(H-50);s+='<line x1="'+pad+'" x2="'+(W-10)+'" y1="'+py+'" y2="'+py+'" stroke="#e7f0f2"/><text x="'+(pad-6)+'" y="'+(py+4)+'" font-size="11" text-anchor="end" fill="#4a626b">'+y+'</text>'}
   G.forEach((g,i)=>{const cx=pad+(i+0.5)*(W-pad-10)/G.length;const Y=v=>H-30-(v/max)*(H-50);
     s+='<text x="'+cx+'" y="'+(H-10)+'" font-size="12" text-anchor="middle" fill="#16313a">'+LABELS[S.iv][g.l]+(g.l===ref?' ★':'')+' (n='+g.n+')</text>';
     if(g.n){s+='<line x1="'+cx+'" x2="'+cx+'" y1="'+Y(g.min)+'" y2="'+Y(g.max)+'" stroke="#9fbcc4" stroke-width="10" stroke-linecap="round"/>';
@@ -577,17 +581,17 @@ function renderCompare(){for(const k in VERDICTS)delete VERDICTS[k];const G=grou
   G.filter(g=>g.l!==ref).forEach(g=>{const lab=LABELS[S.iv][g.l],rl=LABELS[S.iv][ref];
     if(g.n<CONFIG.minTrials||R.n<CONFIG.minTrials){t+='<div class="verdict fb info" style="display:block">'+lab+' έναντι '+rl+': χρειάζονται τουλάχιστον '+CONFIG.minTrials+' έγκυρες δοκιμές σε κάθε συνθήκη (τώρα: '+g.n+' και '+R.n+').</div>';return}
     const sep=g.min>R.max||g.max<R.min;const d=(g.mean-R.mean).toFixed(1);VERDICTS[g.l]=sep?'signal':'overlap';
-    t+='<div class="verdict fb '+(sep?'ok':'info')+'" style="display:block"><b>'+lab+' έναντι '+rl+'</b>: διαφορά μέσων όρων '+d+' εκ. Εύρος '+g.min+'–'+g.max+' έναντι '+R.min+'–'+R.max+'. '+(sep?'Τα εύρη <b>δεν επικαλύπτονται</b>: η διαφορά είναι μεγαλύτερη από τον θόρυβο ανάμεσα στις επαναλήψεις — πιθανό <b>σήμα</b>.':'Τα εύρη <b>επικαλύπτονται</b>: η διαφορά μπορεί να είναι <b>θόρυβος</b>. Περισσότερες δοκιμές ή δεν υπάρχει διαφορά; Τι θα κάνατε;')+'</div>'});
+    t+='<div class="verdict fb '+(sep?'ok':'info')+'" style="display:block"><b>'+lab+' έναντι '+rl+'</b>: διαφορά μέσων όρων '+d+' '+unitTxt()+'. Εύρος '+g.min+'–'+g.max+' έναντι '+R.min+'–'+R.max+'. '+(sep?'Τα εύρη <b>δεν επικαλύπτονται</b>: η διαφορά είναι μεγαλύτερη από τον θόρυβο ανάμεσα στις επαναλήψεις — πιθανό <b>σήμα</b>.':'Τα εύρη <b>επικαλύπτονται</b>: η διαφορά μπορεί να είναι <b>θόρυβος</b>. Περισσότερες δοκιμές ή δεν υπάρχει διαφορά; Τι θα κάνατε;')+'</div>'});
   document.getElementById('cmpText').innerHTML=t}
 document.getElementById('clrBtn').onclick=()=>{if(S.trials.length&&confirmClear()){LOG('trial_clear_all',{n:S.trials.length});S.trials=[];store.set('trials',[]);renderData()}};
 function confirmClear(){const b=document.getElementById('clrBtn');if(b.dataset.arm){delete b.dataset.arm;b.textContent='Διαγραφή όλων';return true}b.dataset.arm=1;b.textContent='Πατήστε ξανά για επιβεβαίωση';setTimeout(()=>{delete b.dataset.arm;b.textContent='Διαγραφή όλων'},3000);return false}
-function csv(){return'id,tail,bridle,fan_speed,shape,material,max_lateral_cm,mean_height_cm,dives,pilot,confounded\n'+S.trials.map(t=>[t.id,t.cfg.tail,t.cfg.bridle,t.cfg.speed,t.cfg.shape||'rhombus',t.cfg.material||'paper',t.sway,t.height,t.dives,t.pilot?1:0,t.conf.join('|')].join(',')).join('\n')}
+function csv(){return'id,tail,bridle,fan_speed,shape,material,zone_exits_30s,max_lateral_cm,mean_height_cm,dives,pilot,confounded\n'+S.trials.map(t=>[t.id,t.cfg.tail,t.cfg.bridle,t.cfg.speed,t.cfg.shape||'rhombus',t.cfg.material||'paper',t.exits??'',t.sway,t.height,t.dives,t.pilot?1:0,t.conf.join('|')].join(',')).join('\n')}
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
 document.getElementById('csvBtn').onclick=()=>LOG('download_csv',{})||dl('htkite_data.csv','﻿'+csv(),'text/csv;charset=utf-8');
 
 /* ================= REFLECT ================= */
 function reflectSummary(){const G=groups(),ref=CONFIG.reference[S.iv];const dirTxt={down:'μικρότερη/ο',up:'μεγαλύτερη/ο',same:'ίδια/ο'}[S.dir]||'(δεν δηλώθηκε)';
-  let h='<b>Υπόθεση:</b> ΑΝ αλλάξουμε '+VARNAME[S.iv]+', ΤΟΤΕ '+dvText()+' θα γίνει '+dirTxt+', ΕΠΕΙΔΗ '+(document.getElementById('hBec').value||'…')+'<br><b>Δεδομένα (έγκυρες δοκιμές):</b> '+G.map(g=>LABELS[S.iv][g.l]+': '+(g.n?'μ.ό. '+g.mean.toFixed(1)+' εκ., εύρος '+g.min+'–'+g.max+', n='+g.n:'—')).join(' · ');
+  let h='<b>Υπόθεση:</b> ΑΝ αλλάξουμε '+VARNAME[S.iv]+', ΤΟΤΕ '+dvText()+' θα γίνει '+dirTxt+', ΕΠΕΙΔΗ '+(document.getElementById('hBec').value||'…')+'<br><b>Δεδομένα (έγκυρες δοκιμές):</b> '+G.map(g=>LABELS[S.iv][g.l]+': '+(g.n?'μ.ό. '+g.mean.toFixed(1)+' '+unitTxt()+', εύρος '+g.min+'–'+g.max+', n='+g.n:'—')).join(' · ');
   const ex=S.trials.filter(t=>t.pilot||t.conf.length).length;if(ex)h+='<br><span class="small">'+ex+' δοκιμή(-ές) εξαιρέθηκαν (πιλότος ή συγχυτικός παράγοντας).</span>';
   h+='<br><span class="small">Το μοντέλο είναι ποιοτικό: η ουρά προσθέτει απόσβεση (μέσω οπισθέλκουσας) και λίγη μάζα· οι ριπές του ανεμιστήρα δίνουν τον θόρυβο. Δεν αντικαθιστά το πραγματικό πείραμα.</span>';
   document.getElementById('refSummary').innerHTML=h;document.getElementById('predEcho').textContent='«'+(store.get('t_h_predict','')||'— δεν γράψατε πρόβλεψη —')+'»'}

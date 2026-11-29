@@ -81,7 +81,7 @@ header a.back{color:#fff;font-size:.9rem;opacity:.85}
   <div class="demo" id="demo" style="display:none">ΔΕΔΟΜΕΝΑ ΕΠΙΔΕΙΞΗΣ — όχι πραγματικά αποτελέσματα</div>
   <div class="filters">
     <span>Κριτήριο:</span>
-    <div class="seg" id="critSeg"><button data-c="stab" class="on">Πλευρική απόκλιση</button><button data-c="height">Ύψος</button></div>
+    <div class="seg" id="critSeg"><button data-c="stab" class="on">Έξοδοι από τη ζώνη</button><button data-c="height">Ύψος</button></div>
     <span class="status" id="status">—</span>
   </div>
   <div class="tiles">
@@ -93,7 +93,7 @@ header a.back{color:#fff;font-size:.9rem;opacity:.85}
   <div class="grid2">
     <div class="card">
       <h2 id="c1t">Τα αποτελέσματα όλων, ανά συνθήκη</h2>
-      <p class="sub" id="c1s">Κάθε κατακόρυφη γραμμή είναι ένας/μία συμμετέχων/ουσα: από τη μικρότερη ως τη μεγαλύτερη τιμή του · ● ο μέσος όρος του · ┄ ο διάμεσος όλων</p>
+      <p class="sub" id="c1s">Κάθε κατακόρυφη γραμμή είναι ένας/μία συμμετέχων/ουσα: από τη μικρότερη ως τη μεγαλύτερη τιμή του · ● ο μέσος όρος του/της · ┄ ο διάμεσος όλων</p>
       <div id="chart"></div>
     </div>
     <div>
@@ -129,8 +129,8 @@ document.getElementById('meta').textContent='HT-KITE-01 · μήκος ουράς
 document.querySelectorAll('#critSeg button').forEach(b=>b.onclick=()=>{crit=b.dataset.c;document.querySelectorAll('#critSeg button').forEach(x=>x.classList.toggle('on',x===b));render()});
 
 function demoRows(){let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;const out=[];
-  const base={none:85,X:33,X2:20};const dirs=['down','down','down','down','up','same','down'];
-  for(let i=0;i<16;i++){const lv={};const v={};for(const k in base){const m=base[k]+(r()-0.5)*(k==='none'?14:22);const sp=4+r()*(k==='none'?10:22);lv[k]={n:3+Math.floor(r()*3),mean:Math.round(m*10)/10,min:Math.max(0,Math.round(m-sp*r()-2)),max:Math.round(m+sp*r()+2)}}
+  const base={none:39,X:8,X2:1.5};const dirs=['down','down','down','down','up','same','down'];
+  for(let i=0;i<16;i++){const lv={};const v={};for(const k in base){const m=Math.max(0,base[k]+(r()-0.5)*(k==='none'?3:k==='X'?10:2));const sp=k==='none'?1+r()*2:k==='X'?2+r()*8:r()*2;lv[k]={n:3+Math.floor(r()*3),mean:Math.round(m*10)/10,min:Math.max(0,Math.round(m-sp*r())),max:Math.round(m+sp*r()+(k==='X'?1:0))}}
     for(const k of ['none','X2']){v[k]=(lv[k].min>lv.X.max||lv[k].max<lv.X.min)?'signal':'overlap'}
     out.push({k:'p'+(i+1),iv:'tail',crit:i===15?'height':'stab',dir:dirs[i%7],levels:lv,verdicts:v})}
   return out}
@@ -147,13 +147,13 @@ function rowsFor(c){return ROWS.filter(r=>r.iv==='tail'&&r.crit===c)}
 function median(a){if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
 
 function render(){
-  const R=rowsFor(crit);const unit=crit==='stab'?'μέγ. πλευρική απόκλιση (εκ.) · μικρότερη = πιο σταθερός':'μέσο ύψος (εκ.) · μεγαλύτερο = ψηλότερα';
+  const R=rowsFor(crit);const unit=crit==='stab'?'έξοδοι από τη ζώνη ±15 εκ. σε 30″ · λιγότερες = πιο σταθερός':'μέσο ύψος (εκ.) · μεγαλύτερο = ψηλότερα';
   document.getElementById('tN').textContent=R.length;document.getElementById('tNl').textContent='αποτελέσματα στον πίνακα'+(ROWS.length>R.length?' · +'+(ROWS.length-R.length)+' με άλλο κριτήριο ή μεταβλητή':'');
   const vs=k=>{const a=R.filter(r=>r.verdicts&&r.verdicts[k]);const s=a.filter(r=>r.verdicts[k]==='signal').length;return{s,n:a.length}};
   const v1=vs('none'),v2=vs('X2');
   document.getElementById('tS1').innerHTML=v1.n?v1.s+' <small>από '+v1.n+'</small>':'—';
   document.getElementById('tS2').innerHTML=v2.n?v2.s+' <small>από '+v2.n+'</small>':'—';
-  document.getElementById('c1s').textContent='Κάθε κατακόρυφη γραμμή είναι ένας/μία συμμετέχων/ουσα: από τη μικρότερη ως τη μεγαλύτερη τιμή του · ● ο μέσος όρος του · ┄ ο διάμεσος όλων · '+unit;
+  document.getElementById('c1s').textContent='Κάθε κατακόρυφη γραμμή είναι ένας/μία συμμετέχων/ουσα: από τη μικρότερη ως τη μεγαλύτερη τιμή του · ● ο μέσος όρος του/της · ┄ ο διάμεσος όλων · '+unit;
   chart(R);meters(v1,v2,R);table(R)}
 
 function chart(R){
@@ -161,13 +161,13 @@ function chart(R){
   if(!R.length){el.innerHTML='<div class="empty">Αναμονή για αποτελέσματα…<br>Στην προσομοίωση: TEST → «📤 Στείλε στον κοινό πίνακα»</div>';return}
   const W=760,H=380,pl=48,pr=12,pt=14,pb=44,cw=(W-pl-pr)/3;
   let max=0;R.forEach(r=>LEVELS.forEach(([k])=>{const l=r.levels&&r.levels[k];if(l)max=Math.max(max,l.max)}));
-  max=Math.max(25,Math.ceil(max/25)*25);const Y=v=>pt+(H-pt-pb)*(1-Math.max(0,v)/max);
+  const stepY=crit==='stab'?5:25;max=Math.max(crit==='stab'?10:25,Math.ceil(max/stepY)*stepY);const Y=v=>pt+(H-pt-pb)*(1-Math.max(0,v)/max);
   let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Εύρη τιμών ανά συμμετέχοντα/ουσα και συνθήκη">';
-  for(let v=0;v<=max;v+=25){s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--grid)" stroke-width="1"/><text x="'+(pl-8)+'" y="'+(Y(v)+4)+'" font-size="12" text-anchor="end" fill="var(--text-secondary)">'+v+'</text>'}
+  for(let v=0;v<=max;v+=stepY){s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--grid)" stroke-width="1"/><text x="'+(pl-8)+'" y="'+(Y(v)+4)+'" font-size="12" text-anchor="end" fill="var(--text-secondary)">'+v+'</text>'}
   LEVELS.forEach(([k,lab,col],ci)=>{const x0=pl+ci*cw,pad=18,span=cw-2*pad;
     const pts=R.map(r=>r.levels&&r.levels[k]).map((l,i)=>[l,R[i]]).filter(p=>p[0]);
     pts.forEach(([l,r],i)=>{const x=x0+pad+(pts.length===1?span/2:span*i/(pts.length-1));
-      const tip=r.k+' · '+lab.replace(' ★','')+' · μ.ό. '+l.mean+' εκ. · εύρος '+l.min+'–'+l.max+' · '+l.n+' δοκιμές';
+      const tip=r.k+' · '+lab.replace(' ★','')+' · μ.ό. '+l.mean+(crit==='stab'?' φορές':' εκ.')+' · εύρος '+l.min+'–'+l.max+' · '+l.n+' δοκιμές';
       s+='<g data-tip="'+tip+'"><rect x="'+(x-7)+'" y="'+(Y(l.max)-7)+'" width="14" height="'+(Y(l.min)-Y(l.max)+14)+'" fill="transparent"/>'+
         '<line x1="'+x+'" x2="'+x+'" y1="'+Y(l.max)+'" y2="'+Y(l.min)+'" stroke="'+col+'" stroke-width="3" stroke-linecap="round" opacity=".55"/>'+
         '<circle cx="'+x+'" cy="'+Y(l.mean)+'" r="5" fill="'+col+'" stroke="var(--surface-1)" stroke-width="2"/></g>'});
@@ -184,7 +184,7 @@ function meterRow(name,a,n){const pct=n?Math.round(100*a/n):0;
 function meters(v1,v2,R){
   document.getElementById('verdicts').innerHTML=meterRow('Καμία ουρά έναντι Χ',v1.s,v1.n)+meterRow('2Χ έναντι Χ',v2.s,v2.n);
   const d={down:0,up:0,same:0};R.forEach(r=>{if(d[r.dir]!==undefined)d[r.dir]++});const n=d.down+d.up+d.same;
-  const W={down:crit==='stab'?'μικρότερη απόκλιση':'μικρότερο ύψος',up:crit==='stab'?'μεγαλύτερη απόκλιση':'μεγαλύτερο ύψος',same:'καμία διαφορά'};
+  const W={down:crit==='stab'?'λιγότερες έξοδοι':'μικρότερο ύψος',up:crit==='stab'?'περισσότερες έξοδοι':'μεγαλύτερο ύψος',same:'καμία διαφορά'};
   document.getElementById('hyps').innerHTML=['down','up','same'].map(k=>meterRow(W[k],d[k],n)).join('')}
 
 function table(R){
