@@ -126,7 +126,8 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
     <div class="card">
       <h3>Το άκαμπτο A4 μπροστά στον ανεμιστήρα</h3>
       <p class="small">Κρατήστε (ή φανταστείτε) ένα άκαμπτο χαρτόνι A4 μπροστά σε ανεμιστήρα. Αλλάξτε τη γωνία του και δείτε τι «νιώθει» το χέρι σας.</p>
-      <svg id="a4svg" viewBox="0 0 360 220" width="100%"></svg>
+      <svg id="a4svg" viewBox="0 0 360 240" width="100%"></svg>
+      <div class="row small" style="margin:2px 0 6px">Σύρετε την εικόνα για να τη γυρίσετε. <button type="button" class="btn sec" id="a4iso" style="padding:2px 10px">3Δ όψη</button> <button type="button" class="btn sec" id="a4side" style="padding:2px 10px">πλάγια όψη</button></div>
       <div class="row"><label>Γωνία ως προς τον άνεμο: <b id="a4ang">20°</b></label><input id="a4slider" type="range" min="0" max="90" value="20" style="flex:1"></div>
       <p class="small">Τόξα: <span style="color:#0f6f7c">■ άνωση</span> (κάθετα στον άνεμο) · <span style="color:#e07a1f">■ οπισθέλκουσα</span> (προς την κατεύθυνση του ανέμου) · <span style="color:#8a6d3b">■ βάρος</span> (λόγω μάζας· μικρό για το νάιλον) · <span style="color:#6b7c82">- - τάση νήματος</span> (η δύναμη με την οποία το νήμα — ή το χέρι μας — κρατά τον χαρταετό: ίση και αντίθετη με τις δύο άλλες μαζί). Ποιοτικό μοντέλο, όχι μετρήσεις.</p>
       <p class="small"><b>Γιατί ανεβαίνει;</b> Το γερτό χαρτόνι εκτρέπει τον αέρα προς τα κάτω· ο αέρας, με τη σειρά του, το σπρώχνει προς τα πάνω (άνωση) και προς τα πίσω (οπισθέλκουσα). Ανεβαίνει όταν η άνωση ξεπερνά το βάρος. Το νήμα είναι απαραίτητο: χωρίς αυτό ο χαρταετός θα έφευγε μαζί με τον άνεμο, ο αέρας δεν θα «χτυπούσε» πια πάνω του και θα έπεφτε.</p><p class="small"><b>Δοκιμάστε:</b> σε ποιες γωνίες δεν ανεβαίνει, και γιατί στις δύο άκρες (0° και 90°); Σε ποια γωνία το νήμα γίνεται πιο όρθιο, δηλαδή ο χαρταετός θα στεκόταν πιο ψηλά;</p>
@@ -282,7 +283,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
     <div id="realOpts" class="row"></div>
     <div class="row" style="margin-top:10px"><button class="btn" id="expBtn">Λήψη σημειώσεων και δεδομένων (.txt)</button><button class="btn sec" onclick="window.print()">Εκτύπωση</button></div>
   </div>
-  <div class="real"><b class="h">🪁 Στο πραγματικό πέταγμα</b>Η προσομοίωση δεν έχει: νήμα που κρεμάει (έχει κι αυτό μάζα), πανί που λυγίζει ή κυματίζει, κόμπους που γλιστρούν, ριπές που αλλάζουν κατεύθυνση, άνεμο που είναι πιο δυνατός ψηλά απ' ό,τι κοντά στο έδαφος. Γι' αυτό ένα συμπέρασμα από την οθόνη είναι υπόθεση για τον πραγματικό χαρταετό, όχι απόδειξη. <b>Ασφάλεια έξω:</b> μακριά από καλώδια ρεύματος, κεραίες και δρόμους· ποτέ με καταιγίδα ή αστραπές.</div>
+  <div class="real"><b class="h">🪁 Στο πραγματικό πέταγμα</b>Η προσομοίωση δεν έχει: νήμα που κρεμάει (έχει κι αυτό μάζα), πανί που λυγίζει ή κυματίζει, κόμπους που γλιστρούν, ριπές που αλλάζουν κατεύθυνση, άνεμο που είναι πιο δυνατός ψηλά απ' ό,τι κοντά στο έδαφος. Γι' αυτό ένα συμπέρασμα από την οθόνη είναι υπόθεση για τον πραγματικό χαρταετό, όχι απόδειξη. Λείπουν και τα <b>αυτιά</b>: τα χάρτινα κρόσσια στις πλάγιες γωνίες του παραδοσιακού εξαγωνικού χαρταετού. Πιθανότατα βοηθούν στη σταθερότητα στα πλάγια: όταν ο χαρταετός γέρνει, το αυτί που μπαίνει πιο βαθιά στον άνεμο τραβιέται περισσότερο και τον επαναφέρει, όπως ένας ανεμοδείκτης. Πρέπει όμως να είναι ίδια, αλλιώς τον γέρνουν προς τη μία πλευρά. Πόσο βοηθούν δεν το ξέρουμε: είναι μια έτοιμη ελέγξιμη υπόθεση για το TC2. Και αν συγκρίνουμε ουρές σε χαρταετούς με διαφορετικά αυτιά, τα αυτιά γίνονται συγχυτικός παράγοντας. <b>Ασφάλεια έξω:</b> μακριά από καλώδια ρεύματος, κεραίες και δρόμους· ποτέ με καταιγίδα ή αστραπές.</div>
 </section>
 
 <!-- ===================== TRANSFER ===================== -->
@@ -408,27 +409,56 @@ function go(p){if(RES.phase!==p){trackPhase();LOG('phase_enter',{from:RES.phase,
 PHASES.forEach(([c,g],i)=>{const b=document.createElement('button');b.dataset.p=c;b.innerHTML=(c==='JOIN'?'0':i)+'. <span class="code">'+c+'</span> · '+g;b.onclick=()=>go(c);nav.appendChild(b)});
 
 /* ================= INTRO: rigid A4 ================= */
+let A4V={yaw:-38,el:18};
 function drawA4(){const a=+document.getElementById('a4slider').value;document.getElementById('a4ang').textContent=a+'°';
-  const r=a*Math.PI/180,cx=200,cy=115,h=70;
-  const x1=cx-h*Math.cos(Math.PI/2-r)*0+(-Math.sin(r))*0, dx=Math.cos(r)*h, dy=Math.sin(r)*h;
-  const lift=Math.sin(2*r)*70, drag=(0.15+Math.sin(r)*Math.sin(r))*70;
+  const r=a*Math.PI/180,lift=Math.sin(2*r)*70,drag=(0.15+Math.sin(r)*Math.sin(r))*70,Wt=14,net=lift-Wt;
+  const yw=A4V.yaw*Math.PI/180,el=A4V.el*Math.PI/180,OX=200,OY=118;
+  // κόσμος: x = κατεύθυνση ανέμου, y = άνοιγμα (βάθος), z = πάνω
+  const P=(x,y,z)=>{const xr=x*Math.cos(yw)-y*Math.sin(yw),yr=x*Math.sin(yw)+y*Math.cos(yw);return[OX+xr,OY-(z*Math.cos(el)-yr*Math.sin(el))]};
+  const pt=q=>q[0].toFixed(1)+','+q[1].toFixed(1);
+  const ln=(A,B,col,w,ex)=>'<line x1="'+A[0].toFixed(1)+'" y1="'+A[1].toFixed(1)+'" x2="'+B[0].toFixed(1)+'" y2="'+B[1].toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'" '+(ex||'')+'/>';
+  const arrow=(v,col,dash)=>ln(P(0,0,0),P(v[0],v[1],v[2]),col,3.5,(dash?'stroke-dasharray="6 4" ':'')+'marker-end="url(#ah)"');
+  const lab=(v,t,col)=>{if(Math.hypot(v[0],v[2])<22)return'';const q=P(v[0]*1.12,v[1],v[2]*1.12+(v[2]>=0?6:-10));return'<text x="'+q[0].toFixed(1)+'" y="'+q[1].toFixed(1)+'" font-size="11" fill="'+col+'" text-anchor="middle">'+t+'</text>'};
   let s='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>';
-  for(let i=0;i<5;i++){const y=40+i*35;s+='<line x1="10" y1="'+y+'" x2="90" y2="'+y+'" stroke="#9fbcc4" stroke-width="2" marker-end="url(#ah)"/>'}
-  s+='<text x="10" y="214" font-size="12" fill="#4a626b">άνεμος →</text>';
-  s+='<line x1="'+(cx-dx)+'" y1="'+(cy+dy)+'" x2="'+(cx+dx)+'" y2="'+(cy-dy)+'" stroke="#16313a" stroke-width="6" stroke-linecap="round"/>'; // γωνία r ως προς τον (οριζόντιο) άνεμο
-  s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+cx+'" y2="'+(cy-lift)+'" stroke="#0f6f7c" stroke-width="4" marker-end="url(#ah)"/>';
-  s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+drag)+'" y2="'+cy+'" stroke="#e07a1f" stroke-width="4" marker-end="url(#ah)"/>';
-  // βάρος (μικρό για νάιλον) και τάση νήματος = αντίθετη της συνισταμένης άνωσης + οπισθέλκουσας + βάρους
-  const Wt=14,net=lift-Wt;
-  s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+cx+'" y2="'+(cy+Wt+8)+'" stroke="#8a6d3b" stroke-width="3" marker-end="url(#ah)"/>';
-  if(net>0){s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx-drag)+'" y2="'+(cy+net)+'" stroke="#6b7c82" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#ah)"/>';
-    s+='<text x="'+(cx-drag-4)+'" y="'+Math.min(200,cy+net+16)+'" font-size="12" fill="#4a626b" text-anchor="middle">τάση νήματος</text>';
+  // έδαφος
+  const G=-95,gp=[[-150,-70],[150,-70],[150,70],[-150,70]].map(([x,y])=>P(x,y,G));
+  s+='<polygon points="'+gp.map(pt).join(' ')+'" fill="#eef4f1" stroke="#d5e2dc"/>';
+  for(let x=-150;x<=150;x+=50)s+=ln(P(x,-70,G),P(x,70,G),'#dde8e3',1);
+  // πλάκα: χορδή c (από κάτω-προσήνεμα προς πάνω-υπήνεμα), άνοιγμα w
+  const h=38,w=52,c=[Math.cos(r)*h,0,Math.sin(r)*h];
+  const K=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[i*c[0],j*w,i*c[2]]);
+  // σκιά στο έδαφος
+  s+='<polygon points="'+K.map(k=>pt(P(k[0],k[1],G))).join(' ')+'" fill="#16313a" opacity=".08"/>';
+  // ρευματογραμμές: πριν την πλάκα ευθείες, μετά (όσες περνούν από κάτω) στρέφονται προς τα κάτω
+  const dz=Math.tan(Math.min(r,1.2))*0.9;
+  [-30,0,30].forEach(y=>[-26,-8,10,28].forEach(z0=>{const hit=Math.abs(z0)<=c[2]+2&&a>2&&a<88;const xh=hit?z0/Math.max(Math.tan(r),.01):0;
+    const L2=Math.min(90,(z0-(G+12))/Math.max(dz,.01));const pts=hit?[P(-160,y,z0),P(xh,y,z0),P(xh+L2,y,z0-L2*dz)]:[P(-160,y,z0),P(160,y,z0)];
+    s+='<polyline points="'+pts.map(pt).join(' ')+'" fill="none" stroke="#9fbcc4" stroke-width="1.3" opacity=".8"/>'}));
+  // νήμα προς το έδαφος (κατεύθυνση τάσης)
+  if(net>0){const L=Math.hypot(drag,net),k=Math.min(170,(-G)/(net/L));const e=[-drag/L*k,0,-net/L*k];s+=ln(P(0,0,0),P(e[0],e[1],Math.max(G,e[2])),'#5f5e5a',1.2);const an=P(e[0],0,G);s+='<circle cx="'+an[0].toFixed(1)+'" cy="'+an[1].toFixed(1)+'" r="3.5" fill="#16313a"/>'}
+  // πλάκα
+  s+='<polygon points="'+K.map(k=>pt(P(...k))).join(' ')+'" fill="#aacde6" fill-opacity=".75" stroke="#16313a" stroke-width="2"/>';
+  // δυνάμεις
+  s+=arrow([0,0,lift],'#0f6f7c')+lab([0,0,lift],'άνωση','#0f6f7c');
+  s+=arrow([drag,0,0],'#e07a1f')+lab([drag,0,0],'οπισθέλκουσα','#b55f12');
+  s+=arrow([0,0,-Wt-8],'#8a6d3b')+(()=>{const q=P(0,0,-Wt-8);return'<text x="'+(q[0]+8).toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" font-size="11" fill="#8a6d3b">βάρος</text>'})();
+  if(net>0){s+=arrow([-drag,0,-net],'#6b7c82',1)+lab([-drag,0,-net],'τάση νήματος','#4a626b');
     const ang=Math.round(Math.atan2(net,drag)*180/Math.PI);
-    s+='<text x="350" y="16" font-size="12" fill="#2e7d4f" text-anchor="end">✔ ανεβαίνει: άνωση &gt; βάρος</text>';
-    s+='<text x="350" y="214" font-size="12" fill="#16313a" text-anchor="end">νήμα ≈ '+ang+'° από το έδαφος</text>'}
-  else s+='<text x="350" y="16" font-size="12" fill="#b23a2e" text-anchor="end">✘ δεν ανεβαίνει: άνωση &lt; βάρος</text>';
+    s+='<text x="355" y="16" font-size="12" fill="#2e7d4f" text-anchor="end">✔ ανεβαίνει: άνωση &gt; βάρος</text>';
+    s+='<text x="355" y="232" font-size="12" fill="#16313a" text-anchor="end">νήμα ≈ '+ang+'° από το έδαφος</text>'}
+  else s+='<text x="355" y="16" font-size="12" fill="#b23a2e" text-anchor="end">✘ δεν ανεβαίνει: άνωση &lt; βάρος</text>';
+  s+='<text x="6" y="232" font-size="12" fill="#4a626b">άνεμος → (από αριστερά)</text>';
   document.getElementById('a4svg').innerHTML=s}
-document.getElementById('a4slider').oninput=drawA4;drawA4();
+document.getElementById('a4slider').oninput=drawA4;
+(function(){const sv=document.getElementById('a4svg');let d=null;
+  sv.style.cursor='grab';sv.style.touchAction='none';
+  sv.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY,A4V.yaw,A4V.el];sv.setPointerCapture(e.pointerId);sv.style.cursor='grabbing'});
+  sv.addEventListener('pointermove',e=>{if(!d)return;A4V.yaw=d[2]+(e.clientX-d[0])*0.5;A4V.el=Math.max(0,Math.min(60,d[3]+(e.clientY-d[1])*0.3));drawA4()});
+  sv.addEventListener('pointerup',()=>{d=null;sv.style.cursor='grab'});
+  document.getElementById('a4side').onclick=()=>{A4V={yaw:0,el:0};drawA4()};
+  document.getElementById('a4iso').onclick=()=>{A4V={yaw:-38,el:18};drawA4()}})();
+drawA4();
+
 
 /* ================= BUILD ================= */
 const K0=CONFIG.kite,K={};for(const k in K0)K[k]=K0[k];const gr=v=>String(v).replace('.',',');
