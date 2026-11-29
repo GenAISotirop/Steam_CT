@@ -1,7 +1,7 @@
 // HT-KITE-01 · ΡΥΘΜΙΣΗ (ένα σημείο για όλες τις σελίδες)
 // Επικολλήστε ανάμεσα στα εισαγωγικά το URL του Google Apps Script (Web app, τελειώνει σε /exec).
 // Κενό = τίποτα δεν στέλνεται· η προσομοίωση δουλεύει κανονικά, ο κοινός πίνακας δεν ενημερώνεται.
-window.KITE_ENDPOINT = '';
+window.KITE_ENDPOINT = 'https://script.google.com/macros/s/AKfycby2vU-RMJyFejOwnptl2Lacj2UqLdz9kdiUEnheY5qx2PFBPruLP4mYJWvpc2UsP-pM/exec';
 
 // Σύνδεσμος συμπλήρωσης του POST ερωτηματολογίου (Google Forms → «Αποστολή» → εικονίδιο συνδέσμου).
 // ΟΧΙ ο σύνδεσμος επεξεργασίας (…/edit). Κενό = δεν εμφανίζεται κουμπί.
