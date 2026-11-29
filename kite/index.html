@@ -61,6 +61,8 @@ canvas{width:100%;height:auto;background:#fbfdfd;border:1px solid var(--line);bo
 .small{font-size:.85rem;color:var(--ink2)}
 .navbtns{display:flex;justify-content:space-between;margin-top:10px}
 .hyp{font-size:1rem;line-height:2.1}
+.real{border-left:4px solid #378add;background:#eef5fb;border-radius:8px;padding:10px 14px;margin:0 0 16px}
+.real b.h{display:block;color:#245f99;margin-bottom:4px}
 .verdict{padding:10px 12px;border-radius:8px;margin-top:10px}
 footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
 @media print{nav,.btn,footer{display:none}section.phase{display:block}}
@@ -129,6 +131,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
       <p class="small">Μια διαίσθηση δεν είναι ακόμη υπόθεση. Θα την ξαναδούμε στο ARGUE.</p>
     </div>
   </div>
+  <div class="real"><b class="h">🪁 Στο πραγματικό πέταγμα</b>Ο αληθινός χαρταετός είναι ένα τέτοιο «A4 με γωνία»: το νήμα και ο χαλινός τον κρατούν γερτό ως προς τον άνεμο, και ο άνεμος τον σπρώχνει προς τα πάνω και προς τα πίσω. Έξω όμως ο αέρας δεν είναι ποτέ σταθερός: δυναμώνει, πέφτει και αλλάζει κατεύθυνση από στιγμή σε στιγμή. Αυτή η αστάθεια θα εμφανιστεί στο TEST ως «θόρυβος».</div>
 </section>
 
 <!-- ===================== BUILD ===================== -->
@@ -152,6 +155,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
       </div>
     </div>
   </div>
+  <div class="real"><b class="h">🪁 Στο πραγματικό πέταγμα</b>Οι χαρταετοί της Καθαράς Δευτέρας έχουν τα ίδια μέρη: σκελετό από καλάμια ή πηχάκια, πανί από χαρτί ή νάιλον, ζύγια και ουρά. Όταν ένας χαρταετός δεν πετά, συνήθως αλλάζουμε ζύγια και ουρά μαζί «μέχρι να πετάξει» — και μετά δεν ξέρουμε ποια αλλαγή βοήθησε. Κάθε «Γιατί;» αυτής της φάσης είναι ένας τρόπος να το αποφύγουμε.</div>
 </section>
 
 <!-- ===================== ARGUE ===================== -->
@@ -197,6 +201,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
     <button class="btn" id="cvCheck" style="margin-top:10px">Έλεγχος σχεδιασμού</button>
     <div class="fb" id="cvFb"></div>
   </div>
+  <div class="real"><b class="h">🪁 Στο πραγματικό πέταγμα</b>Στο πραγματικό πέταγμα το «πετά καλά» κρίνεται συνήθως με το μάτι: «στέκεται ωραία», «ανεβαίνει». Για να συγκρίνετε δύο χαρταετούς έξω χρειάζεστε κάτι μετρήσιμο — π.χ. πόσες βουτιές κάνει σε ένα λεπτό ή πόσο νήμα ξετυλίγει μέχρι να σταθεροποιηθεί — και τον ίδιο άνθρωπο να κρατά το νήμα με τον ίδιο τρόπο.</div>
 </section>
 
 <!-- ===================== TEST ===================== -->
@@ -234,6 +239,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
     <div id="cmpChart"></div>
     <div id="cmpText"></div>
   </div>
+  <div class="real"><b class="h">🪁 Στο πραγματικό πέταγμα</b><b>Με πραγματικό ανεμιστήρα:</b> ίδια θέση ανεμιστήρα και ίδιο σημείο πρόσδεσης (σημαδεμένα με ταινία στο πάτωμα), πλέγμα στον τοίχο και βίντεο από κινητό για να μετρήσετε, τουλάχιστον 3 δοκιμές ανά συνθήκη. <b>Έξω:</b> τον άνεμο δεν τον κλειδώνει κανείς. Αν πετάξετε πρώτα τον έναν χαρταετό και μετά τον άλλον, συγκρίνετε και τον αέρα των δύο στιγμών· γι' αυτό δύο χαρταετοί συγκρίνονται καλύτερα όταν πετούν ταυτόχρονα, δίπλα-δίπλα, με ίδιο μήκος νήματος.</div>
 </section>
 
 <!-- ===================== REFLECT ===================== -->
@@ -264,6 +270,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
     <div id="realOpts" class="row"></div>
     <div class="row" style="margin-top:10px"><button class="btn" id="expBtn">Λήψη σημειώσεων και δεδομένων (.txt)</button><button class="btn sec" onclick="window.print()">Εκτύπωση</button></div>
   </div>
+  <div class="real"><b class="h">🪁 Στο πραγματικό πέταγμα</b>Η προσομοίωση δεν έχει: νήμα που κρεμάει και βαραίνει, πανί που λυγίζει ή κυματίζει, κόμπους που γλιστρούν, ριπές που αλλάζουν κατεύθυνση, άνεμο που είναι πιο δυνατός ψηλά απ' ό,τι κοντά στο έδαφος. Γι' αυτό ένα συμπέρασμα από την οθόνη είναι υπόθεση για τον πραγματικό χαρταετό, όχι απόδειξη. <b>Ασφάλεια έξω:</b> μακριά από καλώδια ρεύματος, κεραίες και δρόμους· ποτέ με καταιγίδα ή αστραπές.</div>
 </section>
 
 <!-- ===================== TRANSFER ===================== -->
