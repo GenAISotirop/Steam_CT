@@ -5,4 +5,4 @@ window.KITE_ENDPOINT = '';
 
 // Σύνδεσμος συμπλήρωσης του POST ερωτηματολογίου (Google Forms → «Αποστολή» → εικονίδιο συνδέσμου).
 // ΟΧΙ ο σύνδεσμος επεξεργασίας (…/edit). Κενό = δεν εμφανίζεται κουμπί.
-window.KITE_POST_URL = '';
+window.KITE_POST_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSe0bMkZW05-QVPfhxT893-xB1QOZeuLv4thpKzZ0wjxRt9iaw/viewform';
