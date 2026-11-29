@@ -590,8 +590,8 @@ function dl(name,text,type){const a=document.createElement('a');a.href=URL.creat
 document.getElementById('csvBtn').onclick=()=>LOG('download_csv',{})||dl('htkite_data.csv','﻿'+csv(),'text/csv;charset=utf-8');
 
 /* ================= REFLECT ================= */
-function reflectSummary(){const G=groups(),ref=CONFIG.reference[S.iv];const dirTxt={down:'μικρότερη/ο',up:'μεγαλύτερη/ο',same:'ίδια/ο'}[S.dir]||'(δεν δηλώθηκε)';
-  let h='<b>Υπόθεση:</b> ΑΝ αλλάξουμε '+VARNAME[S.iv]+', ΤΟΤΕ '+dvText()+' θα γίνει '+dirTxt+', ΕΠΕΙΔΗ '+(document.getElementById('hBec').value||'…')+'<br><b>Δεδομένα (έγκυρες δοκιμές):</b> '+G.map(g=>LABELS[S.iv][g.l]+': '+(g.n?'μ.ό. '+g.mean.toFixed(1)+' '+unitTxt()+', εύρος '+g.min+'–'+g.max+', n='+g.n:'—')).join(' · ');
+function reflectSummary(){const G=groups(),ref=CONFIG.reference[S.iv];const dirTxt={down:'μικρότερη/ο',up:'μεγαλύτερη/ο',same:'ίδια/ο'}[S.dir]||'… [δεν επιλέξατε κατεύθυνση στο ARGUE]';
+  let h='<b>Υπόθεση:</b> ΑΝ αλλάξουμε '+VARNAME[S.iv]+', ΤΟΤΕ '+dvText()+' θα γίνει '+dirTxt+', ΕΠΕΙΔΗ '+(document.getElementById('hBec').value||'… [δεν γράψατε αιτιολόγηση στο ARGUE]')+'<br><b>Δεδομένα (έγκυρες δοκιμές):</b> '+G.map(g=>LABELS[S.iv][g.l]+': '+(g.n?'μ.ό. '+g.mean.toFixed(1)+' '+unitTxt()+', εύρος '+g.min+'–'+g.max+', n='+g.n:'—')).join(' · ');
   const ex=S.trials.filter(t=>t.pilot||t.conf.length).length;if(ex)h+='<br><span class="small">'+ex+' δοκιμή(-ές) εξαιρέθηκαν (πιλότος ή συγχυτικός παράγοντας).</span>';
   h+='<br><span class="small">Το μοντέλο είναι ποιοτικό: η ουρά προσθέτει απόσβεση (μέσω οπισθέλκουσας) και λίγη μάζα· οι ριπές του ανεμιστήρα δίνουν τον θόρυβο. Δεν αντικαθιστά το πραγματικό πείραμα.</span>';
   document.getElementById('refSummary').innerHTML=h;document.getElementById('predEcho').textContent='«'+(store.get('t_h_predict','')||'— δεν γράψατε πρόβλεψη —')+'»'}
