@@ -128,8 +128,8 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
       <p class="small">Κρατήστε (ή φανταστείτε) ένα άκαμπτο χαρτόνι A4 μπροστά σε ανεμιστήρα. Αλλάξτε τη γωνία του και δείτε τι «νιώθει» το χέρι σας.</p>
       <svg id="a4svg" viewBox="0 0 360 220" width="100%"></svg>
       <div class="row"><label>Γωνία ως προς τον άνεμο: <b id="a4ang">20°</b></label><input id="a4slider" type="range" min="0" max="90" value="20" style="flex:1"></div>
-      <p class="small">Τόξα: <span style="color:#0f6f7c">■ άνωση</span> (κάθετα στον άνεμο) · <span style="color:#e07a1f">■ οπισθέλκουσα</span> (προς την κατεύθυνση του ανέμου) · <span style="color:#6b7c82">- - τάση νήματος</span> (η δύναμη με την οποία το νήμα — ή το χέρι μας — κρατά τον χαρταετό: ίση και αντίθετη με τις δύο άλλες μαζί). Ποιοτικό μοντέλο, όχι μετρήσεις.</p>
-      <p class="small"><b>Δοκιμάστε:</b> σε ποια γωνία το νήμα γίνεται πιο όρθιο, δηλαδή ο χαρταετός θα στεκόταν πιο ψηλά; Τι γίνεται όταν το χαρτόνι είναι σχεδόν κάθετο στον άνεμο;</p>
+      <p class="small">Τόξα: <span style="color:#0f6f7c">■ άνωση</span> (κάθετα στον άνεμο) · <span style="color:#e07a1f">■ οπισθέλκουσα</span> (προς την κατεύθυνση του ανέμου) · <span style="color:#8a6d3b">■ βάρος</span> (λόγω μάζας· μικρό για το νάιλον) · <span style="color:#6b7c82">- - τάση νήματος</span> (η δύναμη με την οποία το νήμα — ή το χέρι μας — κρατά τον χαρταετό: ίση και αντίθετη με τις δύο άλλες μαζί). Ποιοτικό μοντέλο, όχι μετρήσεις.</p>
+      <p class="small"><b>Γιατί ανεβαίνει;</b> Το γερτό χαρτόνι εκτρέπει τον αέρα προς τα κάτω· ο αέρας, με τη σειρά του, το σπρώχνει προς τα πάνω (άνωση) και προς τα πίσω (οπισθέλκουσα). Ανεβαίνει όταν η άνωση ξεπερνά το βάρος. Το νήμα είναι απαραίτητο: χωρίς αυτό ο χαρταετός θα έφευγε μαζί με τον άνεμο, ο αέρας δεν θα «χτυπούσε» πια πάνω του και θα έπεφτε.</p><p class="small"><b>Δοκιμάστε:</b> σε ποιες γωνίες δεν ανεβαίνει, και γιατί στις δύο άκρες (0° και 90°); Σε ποια γωνία το νήμα γίνεται πιο όρθιο, δηλαδή ο χαρταετός θα στεκόταν πιο ψηλά;</p>
     </div>
     <div class="card">
       <h3>Η πρώτη μας διαίσθηση</h3>
@@ -418,11 +418,15 @@ function drawA4(){const a=+document.getElementById('a4slider').value;document.ge
   s+='<line x1="'+(cx-dx)+'" y1="'+(cy+dy)+'" x2="'+(cx+dx)+'" y2="'+(cy-dy)+'" stroke="#16313a" stroke-width="6" stroke-linecap="round"/>'; // γωνία r ως προς τον (οριζόντιο) άνεμο
   s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+cx+'" y2="'+(cy-lift)+'" stroke="#0f6f7c" stroke-width="4" marker-end="url(#ah)"/>';
   s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+drag)+'" y2="'+cy+'" stroke="#e07a1f" stroke-width="4" marker-end="url(#ah)"/>';
-  // τάση νήματος = αντίθετη της συνισταμένης άνωσης + οπισθέλκουσας (το βάρος του νάιλον αμελείται)
-  s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx-drag)+'" y2="'+(cy+lift)+'" stroke="#6b7c82" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#ah)"/>';
-  const ang=Math.round(Math.atan2(lift,drag)*180/Math.PI);
-  s+='<text x="'+(cx-drag-4)+'" y="'+Math.min(212,cy+lift+16)+'" font-size="12" fill="#4a626b" text-anchor="middle">τάση νήματος</text>';
-  s+='<text x="350" y="214" font-size="12" fill="#16313a" text-anchor="end">νήμα ≈ '+ang+'° από το έδαφος</text>';
+  // βάρος (μικρό για νάιλον) και τάση νήματος = αντίθετη της συνισταμένης άνωσης + οπισθέλκουσας + βάρους
+  const Wt=14,net=lift-Wt;
+  s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+cx+'" y2="'+(cy+Wt+8)+'" stroke="#8a6d3b" stroke-width="3" marker-end="url(#ah)"/>';
+  if(net>0){s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx-drag)+'" y2="'+(cy+net)+'" stroke="#6b7c82" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#ah)"/>';
+    s+='<text x="'+(cx-drag-4)+'" y="'+Math.min(200,cy+net+16)+'" font-size="12" fill="#4a626b" text-anchor="middle">τάση νήματος</text>';
+    const ang=Math.round(Math.atan2(net,drag)*180/Math.PI);
+    s+='<text x="350" y="16" font-size="12" fill="#2e7d4f" text-anchor="end">✔ ανεβαίνει: άνωση &gt; βάρος</text>';
+    s+='<text x="350" y="214" font-size="12" fill="#16313a" text-anchor="end">νήμα ≈ '+ang+'° από το έδαφος</text>'}
+  else s+='<text x="350" y="16" font-size="12" fill="#b23a2e" text-anchor="end">✘ δεν ανεβαίνει: άνωση &lt; βάρος</text>';
   document.getElementById('a4svg').innerHTML=s}
 document.getElementById('a4slider').oninput=drawA4;drawA4();
 
