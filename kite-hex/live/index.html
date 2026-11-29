@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Κοινός πίνακας αποτελεσμάτων · εξάγωνο | HT-KITE-01-HEX</title>
+<style>
+.viz-root{color-scheme:light;
+  --surface-1:#ffffff;--surface-2:#f4f8f9;--page:#eaf4f7;--line:#dfe8eb;--grid:#e9eef0;
+  --text-primary:#16313a;--text-secondary:#5b6f76;
+  --series-1:#257de0;--series-2:#f47230;--series-3:#00b894;
+  --accent:#0f6f7c;--track:#e3ecef}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif;background:var(--page);color:var(--text-primary);line-height:1.45}
+header{background:#16313a;color:#fff;padding:14px 22px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+header h1{margin:0;font-size:1.3rem}
+header .meta{font-size:.9rem;opacity:.85}
+header .link{margin-left:auto;font-size:.9rem;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:6px}
+header .link b{font-family:ui-monospace,Consolas,monospace;font-weight:600}
+main{max-width:1200px;margin:0 auto;padding:18px 22px}
+.demo{background:#fff4e0;border:1px solid #f0d7a8;color:#7a5410;border-radius:8px;padding:8px 12px;margin-bottom:14px;font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;font-size:.92rem}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface-1)}
+.seg button{border:0;background:transparent;padding:6px 12px;font:inherit;cursor:pointer;color:var(--text-secondary)}
+.seg button.on{background:var(--accent);color:#fff}
+.status{margin-left:auto;color:var(--text-secondary);font-size:.85rem}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+@media(max-width:800px){.tiles{grid-template-columns:1fr}}
+.tile{background:var(--surface-1);border-radius:12px;padding:14px 18px}
+.tile .num{font-size:2.6rem;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.tile .num small{font-size:1.1rem;font-weight:500;color:var(--text-secondary)}
+.tile .lbl{color:var(--text-secondary);font-size:.92rem;margin-top:4px}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface-1);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.card h2{margin:0 0 2px;font-size:1.05rem}
+.card .sub{color:var(--text-secondary);font-size:.86rem;margin:0 0 10px}
+svg text{font-family:inherit}
+.meter{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:10px 0 14px}
+.meter .name{font-size:.92rem}
+.meter .fig{font-size:.92rem;font-variant-numeric:tabular-nums;text-align:right;color:var(--text-secondary)}
+.meter .track{grid-column:1/3;height:10px;background:var(--track);border-radius:5px;overflow:hidden;display:flex}
+.meter .bar{height:100%;background:var(--accent);border-radius:5px}
+.q{font-size:1.5rem;font-weight:700;text-align:center;padding:16px;background:var(--surface-1);border-radius:12px;margin-bottom:14px}
+.q span{color:var(--accent)}
+details{font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+th{color:var(--text-secondary);font-weight:600}
+.tip{position:fixed;pointer-events:none;background:#16313a;color:#fff;font-size:.85rem;padding:6px 9px;border-radius:6px;display:none;z-index:9;white-space:nowrap}
+.hub input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;min-width:220px}
+.hub .btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.hub .btn.sec{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.hub .links{margin-top:12px;display:none}
+.hub .lrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;padding:8px 10px;background:var(--surface-2);border-radius:8px}
+.hub .lrow code{flex:1;min-width:260px;font-size:.95rem}
+.hub .warn{color:#8a5a00;font-size:.88rem;margin-top:6px}
+header a.back{color:#fff;font-size:.9rem;opacity:.85}
+.empty{color:var(--text-secondary);text-align:center;padding:50px 10px}
+header .tbtn{background:#f47230;color:#fff;border:0;border-radius:6px;padding:5px 12px;font:inherit;font-size:.9rem;cursor:pointer;font-weight:600}
+.tmr{position:fixed;inset:0;background:rgba(10,30,36,.94);z-index:20;display:none;color:#fff;overflow:auto}
+.tmr.on{display:block}
+.tmr .in{max-width:1100px;margin:0 auto;padding:22px;display:grid;grid-template-columns:3fr 2fr;gap:22px}
+@media(max-width:900px){.tmr .in{grid-template-columns:1fr}}
+.tmr .top{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tmr .top h2{margin:0;font-size:1.3rem}
+.tmr .x{margin-left:auto;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.tmr .face{background:#16313a;border-radius:16px;padding:22px;text-align:center}
+.tmr .ph{font-size:1.5rem;font-weight:700;letter-spacing:.02em;min-height:2.1rem}
+.tmr .big{font-size:9rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin:10px 0}
+.tmr .big.rel{color:#f47230}.tmr .big.meas{color:#fff}.tmr .big.end{color:#00b894;font-size:6rem}
+.tmr .segs{display:flex;gap:6px;justify-content:center;margin:8px 0 14px}
+.tmr .segs i{width:46px;height:12px;border-radius:6px;background:rgba(255,255,255,.15)}
+.tmr .segs i.done{background:#00b894}.tmr .segs i.cur{background:#f47230}
+.tmr .ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.tmr .ctl button{font:inherit;font-size:1.1rem;padding:10px 20px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+.tmr .go{background:#f47230;color:#fff}.tmr .stop{background:#fff;color:#16313a}
+.tmr .trial{font-size:1.05rem;opacity:.85;margin-top:12px}
+.tmr label{font-size:.95rem;opacity:.9}
+.tmr .rules{background:#fff;color:#16313a;border-radius:16px;padding:18px 20px}
+.tmr .rules h3{margin:0 0 8px;font-size:1.1rem}
+.tmr .rules ol{margin:0;padding-left:20px}.tmr .rules li{margin:6px 0}
+.tmr .rules .seq{margin-top:12px;font-size:.9rem;color:var(--text-secondary);border-top:1px solid var(--line);padding-top:10px}
+</style>
+</head>
+<body class="viz-root">
+<header>
+  <h1>🪁 Κοινός πίνακας αποτελεσμάτων · εξάγωνο</h1>
+  <span class="meta" id="meta">HT-KITE-01-HEX · μήκος ουράς</span>
+  <span class="link" id="plinkWrap">Σύνδεσμος για τους/τις συμμετέχοντες/ουσες: <b id="plink"></b></span>
+  <button class="tbtn" id="tOpen" type="button">⏱ Χρονόμετρο δοκιμής</button>
+  <a class="back" id="backLink" href="./?all=1">Προηγούμενοι πίνακες →</a>
+</header>
+<div class="tmr" id="tmr" role="dialog" aria-label="Χρονόμετρο δοκιμής με ανεμιστήρα">
+ <div class="in">
+  <div class="top"><h2>⏱ Χρονόμετρο δοκιμής · ανεμιστήρας</h2><span style="opacity:.8">για υβριδικό και δια ζώσης· στο εξ αποστάσεως για επίδειξη</span><button class="x" id="tClose" type="button">✕ Πίσω στον πίνακα</button></div>
+  <div class="face">
+   <div class="ph" id="tPh">Έτοιμοι/ες;</div>
+   <div class="big" id="tBig">30</div>
+   <div class="segs" id="tSegs"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="ctl">
+    <button class="go" id="tGo" type="button">▶ Έναρξη δοκιμής</button>
+    <button class="stop" id="tStop" type="button">↺ Μηδενισμός</button>
+   </div>
+   <div class="ctl" style="margin-top:12px">
+    <label><input type="checkbox" id="tTick" checked> σήμα κάθε 5″</label>
+    <label><input type="checkbox" id="tSnd" checked> ήχος</label>
+   </div>
+   <div class="trial" id="tTrial">Δοκιμή 1 · Πλήκτρο διαστήματος = έναρξη/διακοπή</div>
+  </div>
+  <div class="rules">
+   <h3>Κανόνας απελευθέρωσης — ίδιος σε κάθε δοκιμή</h3>
+   <ol>
+    <li>Ο ανεμιστήρας δουλεύει <b>ήδη</b>, στην ίδια ταχύτητα, στο σημαδεμένο σημείο.</li>
+    <li><b>Το ίδιο άτομο</b> κρατά τον χαρταετό από τον σταυρό, στο κέντρο της ζώνης, με το νήμα τεντωμένο.</li>
+    <li>Στο «ΑΦΗΣΤΕ» απλώς <b>ανοίγει τα δάχτυλα</b>: χωρίς ώθηση, χωρίς πέταμα.</li>
+    <li>Τα <b>πρώτα 2″ δεν μετράνε</b> (σταθεροποίηση). Η μέτρηση αρχίζει με το δεύτερο σήμα και κρατά 30″, όπως στην προσομοίωση.</li>
+    <li>Αν πέσει <b>πριν αρχίσει η μέτρηση</b>, η δοκιμή δεν μετρά· την ξανακάνουμε.</li>
+   </ol>
+   <div class="seq"><b>Τι ακούτε:</b> 3 χαμηλά «μπιπ» (3-2-1) → ψηλό «ΑΦΗΣΤΕ» → 2″ σιωπή → σήμα «ΜΕΤΡΑΜΕ» → μικρό σήμα κάθε 5″ → μακρύ σήμα «ΤΕΛΟΣ» στα 30″. Γράψτε τη μέτρηση αμέσως μετά.</div>
+  </div>
+ </div>
+</div>
+<main class="hub" id="hub" style="display:none">
+  <div class="card">
+    <h2>Πώς δουλεύει</h2>
+    <p class="sub" style="margin:0">Κάθε μέρα δημιουργείται <b>αυτόματα</b> νέος πίνακας με την ημερομηνία της ημέρας. Οι σύνδεσμοι είναι πάντα οι ίδιοι: <b id="lP2"></b> για τους/τις συμμετέχοντες/ουσες και <b id="lB2"></b> για την κοινή οθόνη. <a href="./">→ Σημερινός πίνακας</a></p>
+  </div>
+  <div class="card">
+    <h2>Προηγούμενοι πίνακες</h2>
+    <p class="sub">Ένας πίνακας ανά workshop· τα αποτελέσματα μένουν αποθηκευμένα.</p>
+    <div id="sessList" class="sub">Φόρτωση…</div>
+  </div>
+</main>
+<main id="boardView">
+  <div class="demo" id="demo" style="display:none">ΔΕΔΟΜΕΝΑ ΕΠΙΔΕΙΞΗΣ — όχι πραγματικά αποτελέσματα</div>
+  <div class="filters">
+    <span>Κριτήριο:</span>
+    <div class="seg" id="critSeg"><button data-c="stab" class="on">Έξοδοι από τη ζώνη</button><button data-c="height">Ύψος</button></div>
+    <span class="status" id="status">—</span>
+  </div>
+  <div class="tiles">
+    <div class="tile"><div class="num" id="tN">0</div><div class="lbl" id="tNl">αποτελέσματα στον πίνακα</div></div>
+    <div class="tile"><div class="num" id="tS1">—</div><div class="lbl" id="tS1l">βρήκαν σήμα: καμία ουρά έναντι Χ</div></div>
+    <div class="tile"><div class="num" id="tS2">—</div><div class="lbl" id="tS2l">βρήκαν σήμα: 2Χ έναντι Χ</div></div>
+  </div>
+  <div class="q">Γιατί δεν βγήκαμε όλοι/ες <span>ίδιοι/ες</span>;</div>
+  <div class="grid2">
+    <div class="card">
+      <h2 id="c1t">Τα αποτελέσματα όλων, ανά συνθήκη</h2>
+      <p class="sub" id="c1s">Κάθε κατακόρυφη γραμμή είναι ένας/μία συμμετέχων/ουσα: από τη μικρότερη ως τη μεγαλύτερη τιμή του · ● ο μέσος όρος του/της · ┄ ο διάμεσος όλων</p>
+      <div id="chart"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Σήμα ή θόρυβος;</h2>
+        <p class="sub">Πόσοι βρήκαν ότι τα εύρη δεν επικαλύπτονται</p>
+        <div id="verdicts"></div>
+      </div>
+      <div class="card">
+        <h2>Οι υποθέσεις μας</h2>
+        <p class="sub">«ΑΝ αλλάξουμε το μήκος της ουράς, ΤΟΤΕ … θα γίνει …»</p>
+        <div id="hyps"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card"><details><summary>Πίνακας με όλες τις τιμές</summary><div id="table"></div></details></div>
+</main>
+<div class="tip" id="tip"></div>
+<script>document.write('<script src="../config.js?v='+Date.now()+'"><\/script>')</script>
+<script>
+const P=new URLSearchParams(location.search);
+const clean=x=>String(x||'').replace(/[^\w-]/g,'').slice(0,30);
+const TODAY=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});
+const HUB=P.get('all')==='1';
+const SNAME=clean(P.get('s'))||TODAY,SESSION='hex-'+SNAME; // ξεχωριστοί πίνακες από τον ρόμβο
+const DEMO=P.get('demo')==='1';
+const ENDPOINT=window.KITE_ENDPOINT||'';
+const LEVELS=[['none','Καμία ουρά','var(--series-1)'],['X','Ουρά Χ ★','var(--series-2)'],['X2','Ουρά 2Χ','var(--series-3)']];
+let crit='stab',ROWS=[];
+const plink=new URL('../'+(P.get('s')?'?s='+SNAME:''),location.href).href.replace(/^https?:\/\//,'');
+document.getElementById('plink').textContent=plink;
+document.getElementById('meta').textContent='HT-KITE-01-HEX · εξάγωνο · μήκος ουράς · '+(SNAME===TODAY&&!P.get('s')?'σημερινός πίνακας ('+SNAME+')':'πίνακας: '+SNAME);
+document.querySelectorAll('#critSeg button').forEach(b=>b.onclick=()=>{crit=b.dataset.c;document.querySelectorAll('#critSeg button').forEach(x=>x.classList.toggle('on',x===b));render()});
+
+function demoRows(){let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;const out=[];
+  const base={none:39,X:9,X2:1.5};const dirs=['down','down','down','down','up','same','down'];
+  for(let i=0;i<16;i++){const lv={};const v={};for(const k in base){const m=Math.max(0,base[k]+(r()-0.5)*(k==='none'?3:k==='X'?10:2));const sp=k==='none'?1+r()*2:k==='X'?2+r()*8:r()*2;lv[k]={n:3+Math.floor(r()*3),mean:Math.round(m*10)/10,min:Math.max(0,Math.round(m-sp*r())),max:Math.round(m+sp*r()+(k==='X'?1:0))}}
+    for(const k of ['none','X2']){v[k]=(lv[k].min>lv.X.max||lv[k].max<lv.X.min)?'signal':'overlap'}
+    out.push({k:'p'+(i+1),iv:'tail',crit:i===15?'height':'stab',dir:dirs[i%7],levels:lv,verdicts:v})}
+  return out}
+
+async function load(){
+  const st=document.getElementById('status');
+  if(DEMO){ROWS=demoRows();document.getElementById('demo').style.display='block';st.textContent='επίδειξη';render();return}
+  if(!ENDPOINT){st.textContent='Δεν έχει ρυθμιστεί το endpoint (kite/config.js).';render();return}
+  try{const res=await fetch(ENDPOINT+'?action=board&session='+encodeURIComponent(SESSION),{cache:'no-store'});const j=await res.json();
+    ROWS=j.rows||[];st.textContent='ενημέρωση '+new Date().toLocaleTimeString('el-GR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · ανανεώνεται κάθε 10″';render()}
+  catch(e){st.textContent='Σφάλμα σύνδεσης — νέα προσπάθεια σε 10″'}}
+
+function rowsFor(c){return ROWS.filter(r=>r.iv==='tail'&&r.crit===c)}
+function median(a){if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+
+function render(){
+  const R=rowsFor(crit);const unit=crit==='stab'?'έξοδοι από τη ζώνη ±15 εκ. σε 30″ · λιγότερες = πιο σταθερός':'μέσο ύψος (εκ.) · μεγαλύτερο = ψηλότερα';
+  document.getElementById('tN').textContent=R.length;document.getElementById('tNl').textContent='αποτελέσματα στον πίνακα'+(ROWS.length>R.length?' · +'+(ROWS.length-R.length)+' με άλλο κριτήριο ή μεταβλητή':'');
+  const vs=k=>{const a=R.filter(r=>r.verdicts&&r.verdicts[k]);const s=a.filter(r=>r.verdicts[k]==='signal').length;return{s,n:a.length}};
+  const v1=vs('none'),v2=vs('X2');
+  document.getElementById('tS1').innerHTML=v1.n?v1.s+' <small>από '+v1.n+'</small>':'—';
+  document.getElementById('tS2').innerHTML=v2.n?v2.s+' <small>από '+v2.n+'</small>':'—';
+  document.getElementById('c1s').textContent='Κάθε κατακόρυφη γραμμή είναι ένας/μία συμμετέχων/ουσα: από τη μικρότερη ως τη μεγαλύτερη τιμή του · ● ο μέσος όρος του/της · ┄ ο διάμεσος όλων · '+unit;
+  chart(R);meters(v1,v2,R);table(R)}
+
+function chart(R){
+  const el=document.getElementById('chart');
+  if(!R.length){el.innerHTML='<div class="empty">Αναμονή για αποτελέσματα…<br>Στην προσομοίωση: TEST → «📤 Στείλε στον κοινό πίνακα»</div>';return}
+  const W=760,H=380,pl=48,pr=12,pt=14,pb=44,cw=(W-pl-pr)/3;
+  let max=0;R.forEach(r=>LEVELS.forEach(([k])=>{const l=r.levels&&r.levels[k];if(l)max=Math.max(max,l.max)}));
+  const stepY=crit==='stab'?5:25;max=Math.max(crit==='stab'?10:25,Math.ceil(max/stepY)*stepY);const Y=v=>pt+(H-pt-pb)*(1-Math.max(0,v)/max);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Εύρη τιμών ανά συμμετέχοντα/ουσα και συνθήκη">';
+  for(let v=0;v<=max;v+=stepY){s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--grid)" stroke-width="1"/><text x="'+(pl-8)+'" y="'+(Y(v)+4)+'" font-size="12" text-anchor="end" fill="var(--text-secondary)">'+v+'</text>'}
+  LEVELS.forEach(([k,lab,col],ci)=>{const x0=pl+ci*cw,pad=18,span=cw-2*pad;
+    const pts=R.map(r=>r.levels&&r.levels[k]).map((l,i)=>[l,R[i]]).filter(p=>p[0]);
+    pts.forEach(([l,r],i)=>{const x=x0+pad+(pts.length===1?span/2:span*i/(pts.length-1));
+      const tip=r.k+' · '+lab.replace(' ★','')+' · μ.ό. '+l.mean+(crit==='stab'?' φορές':' εκ.')+' · εύρος '+l.min+'–'+l.max+' · '+l.n+' δοκιμές';
+      s+='<g data-tip="'+tip+'"><rect x="'+(x-7)+'" y="'+(Y(l.max)-7)+'" width="14" height="'+(Y(l.min)-Y(l.max)+14)+'" fill="transparent"/>'+
+        '<line x1="'+x+'" x2="'+x+'" y1="'+Y(l.max)+'" y2="'+Y(l.min)+'" stroke="'+col+'" stroke-width="3" stroke-linecap="round" opacity=".55"/>'+
+        '<circle cx="'+x+'" cy="'+Y(l.mean)+'" r="5" fill="'+col+'" stroke="var(--surface-1)" stroke-width="2"/></g>'});
+    const md=median(pts.map(p=>p[0].mean));
+    if(md!==null)s+='<line x1="'+(x0+6)+'" x2="'+(x0+cw-6)+'" y1="'+Y(md)+'" y2="'+Y(md)+'" stroke="var(--text-primary)" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    s+='<rect x="'+(x0+cw/2-95)+'" y="'+(H-pb+14)+'" width="10" height="10" rx="2" fill="'+col+'"/><text x="'+(x0+cw/2-80)+'" y="'+(H-pb+23)+'" font-size="12.5" fill="var(--text-primary)">'+lab+' (n='+pts.length+')'+(md!==null?' · διάμεσος '+Math.round(md):'')+'</text>';
+    if(ci)s+='<line x1="'+x0+'" x2="'+x0+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="var(--line)" stroke-width="1"/>'});
+  s+='</svg>';el.innerHTML=s;
+  const tip=document.getElementById('tip');
+  el.querySelectorAll('[data-tip]').forEach(g=>{g.onmousemove=e=>{tip.textContent=g.dataset.tip;tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px'};g.onmouseleave=()=>tip.style.display='none'})}
+
+function meterRow(name,a,n){const pct=n?Math.round(100*a/n):0;
+  return '<div class="meter"><span class="name">'+name+'</span><span class="fig">'+(n?a+' / '+n+' · '+pct+'%':'—')+'</span><div class="track"><div class="bar" style="width:'+pct+'%"></div></div></div>'}
+function meters(v1,v2,R){
+  document.getElementById('verdicts').innerHTML=meterRow('Καμία ουρά έναντι Χ',v1.s,v1.n)+meterRow('2Χ έναντι Χ',v2.s,v2.n);
+  const d={down:0,up:0,same:0};R.forEach(r=>{if(d[r.dir]!==undefined)d[r.dir]++});const n=d.down+d.up+d.same;
+  const W={down:crit==='stab'?'λιγότερες έξοδοι':'μικρότερο ύψος',up:crit==='stab'?'περισσότερες έξοδοι':'μεγαλύτερο ύψος',same:'καμία διαφορά'};
+  document.getElementById('hyps').innerHTML=['down','up','same'].map(k=>meterRow(W[k],d[k],n)).join('')}
+
+function table(R){
+  let h='<table><thead><tr><th>#</th>'+LEVELS.map(([,l])=>'<th>'+l.replace(' ★','')+': μ.ό. (εύρος)</th>').join('')+'<th>σήμα καμία/Χ</th><th>σήμα 2Χ/Χ</th></tr></thead><tbody>';
+  R.forEach(r=>{h+='<tr><td>'+r.k+'</td>'+LEVELS.map(([k])=>{const l=r.levels&&r.levels[k];return'<td>'+(l?l.mean+' ('+l.min+'–'+l.max+')':'—')+'</td>'}).join('')+
+    '<td>'+({signal:'ναι',overlap:'όχι'}[(r.verdicts||{}).none]||'—')+'</td><td>'+({signal:'ναι',overlap:'όχι'}[(r.verdicts||{}).X2]||'—')+'</td></tr>'});
+  document.getElementById('table').innerHTML=h+'</tbody></table>'}
+
+const BASE=new URL('../',location.href).href, LIVE=new URL('./',location.href).href;
+function fmt(d){try{return new Date(d).toLocaleString('el-GR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return d}}
+let SESS=[];
+async function hub(){
+  document.getElementById('hub').style.display='block';document.getElementById('boardView').style.display='none';
+  document.getElementById('plinkWrap').style.display='none';document.getElementById('backLink').style.display='none';
+  document.getElementById('meta').textContent='HT-KITE-01-HEX · εξάγωνο · όλοι οι πίνακες';
+  document.getElementById('lP2').textContent=BASE.replace(/^https?:\/\//,'');document.getElementById('lB2').textContent=LIVE.replace(/^https?:\/\//,'');
+  const L=document.getElementById('sessList');
+  if(!ENDPOINT){L.textContent='Δεν έχει ρυθμιστεί το endpoint (kite/config.js).'}
+  else{try{const j=await fetch(ENDPOINT+'?action=sessions',{cache:'no-store'}).then(r=>r.json());SESS=(j.sessions||[]).filter(x=>String(x.session).startsWith('hex-')).map(x=>Object.assign({},x,{session:String(x.session).slice(4)}));
+    L.innerHTML=SESS.length?'<table><thead><tr><th>Πίνακας</th><th>Αποτελέσματα</th><th>Πρώτη αποστολή</th><th>Τελευταία</th><th></th></tr></thead><tbody>'+SESS.map(x=>'<tr><td><b>'+x.session+'</b></td><td>'+x.n+'</td><td>'+fmt(x.first)+'</td><td>'+fmt(x.last)+'</td><td><a href="'+LIVE+'?s='+encodeURIComponent(x.session)+'">Άνοιγμα πίνακα</a></td></tr>').join('')+'</tbody></table>':'Δεν υπάρχουν ακόμη πίνακες με αποτελέσματα.'}
+  catch(e){L.textContent='Σφάλμα σύνδεσης.'}}
+}
+
+/* ---------- Χρονόμετρο δοκιμής (ανεμιστήρας) ---------- */
+const TM={ac:null,oscs:[],t0:0,run:false,raf:0,trial:1,COUNT:3,SETTLE:2,MEAS:30,STEP:5};
+const $=id=>document.getElementById(id);
+function tone(at,f,d,v){if(!$('tSnd').checked)return;const a=TM.ac,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v||.35,at+.01);g.gain.setValueAtTime(v||.35,at+d-.03);g.gain.linearRampToValueAtTime(0,at+d);
+  o.connect(g).connect(a.destination);o.start(at);o.stop(at+d+.02);TM.oscs.push(o)}
+function tStart(){
+  if(TM.run)return;TM.ac=TM.ac||new (window.AudioContext||window.webkitAudioContext)();TM.ac.resume();
+  const T=TM.ac.currentTime+.15;TM.t0=T;TM.run=true;TM.oscs=[];
+  for(let i=0;i<TM.COUNT;i++)tone(T+i,440,.12);
+  const R=T+TM.COUNT;tone(R,880,.4,.45);
+  const M=R+TM.SETTLE;tone(M,660,.18);tone(M+.25,660,.18);
+  if($('tTick').checked)for(let k=1;k<TM.MEAS/TM.STEP;k++)tone(M+k*TM.STEP,990,.08,.3);
+  tone(M+TM.MEAS,520,.9,.45);
+  $('tGo').disabled=true;$('tStop').textContent='■ Διακοπή';cancelAnimationFrame(TM.raf);tLoop()}
+function tStop(silent){TM.oscs.forEach(o=>{try{o.stop()}catch(e){}});TM.oscs=[];TM.run=false;cancelAnimationFrame(TM.raf);$('tGo').disabled=false;$('tStop').textContent='↺ Μηδενισμός';
+  if(!silent){$('tPh').textContent='Διακόπηκε — η δοκιμή δεν μετρά';$('tBig').className='big';$('tBig').textContent='30';segs(-1)}}
+function segs(cur){[...$('tSegs').children].forEach((e,i)=>{e.className=cur<0?'':i<cur?'done':i===cur?'cur':''})}
+function tLoop(){
+  const t=TM.ac.currentTime-TM.t0,big=$('tBig'),ph=$('tPh');
+  if(t<0){ph.textContent='Ετοιμαστείτε…';big.className='big rel';big.textContent='3';segs(-1)}
+  else if(t<TM.COUNT){ph.textContent='Κρατήστε τον στο κέντρο της ζώνης';big.className='big rel';big.textContent=String(TM.COUNT-Math.floor(t));segs(-1)}
+  else if(t<TM.COUNT+TM.SETTLE){ph.textContent=t<TM.COUNT+.9?'ΑΦΗΣΤΕ — χωρίς ώθηση':'Σταθεροποίηση · δεν μετράμε ακόμη';big.className='big rel';big.textContent=t<TM.COUNT+.9?'ΑΦΗΣΤΕ':'…';big.style.fontSize=t<TM.COUNT+.9?'6rem':'';segs(-1)}
+  else if(t<TM.COUNT+TM.SETTLE+TM.MEAS){const m=t-TM.COUNT-TM.SETTLE;big.style.fontSize='';ph.textContent='ΜΕΤΡΑΜΕ · διάστημα '+(Math.floor(m/TM.STEP)+1)+' από '+(TM.MEAS/TM.STEP);
+    big.className='big meas';big.textContent=String(Math.ceil(TM.MEAS-m));segs(Math.floor(m/TM.STEP))}
+  else{big.style.fontSize='';big.className='big end';big.textContent='ΤΕΛΟΣ';ph.textContent='Γράψτε τη μέτρηση της δοκιμής '+TM.trial;segs(6);
+    TM.run=false;$('tGo').disabled=false;$('tStop').textContent='↺ Μηδενισμός';TM.trial++;$('tTrial').textContent='Επόμενη: δοκιμή '+TM.trial+' · Πλήκτρο διαστήματος = έναρξη/διακοπή';$('tGo').textContent='▶ Επόμενη δοκιμή';return}
+  TM.raf=requestAnimationFrame(tLoop)}
+function tOpen(o){$('tmr').classList.toggle('on',o);if(!o&&TM.run)tStop()}
+$('tOpen').onclick=()=>tOpen(true);$('tClose').onclick=()=>tOpen(false);
+$('tGo').onclick=tStart;$('tStop').onclick=()=>{if(TM.run)tStop();else{TM.trial=1;$('tTrial').textContent='Δοκιμή 1 · Πλήκτρο διαστήματος = έναρξη/διακοπή';$('tGo').textContent='▶ Έναρξη δοκιμής';$('tPh').textContent='Έτοιμοι/ες;';$('tBig').className='big';$('tBig').textContent='30';segs(-1)}};
+document.addEventListener('keydown',e=>{if(!$('tmr').classList.contains('on'))return;
+  if(e.code==='Space'){e.preventDefault();TM.run?tStop():tStart()}else if(e.key==='Escape')tOpen(false)});
+if(P.get('timer')==='1')tOpen(true);
+if(HUB){hub();$('tOpen').style.display='none'}else{load();if(!DEMO)setInterval(load,10000);}
+</script>
+</body>
+</html>

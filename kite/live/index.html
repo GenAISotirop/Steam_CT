@@ -258,7 +258,7 @@ async function hub(){
   document.getElementById('lP2').textContent=BASE.replace(/^https?:\/\//,'');document.getElementById('lB2').textContent=LIVE.replace(/^https?:\/\//,'');
   const L=document.getElementById('sessList');
   if(!ENDPOINT){L.textContent='Δεν έχει ρυθμιστεί το endpoint (kite/config.js).'}
-  else{try{const j=await fetch(ENDPOINT+'?action=sessions',{cache:'no-store'}).then(r=>r.json());SESS=j.sessions||[];
+  else{try{const j=await fetch(ENDPOINT+'?action=sessions',{cache:'no-store'}).then(r=>r.json());SESS=(j.sessions||[]).filter(x=>!String(x.session).startsWith('hex-'));
     L.innerHTML=SESS.length?'<table><thead><tr><th>Πίνακας</th><th>Αποτελέσματα</th><th>Πρώτη αποστολή</th><th>Τελευταία</th><th></th></tr></thead><tbody>'+SESS.map(x=>'<tr><td><b>'+x.session+'</b></td><td>'+x.n+'</td><td>'+fmt(x.first)+'</td><td>'+fmt(x.last)+'</td><td><a href="'+LIVE+'?s='+encodeURIComponent(x.session)+'">Άνοιγμα πίνακα</a></td></tr>').join('')+'</tbody></table>':'Δεν υπάρχουν ακόμη πίνακες με αποτελέσματα.'}
   catch(e){L.textContent='Σφάλμα σύνδεσης.'}}
 }
