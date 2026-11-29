@@ -238,6 +238,8 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
     <h3>Σύγκριση: σήμα έναντι θορύβου</h3>
     <div id="cmpChart"></div>
     <div id="cmpText"></div>
+    <div class="row" style="margin-top:12px;align-items:flex-start"><button class="btn acc" id="boardBtn">📤 Στείλε στον κοινό πίνακα</button><span class="small" style="flex:1;min-width:220px">Ανώνυμα, μόνο οι αριθμοί σας (μέσοι όροι, εύρη, σήμα/θόρυβος), για να τους δούμε όλοι μαζί στην κοινή οθόνη. Μπορείτε να ξαναστείλετε αν κάνετε κι άλλες δοκιμές.</span></div>
+    <div class="fb" id="boardFb"></div>
   </div>
   <div class="real"><b class="h">🪁 Στο πραγματικό πέταγμα</b><b>Με πραγματικό ανεμιστήρα:</b> ίδια θέση ανεμιστήρα και ίδιο σημείο πρόσδεσης (σημαδεμένα με ταινία στο πάτωμα), πλέγμα στον τοίχο και βίντεο από κινητό για να μετρήσετε, τουλάχιστον 3 δοκιμές ανά συνθήκη. <b>Έξω:</b> τον άνεμο δεν τον κλειδώνει κανείς. Αν πετάξετε πρώτα τον έναν χαρταετό και μετά τον άλλον, συγκρίνετε και τον αέρα των δύο στιγμών· γι' αυτό δύο χαρταετοί συγκρίνονται καλύτερα όταν πετούν ταυτόχρονα, δίπλα-δίπλα, με ίδιο μήκος νήματος.</div>
 </section>
@@ -302,6 +304,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
 </main>
 <footer>STEAM-CT Erasmus+ · Science View · Ποιοτικό μοντέλο για διδακτική χρήση — δεν αντικαθιστά το πραγματικό πείραμα.</footer>
 
+<script src="config.js"></script>
 <script>
 /* ================= CONFIG (επεξεργάσιμο) ================= */
 const CONFIG={
@@ -310,7 +313,9 @@ const CONFIG={
   reference:{tail:'X',bridle:'mid',speed:2,shape:'rhombus',material:'nylon'},
   kite:{spine:24,spar:16,sparFromTop:7,bridle:35,loopFromTop:14.5,lowerTieFromBottom:4.5}, // εκ., πρότυπο A4
   // ΕΡΕΥΝΑ: URL του Google Apps Script (Web app) για την καταγραφή. Κενό = τίποτα δεν στέλνεται, όλα μένουν τοπικά.
-  research:{endpoint:'',study:'HT-KITE-01-SIM',version:'1.1',flushSeconds:60}
+  research:{endpoint:(window.KITE_ENDPOINT||''),study:'HT-KITE-01-SIM',version:'1.2',flushSeconds:60},
+  // ΚΟΙΝΟΣ ΠΙΝΑΚΑΣ: το ίδιο endpoint. Η συνεδρία ορίζεται στο URL: ?s=ονομα (π.χ. ?s=W1) — ίδια και στη σελίδα live/
+  session:(new URLSearchParams(location.search).get('s')||'default').replace(/[^\w-]/g,'').slice(0,30)||'default'
 };
 const LABELS={
   tail:{none:'καμία',X:'Χ (χαρτί)',X2:'2Χ (κορδέλα, ίδιο βάρος)'},
@@ -582,6 +587,18 @@ document.getElementById('expBtn').onclick=()=>{LOG('download_notes',{});const q=
   dl('htkite_notes.txt','﻿'+txt,'text/plain;charset=utf-8')};
 
 /* ================= INIT ================= */
+/* ================= ΚΟΙΝΟΣ ΠΙΝΑΚΑΣ ================= */
+document.getElementById('boardBtn').onclick=()=>{const fb=document.getElementById('boardFb');const G=groups();
+  const lv={};G.forEach(g=>{if(g.n)lv[g.l]={n:g.n,mean:Math.round(g.mean*10)/10,min:g.min,max:g.max}});
+  const enough=G.every(g=>g.n>=CONFIG.minTrials);
+  if(!enough){fb.className='fb no';fb.textContent='Χρειάζονται τουλάχιστον '+CONFIG.minTrials+' έγκυρες δοκιμές σε κάθε συνθήκη πριν στείλετε.';return}
+  if(!CONFIG.research.endpoint){fb.className='fb info';fb.textContent='Ο κοινός πίνακας δεν έχει ρυθμιστεί σε αυτή τη σελίδα. Πείτε τα αποτελέσματά σας στο chat.';return}
+  const rec={kind:'board',study:CONFIG.research.study,version:CONFIG.research.version,session:CONFIG.session,sid:RES.sid,iv:S.iv,crit:S.crit,dir:S.dir,levels:lv,verdicts:Object.assign({},VERDICTS),ref:CONFIG.reference[S.iv]};
+  fb.className='fb info';fb.textContent='Αποστολή…';LOG('board_send',{iv:S.iv,crit:S.crit});
+  fetch(CONFIG.research.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)})
+    .then(()=>{fb.className='fb ok';fb.textContent='Στάλθηκε στον κοινό πίνακα (συνεδρία: '+CONFIG.session+').'})
+    .catch(()=>{fb.className='fb no';fb.textContent='Δεν υπάρχει σύνδεση. Δοκιμάστε ξανά σε λίγο.'})};
+
 /* ================= ΕΡΕΥΝΑ: JOIN / ΥΠΟΒΟΛΗ ================= */
 (function(){const m=RES.meta;['code','role','mode','group','exp'].forEach(k=>{const el=document.getElementById('j'+k[0].toUpperCase()+k.slice(1));if(el&&m[k])el.value=m[k]})})();
 document.getElementById('jYes').onclick=()=>{const fb=document.getElementById('jFb');const cons=[...document.querySelectorAll('.cons')].every(c=>c.checked);
