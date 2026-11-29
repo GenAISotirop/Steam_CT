@@ -57,6 +57,30 @@ th{color:var(--text-secondary);font-weight:600}
 .hub .warn{color:#8a5a00;font-size:.88rem;margin-top:6px}
 header a.back{color:#fff;font-size:.9rem;opacity:.85}
 .empty{color:var(--text-secondary);text-align:center;padding:50px 10px}
+header .tbtn{background:#f47230;color:#fff;border:0;border-radius:6px;padding:5px 12px;font:inherit;font-size:.9rem;cursor:pointer;font-weight:600}
+.tmr{position:fixed;inset:0;background:rgba(10,30,36,.94);z-index:20;display:none;color:#fff;overflow:auto}
+.tmr.on{display:block}
+.tmr .in{max-width:1100px;margin:0 auto;padding:22px;display:grid;grid-template-columns:3fr 2fr;gap:22px}
+@media(max-width:900px){.tmr .in{grid-template-columns:1fr}}
+.tmr .top{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tmr .top h2{margin:0;font-size:1.3rem}
+.tmr .x{margin-left:auto;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.tmr .face{background:#16313a;border-radius:16px;padding:22px;text-align:center}
+.tmr .ph{font-size:1.5rem;font-weight:700;letter-spacing:.02em;min-height:2.1rem}
+.tmr .big{font-size:9rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin:10px 0}
+.tmr .big.rel{color:#f47230}.tmr .big.meas{color:#fff}.tmr .big.end{color:#00b894;font-size:6rem}
+.tmr .segs{display:flex;gap:6px;justify-content:center;margin:8px 0 14px}
+.tmr .segs i{width:46px;height:12px;border-radius:6px;background:rgba(255,255,255,.15)}
+.tmr .segs i.done{background:#00b894}.tmr .segs i.cur{background:#f47230}
+.tmr .ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.tmr .ctl button{font:inherit;font-size:1.1rem;padding:10px 20px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+.tmr .go{background:#f47230;color:#fff}.tmr .stop{background:#fff;color:#16313a}
+.tmr .trial{font-size:1.05rem;opacity:.85;margin-top:12px}
+.tmr label{font-size:.95rem;opacity:.9}
+.tmr .rules{background:#fff;color:#16313a;border-radius:16px;padding:18px 20px}
+.tmr .rules h3{margin:0 0 8px;font-size:1.1rem}
+.tmr .rules ol{margin:0;padding-left:20px}.tmr .rules li{margin:6px 0}
+.tmr .rules .seq{margin-top:12px;font-size:.9rem;color:var(--text-secondary);border-top:1px solid var(--line);padding-top:10px}
 </style>
 </head>
 <body class="viz-root">
@@ -64,8 +88,39 @@ header a.back{color:#fff;font-size:.9rem;opacity:.85}
   <h1>🪁 Κοινός πίνακας αποτελεσμάτων</h1>
   <span class="meta" id="meta">HT-KITE-01 · μήκος ουράς</span>
   <span class="link" id="plinkWrap">Σύνδεσμος για τους/τις συμμετέχοντες/ουσες: <b id="plink"></b></span>
+  <button class="tbtn" id="tOpen" type="button">⏱ Χρονόμετρο δοκιμής</button>
   <a class="back" id="backLink" href="./?all=1">Προηγούμενοι πίνακες →</a>
 </header>
+<div class="tmr" id="tmr" role="dialog" aria-label="Χρονόμετρο δοκιμής με ανεμιστήρα">
+ <div class="in">
+  <div class="top"><h2>⏱ Χρονόμετρο δοκιμής · ανεμιστήρας</h2><span style="opacity:.8">για υβριδικό και δια ζώσης· στο εξ αποστάσεως για επίδειξη</span><button class="x" id="tClose" type="button">✕ Πίσω στον πίνακα</button></div>
+  <div class="face">
+   <div class="ph" id="tPh">Έτοιμοι/ες;</div>
+   <div class="big" id="tBig">30</div>
+   <div class="segs" id="tSegs"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="ctl">
+    <button class="go" id="tGo" type="button">▶ Έναρξη δοκιμής</button>
+    <button class="stop" id="tStop" type="button">↺ Μηδενισμός</button>
+   </div>
+   <div class="ctl" style="margin-top:12px">
+    <label><input type="checkbox" id="tTick" checked> σήμα κάθε 5″</label>
+    <label><input type="checkbox" id="tSnd" checked> ήχος</label>
+   </div>
+   <div class="trial" id="tTrial">Δοκιμή 1 · Πλήκτρο διαστήματος = έναρξη/διακοπή</div>
+  </div>
+  <div class="rules">
+   <h3>Κανόνας απελευθέρωσης — ίδιος σε κάθε δοκιμή</h3>
+   <ol>
+    <li>Ο ανεμιστήρας δουλεύει <b>ήδη</b>, στην ίδια ταχύτητα, στο σημαδεμένο σημείο.</li>
+    <li><b>Το ίδιο άτομο</b> κρατά τον χαρταετό από τον σταυρό, στο κέντρο της ζώνης, με το νήμα τεντωμένο.</li>
+    <li>Στο «ΑΦΗΣΤΕ» απλώς <b>ανοίγει τα δάχτυλα</b>: χωρίς ώθηση, χωρίς πέταμα.</li>
+    <li>Τα <b>πρώτα 2″ δεν μετράνε</b> (σταθεροποίηση). Η μέτρηση αρχίζει με το δεύτερο σήμα και κρατά 30″, όπως στην προσομοίωση.</li>
+    <li>Αν πέσει <b>πριν αρχίσει η μέτρηση</b>, η δοκιμή δεν μετρά· την ξανακάνουμε.</li>
+   </ol>
+   <div class="seq"><b>Τι ακούτε:</b> 3 χαμηλά «μπιπ» (3-2-1) → ψηλό «ΑΦΗΣΤΕ» → 2″ σιωπή → σήμα «ΜΕΤΡΑΜΕ» → μικρό σήμα κάθε 5″ → μακρύ σήμα «ΤΕΛΟΣ» στα 30″. Γράψτε τη μέτρηση αμέσως μετά.</div>
+  </div>
+ </div>
+</div>
 <main class="hub" id="hub" style="display:none">
   <div class="card">
     <h2>Πώς δουλεύει</h2>
@@ -207,7 +262,42 @@ async function hub(){
     L.innerHTML=SESS.length?'<table><thead><tr><th>Πίνακας</th><th>Αποτελέσματα</th><th>Πρώτη αποστολή</th><th>Τελευταία</th><th></th></tr></thead><tbody>'+SESS.map(x=>'<tr><td><b>'+x.session+'</b></td><td>'+x.n+'</td><td>'+fmt(x.first)+'</td><td>'+fmt(x.last)+'</td><td><a href="'+LIVE+'?s='+encodeURIComponent(x.session)+'">Άνοιγμα πίνακα</a></td></tr>').join('')+'</tbody></table>':'Δεν υπάρχουν ακόμη πίνακες με αποτελέσματα.'}
   catch(e){L.textContent='Σφάλμα σύνδεσης.'}}
 }
-if(HUB)hub();else{load();if(!DEMO)setInterval(load,10000);}
+
+/* ---------- Χρονόμετρο δοκιμής (ανεμιστήρας) ---------- */
+const TM={ac:null,oscs:[],t0:0,run:false,raf:0,trial:1,COUNT:3,SETTLE:2,MEAS:30,STEP:5};
+const $=id=>document.getElementById(id);
+function tone(at,f,d,v){if(!$('tSnd').checked)return;const a=TM.ac,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v||.35,at+.01);g.gain.setValueAtTime(v||.35,at+d-.03);g.gain.linearRampToValueAtTime(0,at+d);
+  o.connect(g).connect(a.destination);o.start(at);o.stop(at+d+.02);TM.oscs.push(o)}
+function tStart(){
+  if(TM.run)return;TM.ac=TM.ac||new (window.AudioContext||window.webkitAudioContext)();TM.ac.resume();
+  const T=TM.ac.currentTime+.15;TM.t0=T;TM.run=true;TM.oscs=[];
+  for(let i=0;i<TM.COUNT;i++)tone(T+i,440,.12);
+  const R=T+TM.COUNT;tone(R,880,.4,.45);
+  const M=R+TM.SETTLE;tone(M,660,.18);tone(M+.25,660,.18);
+  if($('tTick').checked)for(let k=1;k<TM.MEAS/TM.STEP;k++)tone(M+k*TM.STEP,990,.08,.3);
+  tone(M+TM.MEAS,520,.9,.45);
+  $('tGo').disabled=true;$('tStop').textContent='■ Διακοπή';cancelAnimationFrame(TM.raf);tLoop()}
+function tStop(silent){TM.oscs.forEach(o=>{try{o.stop()}catch(e){}});TM.oscs=[];TM.run=false;cancelAnimationFrame(TM.raf);$('tGo').disabled=false;$('tStop').textContent='↺ Μηδενισμός';
+  if(!silent){$('tPh').textContent='Διακόπηκε — η δοκιμή δεν μετρά';$('tBig').className='big';$('tBig').textContent='30';segs(-1)}}
+function segs(cur){[...$('tSegs').children].forEach((e,i)=>{e.className=cur<0?'':i<cur?'done':i===cur?'cur':''})}
+function tLoop(){
+  const t=TM.ac.currentTime-TM.t0,big=$('tBig'),ph=$('tPh');
+  if(t<0){ph.textContent='Ετοιμαστείτε…';big.className='big rel';big.textContent='3';segs(-1)}
+  else if(t<TM.COUNT){ph.textContent='Κρατήστε τον στο κέντρο της ζώνης';big.className='big rel';big.textContent=String(TM.COUNT-Math.floor(t));segs(-1)}
+  else if(t<TM.COUNT+TM.SETTLE){ph.textContent=t<TM.COUNT+.9?'ΑΦΗΣΤΕ — χωρίς ώθηση':'Σταθεροποίηση · δεν μετράμε ακόμη';big.className='big rel';big.textContent=t<TM.COUNT+.9?'ΑΦΗΣΤΕ':'…';big.style.fontSize=t<TM.COUNT+.9?'6rem':'';segs(-1)}
+  else if(t<TM.COUNT+TM.SETTLE+TM.MEAS){const m=t-TM.COUNT-TM.SETTLE;big.style.fontSize='';ph.textContent='ΜΕΤΡΑΜΕ · διάστημα '+(Math.floor(m/TM.STEP)+1)+' από '+(TM.MEAS/TM.STEP);
+    big.className='big meas';big.textContent=String(Math.ceil(TM.MEAS-m));segs(Math.floor(m/TM.STEP))}
+  else{big.style.fontSize='';big.className='big end';big.textContent='ΤΕΛΟΣ';ph.textContent='Γράψτε τη μέτρηση της δοκιμής '+TM.trial;segs(6);
+    TM.run=false;$('tGo').disabled=false;$('tStop').textContent='↺ Μηδενισμός';TM.trial++;$('tTrial').textContent='Επόμενη: δοκιμή '+TM.trial+' · Πλήκτρο διαστήματος = έναρξη/διακοπή';$('tGo').textContent='▶ Επόμενη δοκιμή';return}
+  TM.raf=requestAnimationFrame(tLoop)}
+function tOpen(o){$('tmr').classList.toggle('on',o);if(!o&&TM.run)tStop()}
+$('tOpen').onclick=()=>tOpen(true);$('tClose').onclick=()=>tOpen(false);
+$('tGo').onclick=tStart;$('tStop').onclick=()=>{if(TM.run)tStop();else{TM.trial=1;$('tTrial').textContent='Δοκιμή 1 · Πλήκτρο διαστήματος = έναρξη/διακοπή';$('tGo').textContent='▶ Έναρξη δοκιμής';$('tPh').textContent='Έτοιμοι/ες;';$('tBig').className='big';$('tBig').textContent='30';segs(-1)}};
+document.addEventListener('keydown',e=>{if(!$('tmr').classList.contains('on'))return;
+  if(e.code==='Space'){e.preventDefault();TM.run?tStop():tStart()}else if(e.key==='Escape')tOpen(false)});
+if(P.get('timer')==='1')tOpen(true);
+if(HUB){hub();$('tOpen').style.display='none'}else{load();if(!DEMO)setInterval(load,10000);}
 </script>
 </body>
 </html>
