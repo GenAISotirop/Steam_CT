@@ -97,8 +97,6 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
       <div><p class="small"><b>Μορφή συμμετοχής</b></p><select id="jMode"><option value="">— επιλέξτε —</option><option value="inperson">Δια ζώσης</option><option value="online">Εξ αποστάσεως</option><option value="hybrid">Υβριδικά</option><option value="self">Μόνος/η (εκτός workshop)</option></select></div>
       <div><p class="small"><b>Κωδικός ομάδας</b> (αν δουλεύετε σε ομάδα, π.χ. Ο3)</p><input type="text" id="jGroup" maxlength="8"></div>
       <div><p class="small"><b>Έχετε φτιάξει ποτέ χαρταετό;</b> (οποτεδήποτε, π.χ. ως παιδί)</p><select id="jExp"><option value="">— επιλέξτε —</option><option value="never">Ποτέ</option><option value="once">1–2 φορές</option><option value="often">Αρκετές φορές</option></select></div>
-      <div><p class="small"><b>Για αυτή τη δραστηριότητα φτιάξατε χαρταετό με τις οδηγίες κατασκευής;</b></p><select id="jKite"><option value="">— επιλέξτε —</option><option value="none">Όχι (μόνο προσομοίωση)</option><option value="rhombus_paper">Ναι, ρόμβο από χαρτί A4</option><option value="rhombus_nylon">Ναι, ρόμβο από νάιλον</option><option value="hexagon_paper">Ναι, εξάγωνο από χαρτί</option><option value="hexagon_nylon">Ναι, εξάγωνο από νάιλον</option><option value="other">Ναι, άλλον</option></select></div>
-      <div><p class="small"><b>Τον δοκιμάσατε μπροστά σε ανεμιστήρα;</b></p><select id="jFan"><option value="">— επιλέξτε —</option><option value="na">Δεν έφτιαξα χαρταετό</option><option value="no">Όχι</option><option value="yes_flew">Ναι, πέταξε</option><option value="yes_failed">Ναι, δεν πέταξε / έπεφτε</option></select></div>
     </div>
     <div class="row" style="margin-top:12px"><button class="btn" id="jYes">Συμμετέχω και ξεκινώ →</button><button class="btn sec" id="jNo">Συνέχεια χωρίς συμμετοχή</button></div>
     <p class="small" style="margin-top:10px">Κοινός υπολογιστής; Πριν ξεκινήσει η επόμενη ομάδα: <a href="#" id="jReset">νέα συνεδρία (διαγράφει ό,τι υπάρχει σε αυτή τη συσκευή)</a>.</p>
@@ -138,8 +136,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
   <div class="card">
     <div class="ct">ΚΑΤΑΣΚΕΥΗ · Part-task Practice</div>
     <h2>Φτιάχνουμε τον χαρταετό αναφοράς, βήμα-βήμα</h2>
-    <p class="lead">Αντί για φυσική κατασκευή, χτίζουμε εικονικά τον μικρό χαρταετό από A4. Σε κάθε βήμα απαντήστε στο «Γιατί;». Οι περισσότερες επιλογές κατασκευής υπάρχουν για να μένουν όλα ίδια εκτός από αυτό που θέλουμε να ελέγξουμε.</p>
-    <p class="small">Για πραγματική κατασκευή (ρόμβος ή εξάγωνο, από χαρτί ή νάιλον, πρότυπα για εκτύπωση και δοκιμή με ανεμιστήρα): <a href="./kataskevi/" target="_blank" rel="noopener">οδηγίες κατασκευής →</a></p>
+    <p class="lead">Αντί για φυσική κατασκευή, χτίζουμε εικονικά τον μικρό χαρταετό από νάιλον, κομμένο με πατρόν A4. Σε κάθε βήμα απαντήστε στο «Γιατί;». Οι περισσότερες επιλογές κατασκευής υπάρχουν για να μένουν όλα ίδια εκτός από αυτό που θέλουμε να ελέγξουμε.</p>
     <div class="steps" id="bSteps"></div>
     <div class="grid2">
       <div><svg id="buildSvg" viewBox="0 0 300 400" width="100%" style="max-height:470px;background:#fbfdfd;border:1px solid var(--line);border-radius:8px"></svg></div>
@@ -261,7 +258,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
     <h3>8. Η πρόβλεψή σας στο ARGUE ήταν: <span id="predEcho" class="small"></span><br>Πόσο κοντά έπεσε στα δεδομένα; Τι σας ξάφνιασε;</h3><textarea data-save="p1"></textarea>
     <h3>9. Τι νομίζετε: αν κάνατε το ίδιο πείραμα με πραγματικό χαρταετό μπροστά σε ανεμιστήρα, θα καταλήγατε στο ίδιο συμπέρασμα; Γιατί ναι ή γιατί όχι;</h3><textarea data-save="p2"></textarea>
     <h3>10. Τι θα ήταν διαφορετικό στον πραγματικό ανεμιστήρα; (π.χ. ροή που δεν είναι ομοιόμορφη, απόσταση, χαρτί που λυγίζει, κόμποι που γλιστρούν)</h3><textarea data-save="p3"></textarea>
-    <h3>11. Αν δοκιμάσατε πραγματικό χαρταετό: τι είδατε; Πού συμφώνησε και πού διέφερε από την προσομοίωση; (Αν δεν πέταξε: τι αλλάξατε — ένα πράγμα τη φορά ή πολλά μαζί;)</h3><textarea data-save="p4"></textarea>
+    <h3>11. Αν είδατε επίδειξη με πραγματικό χαρταετό στον ανεμιστήρα: πού συμφώνησε και πού διέφερε από την προσομοίωση; Αν δεν είδατε: τι νομίζετε ότι θα βλέπατε;</h3><textarea data-save="p4"></textarea>
     <h3>12. Και έξω, με αληθινό άνεμο την Καθαρά Δευτέρα: τι νομίζετε ότι θα άλλαζε, και θα ίσχυε ακόμη το συμπέρασμά σας;</h3><textarea data-save="p5"></textarea>
     <h3>13. Πόσο ρεαλιστική σας φάνηκε η συμπεριφορά του χαρταετού στην προσομοίωση;</h3>
     <div id="realOpts" class="row"></div>
@@ -298,7 +295,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
 const CONFIG={
   trialSeconds:12, measureFrom:2, minTrials:3,
   // Κανόνας σήματος: διαφορά = σήμα όταν τα εύρη (min–max) δεν επικαλύπτονται
-  reference:{tail:'X',bridle:'mid',speed:2,shape:'rhombus',material:'paper'},
+  reference:{tail:'X',bridle:'mid',speed:2,shape:'rhombus',material:'nylon'},
   kite:{spine:24,spar:16,sparFromTop:7,bridle:35,loopFromTop:14.5,lowerTieFromBottom:4.5}, // εκ., πρότυπο A4
   // ΕΡΕΥΝΑ: URL του Google Apps Script (Web app) για την καταγραφή. Κενό = τίποτα δεν στέλνεται, όλα μένουν τοπικά.
   research:{endpoint:'',study:'HT-KITE-01-SIM',version:'1.1',flushSeconds:60}
@@ -308,7 +305,7 @@ const LABELS={
   bridle:{high:'ψηλά (προς τη μύτη)',mid:'αναφοράς (14,5 εκ.)',low:'χαμηλά (προς την ουρά)'},
   speed:{1:'ταχύτητα 1',2:'ταχύτητα 2',3:'ταχύτητα 3'},
   shape:{rhombus:'ρόμβος (αναφοράς)',hexagon:'εξάγωνο'},
-  material:{paper:'χαρτί A4 (αναφοράς)',nylon:'νάιλον (σακούλα)'}
+  material:{nylon:'νάιλον σακούλα (αναφοράς)',paper:'χαρτί A4'}
 };
 const VARNAME={tail:'το μήκος της ουράς',bridle:'το σημείο πρόσδεσης (βρόχος χαλινού)',shape:'το σχήμα του χαρταετού',material:'το υλικό του πανιού'};
 const VARSHORT={tail:'την ουρά',bridle:'τον βρόχο',speed:'την ταχύτητα',shape:'το σχήμα',material:'το υλικό'};
@@ -322,9 +319,9 @@ const MODEL={L:100,
   speed:{1:{w:1.0,noise:0.55,phi:-6},2:{w:1.15,noise:0.75,phi:0},3:{w:1.3,noise:1.0,phi:4}},beta:4,
   // ΠΑΡΑΔΟΧΕΣ (ποιοτικές, όχι μετρήσεις): muMul>1 = λιγότερο σταθερός, phi = αλλαγή γωνίας ανύψωσης (μοίρες), noiseMul = ευαισθησία στις ριπές
   shape:{rhombus:{muMul:1,phi:0,noiseMul:1},hexagon:{muMul:1.25,phi:2,noiseMul:1}},          // εξάγωνο: μεγαλύτερο πανί, χωρίς ουρά πιο ασταθές
-  material:{paper:{muMul:1,phi:0,noiseMul:1},nylon:{muMul:1,phi:4,noiseMul:1.2}}};          // νάιλον: ελαφρύτερο αλλά «κυματίζει»
+  material:{nylon:{muMul:1,phi:0,noiseMul:1},paper:{muMul:1,phi:-6,noiseMul:0.9}}};          // χαρτί 80 g/m²: ~5 φορές βαρύτερο από νάιλον σακούλας → χαμηλότερα· πιο άκαμπτο → λίγο λιγότερο «κυμάτισμα»
 function makeTrial(cfg,seed){const r=mulberry32(seed),tl=MODEL.tail[cfg.tail],br=MODEL.bridle[cfg.bridle],sp=MODEL.speed[cfg.speed],
-  sh=MODEL.shape[cfg.shape||'rhombus'],ma=MODEL.material[cfg.material||'paper'];
+  sh=MODEL.shape[cfg.shape||'rhombus'],ma=MODEL.material[cfg.material||'nylon'];
   const phi0=(br.phi+sp.phi+sh.phi+ma.phi-tl.massDeg+2*gauss(r))*Math.PI/180;
   return{r,mu:br.mu*sh.muMul*ma.muMul*(1+0.2*gauss(r))-tl.damp,w:2*Math.PI/1.6*sp.w,gustScale:sp.noise*sh.noiseMul*ma.noiseMul*(0.8+0.4*r()),phi0,psi:0.05*gauss(r),dpsi:0,phi:phi0,g:0,t:0,maxX:0,sumY:0,n:0,dives:0,inDive:false}}
 function stepSim(s,dt){s.g+=-s.g*dt/0.4+s.gustScale*Math.sqrt(dt)*gauss(s.r)*2.2;
@@ -399,14 +396,14 @@ document.getElementById('a4slider').oninput=drawA4;drawA4();
 /* ================= BUILD ================= */
 const K0=CONFIG.kite,K={};for(const k in K0)K[k]=K0[k];const gr=v=>String(v).replace('.',',');
 const BSTEPS=[
- {t:'Κόψτε το πανί από A4',x:'Σημαδέψτε την κορυφή και τη βάση στη μέση του φύλλου, και δύο πλευρικά σημεία '+K.sparFromTop+' εκ. κάτω από την κορυφή, '+K.spar+' εκ. μεταξύ τους. Ενώστε με χάρακα και κόψτε τον ρόμβο. Φτιάξτε πρώτα έναν και χρησιμοποιήστε τον ως πρότυπο για όλους.',
-  q:'Γιατί κόβουμε όλα τα πανιά από το ίδιο πρότυπο;',o:[['Για να είναι πιο όμορφοι οι χαρταετοί',0,'Η εμφάνιση δεν είναι ο λόγος.'],['Για να είναι ίδιοι όλοι οι χαρταετοί, ώστε το σχήμα και το μέγεθος να μένουν σταθερά',1,'Σωστά. Σχήμα και μέγεθος είναι πιθανές μεταβλητές· τις «κλειδώνουμε» για να μη μπερδέψουν τη σύγκριση.'],['Επειδή το A4 είναι το φθηνότερο χαρτί',0,'Το κόστος βοηθά, αλλά δεν εξηγεί γιατί χρειαζόμαστε πρότυπο.']]},
+ {t:'Κόψτε το πανί από νάιλον',x:'Πρώτα το πατρόν: σε φύλλο A4 σημαδέψτε την κορυφή και τη βάση στη μέση, και δύο πλευρικά σημεία '+K.sparFromTop+' εκ. κάτω από την κορυφή, '+K.spar+' εκ. μεταξύ τους· ενώστε με χάρακα και κόψτε τον ρόμβο. Κόψτε τη σακούλα σε επίπεδο φύλλο, απλώστε το χάρτινο πατρόν από πάνω, σχεδιάστε με μαρκαδόρο και κόψτε. Το ίδιο πατρόν για όλους.',
+  q:'Γιατί κόβουμε όλα τα πανιά από το ίδιο πρότυπο;',o:[['Για να είναι πιο όμορφοι οι χαρταετοί',0,'Η εμφάνιση δεν είναι ο λόγος.'],['Για να είναι ίδιοι όλοι οι χαρταετοί, ώστε το σχήμα και το μέγεθος να μένουν σταθερά',1,'Σωστά. Σχήμα και μέγεθος είναι πιθανές μεταβλητές· τις «κλειδώνουμε» για να μη μπερδέψουν τη σύγκριση.'],['Για να ξοδεύουμε λιγότερο νάιλον',0,'Η οικονομία βοηθά, αλλά δεν εξηγεί γιατί χρειαζόμαστε κοινό πρότυπο.']]},
  {t:'Κόψτε τα ξυλάκια',x:'Ένα ξυλάκι '+K.spine+' εκ. για τη σπονδυλική (κατακόρυφο) και ένα '+K.spar+' εκ. για την εγκάρσια (οριζόντιο). Κόψτε ή τυλίξτε τις μύτες με ταινία.',
   q:'Γιατί κόβουμε ή καλύπτουμε τις μύτες από τα ξυλάκια για σουβλάκι;',o:[['Για ασφάλεια: οι μύτες τρυπούν και τραυματίζουν',1,'Σωστά. Η ασφάλεια προηγείται κάθε πειράματος.'],['Για να πετά ψηλότερα',0,'Δεν έχει αισθητή επίδραση στην πτήση.'],['Για να ζυγίζει λιγότερο',0,'Η μύτη ζυγίζει ελάχιστα· ο λόγος είναι άλλος.']]},
- {t:'Στήστε τον σκελετό',x:'Βάλτε την εγκάρσια πάνω στη σπονδυλική, '+K.sparFromTop+' εκ. από την πάνω άκρη, και δέστε τον σταυρό. Κολλήστε τον σκελετό στο πανί, στις τέσσερις άκρες και στον σταυρό, στην πλευρά που θα κοιτάει τον ανεμιστήρα.',
-  q:'Τι προσφέρει ο σκελετός στο πανί; (Θυμηθείτε το άκαμπτο A4 της INTRO.)',o:[['Το κάνει πιο βαρύ για να μη φεύγει',0,'Το βάρος δεν είναι ο σκοπός· μάλιστα θέλουμε όσο γίνεται λιγότερο.'],['Το κρατά άκαμπτο, ώστε να διατηρεί σχήμα και γωνία απέναντι στον άνεμο',1,'Σωστά. Ένα μαλακό χαρτί αναδιπλώνεται· ένα άκαμπτο «σπρώχνεται» με σταθερό τρόπο, όπως το A4 της INTRO.'],['Χρησιμεύει μόνο για να δέσουμε την κλωστή',0,'Βοηθά και σε αυτό, αλλά ο κύριος ρόλος είναι άλλος.']]},
+ {t:'Στήστε τον σκελετό',x:'Βάλτε την εγκάρσια πάνω στη σπονδυλική, '+K.sparFromTop+' εκ. από την πάνω άκρη, και δέστε τον σταυρό. Κολλήστε τον σκελετό στο πανί, στις τέσσερις άκρες και στον σταυρό, στην πλευρά που θα κοιτάει τον ανεμιστήρα. Με νάιλον: συνεχής ταινία σε όλο το μήκος των ξυλακιών και πανί ελαφρά τεντωμένο.',
+  q:'Τι προσφέρει ο σκελετός στο πανί; (Θυμηθείτε το άκαμπτο A4 της INTRO.)',o:[['Το κάνει πιο βαρύ για να μη φεύγει',0,'Το βάρος δεν είναι ο σκοπός· μάλιστα θέλουμε όσο γίνεται λιγότερο.'],['Το κρατά άκαμπτο, ώστε να διατηρεί σχήμα και γωνία απέναντι στον άνεμο',1,'Σωστά. Ένα μαλακό πανί αναδιπλώνεται· ένα άκαμπτο «σπρώχνεται» με σταθερό τρόπο, όπως το A4 της INTRO.'],['Χρησιμεύει μόνο για να δέσουμε την κλωστή',0,'Βοηθά και σε αυτό, αλλά ο κύριος ρόλος είναι άλλος.']]},
  {t:'Ενισχύστε και τρυπήστε',x:'Ταινία σε τρία σημεία: στον σταυρό, '+gr(K.lowerTieFromBottom)+' εκ. πάνω από την κάτω άκρη, και στην κάτω άκρη. Ανοίξτε μικρές τρύπες με βελόνα μέσα από την ταινία.',
-  q:'Γιατί τρυπάμε μέσα από ταινία;',o:[['Για να μη σκιστεί το χαρτί, ώστε ο χαρταετός να μείνει ίδιος σε όλες τις δοκιμές',1,'Σωστά. Ένα σκίσιμο στη μέση του πειράματος θα άλλαζε τον χαρταετό: νέος, ανεπιθύμητος παράγοντας.'],['Για να φαίνονται καλύτερα οι τρύπες',0,'Όχι, ο λόγος είναι η αντοχή.'],['Δεν έχει σημασία',0,'Έχει: οι δοκιμές πρέπει να γίνονται με τον ίδιο, ακέραιο χαρταετό.']]},
+  q:'Γιατί τρυπάμε μέσα από ταινία;',o:[['Για να μη σκιστεί το πανί, ώστε ο χαρταετός να μείνει ίδιος σε όλες τις δοκιμές',1,'Σωστά. Ένα σκίσιμο στη μέση του πειράματος θα άλλαζε τον χαρταετό: νέος, ανεπιθύμητος παράγοντας.'],['Για να φαίνονται καλύτερα οι τρύπες',0,'Όχι, ο λόγος είναι η αντοχή.'],['Δεν έχει σημασία',0,'Έχει: οι δοκιμές πρέπει να γίνονται με τον ίδιο, ακέραιο χαρταετό.']]},
  {t:'Δέστε τον χαλινό',x:'Νήμα '+K.bridle+' εκ.: η μία άκρη στον σταυρό, η άλλη στη σπονδυλική '+gr(K.lowerTieFromBottom)+' εκ. από κάτω. Βρόχος περίπου στα '+gr(K.loopFromTop)+' εκ. από το πάνω δέσιμο. Όταν βρεθεί η σωστή θέση στον πιλότο, κολλήστε τον κόμπο με ταινία.',
   q:'Γιατί κολλάμε τον κόμπο του βρόχου με ταινία;',o:[['Για να μη λύνεται η κλωστή',0,'Βοηθά, αλλά υπάρχει πιο σημαντικός λόγος για το πείραμα.'],['Επειδή η θέση του βρόχου αλλάζει τη γωνία του χαρταετού· αν γλιστρήσει, αλλάζει μια δεύτερη μεταβλητή χωρίς να το ξέρουμε',1,'Ακριβώς. Ένας βρόχος που γλιστρά είναι κρυφός συγχυτικός παράγοντας. Στο TC2 θα μπορούσε να γίνει η ίδια η μεταβλητή.'],['Για να πετά ψηλότερα',0,'Η ταινία δεν αλλάζει το ύψος· σταθεροποιεί μια ρύθμιση.']]},
  {t:'Βάλτε τον συνδετήρα της ουράς',x:'Περάστε έναν συνδετήρα από την τρύπα στην κάτω άκρη. Οι ουρές κρέμονται από αυτόν, οπότε η αλλαγή από καμία σε Χ ή 2Χ γίνεται σε δευτερόλεπτα.',
@@ -479,7 +476,7 @@ document.getElementById('cvCheck').onclick=()=>{const fb=document.getElementById
   if(S.cv.wrong)p.push('Σημειώσατε ως σταθερό «'+L.find(x=>x[0]==='wrong')[1].toLowerCase()+'». Αυτή είναι η ανεξάρτητη μεταβλητή — αν μένει σταθερή, δεν υπάρχει πείραμα.');
   if(miss.length)p.push('Δεν σημειώσατε ως σταθερά: '+miss.join(', ')+'. Αν κάποιο από αυτά αλλάζει μαζί με '+VARNAME[S.iv]+', γίνεται συγχυτικός παράγοντας.');
   LOG('design_check',{ok:!p.length,iv:S.iv,ticked:Object.keys(S.cv).filter(k=>S.cv[k]).join('|'),missing:L.filter(([k])=>k!=='wrong'&&!S.cv[k]).map(x=>x[0]).join('|'),iv_as_constant:!!S.cv.wrong});
-  fb.className='fb '+(p.length?'no':'ok');fb.innerHTML=p.length?p.join('<br>'):'Ο σχεδιασμός είναι ελεγχόμενο πείραμα. Ο χαρταετός αναφοράς: ουρά Χ, βρόχος αναφοράς, ταχύτητα 2. <button class="btn" style="margin-left:8px" onclick="go(\'TEST\')">Στο TEST →</button>'};
+  fb.className='fb '+(p.length?'no':'ok');fb.innerHTML=p.length?p.join('<br>'):'Ο σχεδιασμός είναι ελεγχόμενο πείραμα. Ο χαρταετός αναφοράς: ρόμβος από νάιλον, ουρά Χ, βρόχος αναφοράς, ταχύτητα 2. <button class="btn" style="margin-left:8px" onclick="go(\'TEST\')">Στο TEST →</button>'};
 document.getElementById('toTC2').onclick=()=>{LOG('to_tc2',{});go('ARGUE')};
 renderArgue();
 
@@ -574,9 +571,9 @@ document.getElementById('expBtn').onclick=()=>{LOG('download_notes',{});const q=
 
 /* ================= INIT ================= */
 /* ================= ΕΡΕΥΝΑ: JOIN / ΥΠΟΒΟΛΗ ================= */
-(function(){const m=RES.meta;['code','role','mode','group','exp','kite','fan'].forEach(k=>{const el=document.getElementById('j'+k[0].toUpperCase()+k.slice(1));if(el&&m[k])el.value=m[k]})})();
+(function(){const m=RES.meta;['code','role','mode','group','exp'].forEach(k=>{const el=document.getElementById('j'+k[0].toUpperCase()+k.slice(1));if(el&&m[k])el.value=m[k]})})();
 document.getElementById('jYes').onclick=()=>{const fb=document.getElementById('jFb');const cons=[...document.querySelectorAll('.cons')].every(c=>c.checked);
-  const meta={code:document.getElementById('jCode').value.trim().toUpperCase(),role:document.getElementById('jRole').value,mode:document.getElementById('jMode').value,group:document.getElementById('jGroup').value.trim().toUpperCase(),exp:document.getElementById('jExp').value,kite:document.getElementById('jKite').value,fan:document.getElementById('jFan').value};
+  const meta={code:document.getElementById('jCode').value.trim().toUpperCase(),role:document.getElementById('jRole').value,mode:document.getElementById('jMode').value,group:document.getElementById('jGroup').value.trim().toUpperCase(),exp:document.getElementById('jExp').value};
   const miss=[];if(!cons)miss.push('τσεκάρετε και τις τρεις δηλώσεις');if(meta.code.length<3)miss.push('συμπληρώστε τον προσωπικό κωδικό');if(!meta.role)miss.push('επιλέξτε ιδιότητα');
   if(miss.length){fb.className='fb no';fb.textContent='Για να συμμετέχετε: '+miss.join(', ')+'.';return}
   RES.on=true;RES.decided=true;RES.meta=meta;store.set('res_on',true);store.set('res_decided',true);store.set('res_meta',meta);
