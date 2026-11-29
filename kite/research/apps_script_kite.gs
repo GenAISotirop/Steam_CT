@@ -57,6 +57,7 @@ function doPost(e) {
  */
 function doGet(e) {
   const p = (e && e.parameter) || {};
+  if (p.action === 'sessions') return json_(sessions_());
   if (p.action !== 'board') return json_({ ok: true, info: 'HT-KITE-01 endpoint' });
   const session = String(p.session || 'default');
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('board');
@@ -69,6 +70,21 @@ function doGet(e) {
   });
   const rows = Object.keys(latest).map(function (k, i) { const o = latest[k]; o.k = 'p' + (i + 1); return o; });
   return json_({ ok: true, session: session, rows: rows });
+}
+/** Λίστα πινάκων (συνεδριών): όνομα, πλήθος συσκευών, πρώτη και τελευταία αποστολή. */
+function sessions_() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('board');
+  if (!sh || sh.getLastRow() < 2) return { ok: true, sessions: [] };
+  const vals = sh.getRange(2, 1, sh.getLastRow() - 1, 3).getValues();
+  const m = {};
+  vals.forEach(function (r) {
+    const s = String(r[1]); const t = new Date(r[0]).getTime();
+    if (!m[s]) m[s] = { session: s, devices: {}, first: t, last: t };
+    m[s].devices[r[2]] = 1; m[s].first = Math.min(m[s].first, t); m[s].last = Math.max(m[s].last, t);
+  });
+  const out = Object.keys(m).map(function (k) { const o = m[k]; return { session: o.session, n: Object.keys(o.devices).length, first: new Date(o.first).toISOString(), last: new Date(o.last).toISOString() }; });
+  out.sort(function (a, b) { return b.last < a.last ? -1 : 1; });
+  return { ok: true, sessions: out };
 }
 function safe_(t) { try { return JSON.parse(t); } catch (err) { return {}; } }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

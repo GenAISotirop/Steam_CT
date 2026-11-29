@@ -322,8 +322,8 @@ const CONFIG={
   kite:{spine:24,spar:16,sparFromTop:7,bridle:35,loopFromTop:14.5,lowerTieFromBottom:4.5}, // εκ., πρότυπο A4
   // ΕΡΕΥΝΑ: URL του Google Apps Script (Web app) για την καταγραφή. Κενό = τίποτα δεν στέλνεται, όλα μένουν τοπικά.
   research:{endpoint:(window.KITE_ENDPOINT||''),study:'HT-KITE-01-SIM',version:'1.2',flushSeconds:60},
-  // ΚΟΙΝΟΣ ΠΙΝΑΚΑΣ: το ίδιο endpoint. Η συνεδρία ορίζεται στο URL: ?s=ονομα (π.χ. ?s=W1) — ίδια και στη σελίδα live/
-  session:(new URLSearchParams(location.search).get('s')||'default').replace(/[^\w-]/g,'').slice(0,30)||'default'
+  // ΚΟΙΝΟΣ ΠΙΝΑΚΑΣ: αυτόματα ένας πίνακας ανά ημέρα (ημερομηνία Ελλάδας). Προαιρετικά ?s=όνομα για δεύτερο workshop την ίδια μέρα.
+  session:((new URLSearchParams(location.search).get('s')||'').replace(/[^\w-]/g,'').slice(0,30))||new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'})
 };
 const LABELS={
   tail:{none:'καμία',X:'Χ (χαρτί)',X2:'2Χ (κορδέλα, ίδιο βάρος)'},
@@ -604,7 +604,7 @@ document.getElementById('boardBtn').onclick=()=>{const fb=document.getElementByI
   const rec={kind:'board',study:CONFIG.research.study,version:CONFIG.research.version,session:CONFIG.session,sid:RES.sid,iv:S.iv,crit:S.crit,dir:S.dir,levels:lv,verdicts:Object.assign({},VERDICTS),ref:CONFIG.reference[S.iv]};
   fb.className='fb info';fb.textContent='Αποστολή…';LOG('board_send',{iv:S.iv,crit:S.crit});
   fetch(CONFIG.research.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)})
-    .then(()=>{fb.className='fb ok';fb.textContent='Στάλθηκε στον κοινό πίνακα (συνεδρία: '+CONFIG.session+').'})
+    .then(()=>{fb.className='fb ok';fb.textContent='Στάλθηκε στον κοινό πίνακα ('+CONFIG.session+').'})
     .catch(()=>{fb.className='fb no';fb.textContent='Δεν υπάρχει σύνδεση. Δοκιμάστε ξανά σε λίγο.'})};
 
 /* ================= ΕΡΕΥΝΑ: JOIN / ΥΠΟΒΟΛΗ ================= */
