@@ -55,7 +55,7 @@ th{color:var(--text-secondary);font-weight:600}
 <header>
   <h1>🪁 Κοινός πίνακας αποτελεσμάτων</h1>
   <span class="meta" id="meta">HT-KITE-01 · μήκος ουράς</span>
-  <span class="link">Σύνδεσμος για τους συμμετέχοντες: <b id="plink"></b></span>
+  <span class="link">Σύνδεσμος για τους συμμετέχοντες/ουσες: <b id="plink"></b></span>
 </header>
 <main>
   <div class="demo" id="demo" style="display:none">ΔΕΔΟΜΕΝΑ ΕΠΙΔΕΙΞΗΣ — όχι πραγματικά αποτελέσματα</div>
@@ -69,11 +69,11 @@ th{color:var(--text-secondary);font-weight:600}
     <div class="tile"><div class="num" id="tS1">—</div><div class="lbl" id="tS1l">βρήκαν σήμα: καμία ουρά έναντι Χ</div></div>
     <div class="tile"><div class="num" id="tS2">—</div><div class="lbl" id="tS2l">βρήκαν σήμα: 2Χ έναντι Χ</div></div>
   </div>
-  <div class="q">Γιατί δεν βγήκαμε όλοι <span>ίδιοι</span>;</div>
+  <div class="q">Γιατί δεν βγήκαμε όλοι/ες <span>ίδιοι/ες</span>;</div>
   <div class="grid2">
     <div class="card">
       <h2 id="c1t">Τα αποτελέσματα όλων, ανά συνθήκη</h2>
-      <p class="sub" id="c1s">Κάθε κατακόρυφη γραμμή είναι ένας συμμετέχων: από τη μικρότερη ως τη μεγαλύτερη τιμή του · ● ο μέσος όρος του · ┄ ο διάμεσος όλων</p>
+      <p class="sub" id="c1s">Κάθε κατακόρυφη γραμμή είναι ένας/μία συμμετέχων/ουσα: από τη μικρότερη ως τη μεγαλύτερη τιμή του · ● ο μέσος όρος του · ┄ ο διάμεσος όλων</p>
       <div id="chart"></div>
     </div>
     <div>
@@ -130,7 +130,7 @@ function render(){
   const v1=vs('none'),v2=vs('X2');
   document.getElementById('tS1').innerHTML=v1.n?v1.s+' <small>από '+v1.n+'</small>':'—';
   document.getElementById('tS2').innerHTML=v2.n?v2.s+' <small>από '+v2.n+'</small>':'—';
-  document.getElementById('c1s').textContent='Κάθε κατακόρυφη γραμμή είναι ένας συμμετέχων: από τη μικρότερη ως τη μεγαλύτερη τιμή του · ● ο μέσος όρος του · ┄ ο διάμεσος όλων · '+unit;
+  document.getElementById('c1s').textContent='Κάθε κατακόρυφη γραμμή είναι ένας/μία συμμετέχων/ουσα: από τη μικρότερη ως τη μεγαλύτερη τιμή του · ● ο μέσος όρος του · ┄ ο διάμεσος όλων · '+unit;
   chart(R);meters(v1,v2,R);table(R)}
 
 function chart(R){
@@ -139,7 +139,7 @@ function chart(R){
   const W=760,H=380,pl=48,pr=12,pt=14,pb=44,cw=(W-pl-pr)/3;
   let max=0;R.forEach(r=>LEVELS.forEach(([k])=>{const l=r.levels&&r.levels[k];if(l)max=Math.max(max,l.max)}));
   max=Math.max(25,Math.ceil(max/25)*25);const Y=v=>pt+(H-pt-pb)*(1-Math.max(0,v)/max);
-  let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Εύρη τιμών ανά συμμετέχοντα και συνθήκη">';
+  let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Εύρη τιμών ανά συμμετέχοντα/ουσα και συνθήκη">';
   for(let v=0;v<=max;v+=25){s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--grid)" stroke-width="1"/><text x="'+(pl-8)+'" y="'+(Y(v)+4)+'" font-size="12" text-anchor="end" fill="var(--text-secondary)">'+v+'</text>'}
   LEVELS.forEach(([k,lab,col],ci)=>{const x0=pl+ci*cw,pad=18,span=cw-2*pad;
     const pts=R.map(r=>r.levels&&r.levels[k]).map((l,i)=>[l,R[i]]).filter(p=>p[0]);
