@@ -1,0 +1,5 @@
+# research data must never be committed
+*.csv
+*.xlsx
+htkite_log_*.json
+htkite_notes*.txt
