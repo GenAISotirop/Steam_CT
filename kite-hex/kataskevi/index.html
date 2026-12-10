@@ -48,6 +48,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
   .tpl.landscape svg{width:297mm;height:210mm}
 }
 </style>
+<link rel="stylesheet" href="../../assets/eu-footer.css">
 </head>
 <body>
 <header>
@@ -291,7 +292,18 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
 </section>
 
 </main>
-<footer>STEAM-CT Erasmus+ · Science View · <a href="../">Προσομοίωση HT-KITE-01</a></footer>
+<footer class="euf">
+ <div class="euf-in">
+  <div class="euf-logos">
+   <div class="euf-eu"><img src="../../assets/eu-cofunded-en.png" width="229" height="48" alt="Co-funded by the European Union — Με τη συγχρηματοδότηση της Ευρωπαϊκής Ένωσης"></div>
+   <a class="euf-proj" href="https://steamct-project.eu/" target="_blank" rel="noopener"><img src="../../assets/steam-ct-logo.svg" width="114" height="40" alt="STEAM-CT — ιστότοπος του έργου"></a>
+  </div>
+  <p class="euf-id">STEAM-CT: Transforming STEAM education with integrated Critical Thinking · Erasmus+ KA220-HED · Αρ. έργου 2025-1-DE01-KA220-HED-000363105 · <a href="https://steamct-project.eu/" target="_blank" rel="noopener">steamct-project.eu</a></p>
+  <p class="euf-disc" lang="el">Χρηματοδοτείται από την Ευρωπαϊκή Ένωση. Οι απόψεις και οι γνώμες που διατυπώνονται εκφράζουν αποκλειστικά τις απόψεις του/των δημιουργού/ών και δεν αντικατοπτρίζουν απαραίτητα τις απόψεις της Ευρωπαϊκής Ένωσης ή της Εθνικής Μονάδας Erasmus+ για την Ανώτατη Εκπαίδευση (Γερμανική Υπηρεσία Ακαδημαϊκών Ανταλλαγών, NA DAAD). Ούτε η Ευρωπαϊκή Ένωση ούτε η NA DAAD μπορούν να θεωρηθούν υπεύθυνες γι’ αυτές.</p>
+  <p class="euf-disc" lang="en">Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the Erasmus+ National Agency for Higher Education (German Academic Exchange Service, NA DAAD). Neither the European Union nor the NA DAAD can be held responsible for them.</p>
+  <p class="euf-meta"><a href="../">Προσομοίωση HT-KITE-01</a> · © 2026 Science View · STEAM-CT · Άδεια <a href="https://creativecommons.org/licenses/by/4.0/deed.el" target="_blank" rel="noopener license">CC BY 4.0</a></p>
+ </div>
+</footer>
 <script>
 const TABS=[['gen','Πριν ξεκινήσετε'],['hn','Εξάγωνο · νάιλον (αναφορά)'],['hp','Εξάγωνο · χαρτί'],['rn','Ρόμβος · νάιλον'],['rp','Ρόμβος · χαρτί'],['fold','Διπλωτός (γρήγορος)'],['fan','Δοκιμή με ανεμιστήρα'],['tpl','Πρότυπα για εκτύπωση']];
 const nav=document.getElementById('nav');

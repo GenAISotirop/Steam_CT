@@ -1,0 +1,13 @@
+/* Υποσέλιδο ορατότητας ΕΕ (Erasmus+ 2021-2027) — κοινό για όλες τις σελίδες.
+   Το eu-cofunded-en.png είναι το επίσημο αρχείο από το πρότυπο παρουσίασης του STEAM-CT.
+   Κανόνες: σημαία >= 1 cm ύψος και τουλάχιστον όσο το μεγαλύτερο άλλο λογότυπο της σελίδας. */
+footer.euf{background:#fff;border-top:1px solid #cfdfe4;color:#4a626b;font-size:.78rem;line-height:1.45;padding:18px 20px 22px;text-align:left}
+.euf-in{max-width:1100px;margin:0 auto}
+.euf-logos{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;margin-bottom:12px}
+.euf-eu img{height:48px;width:auto;display:block}
+.euf-proj img{height:40px;width:auto;display:block}
+.euf p{margin:0 0 6px}
+.euf-id{color:#16313a}
+.euf-disc{font-size:.72rem}
+.euf a{color:#0f6f7c}
+@media print{footer.euf{display:block;padding:8px 0 0;border:0;font-size:8pt}.euf-meta{display:none}}
