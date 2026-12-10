@@ -109,6 +109,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
       <div><p class="small"><b>Κωδικός ομάδας</b> (αν δουλεύετε σε ομάδα, π.χ. Ο3)</p><input type="text" id="jGroup" maxlength="8"></div>
       <div><p class="small"><b>Έχετε φτιάξει ποτέ χαρταετό;</b> (οποτεδήποτε, π.χ. ως παιδί)</p><select id="jExp"><option value="">— επιλέξτε —</option><option value="never">Ποτέ</option><option value="once">1–2 φορές</option><option value="often">Αρκετές φορές</option></select></div>
     </div>
+    <p class="small" style="margin-top:12px">📝 <b>PRE ερωτηματολόγιο:</b> αν συμμετέχετε σε workshop, το συμπληρώνετε <b>πριν</b> από αυτό, με τον σύνδεσμο της πρόσκλησης και τον ίδιο κωδικό. Αν δεν το έχετε συμπληρώσει, ενημερώστε τον/την επιμορφωτή/τρια πριν ξεκινήσετε.</p>
     <div class="row" style="margin-top:12px"><button class="btn" id="jYes">Συμμετέχω και ξεκινώ →</button><button class="btn sec" id="jNo">Συνέχεια χωρίς συμμετοχή</button></div>
     <p class="small" style="margin-top:10px">Κοινός υπολογιστής; Πριν ξεκινήσει η επόμενη ομάδα: <a href="#" id="jReset">νέα συνεδρία (διαγράφει ό,τι υπάρχει σε αυτή τη συσκευή)</a>.</p>
     <div class="fb" id="jFb"></div>
@@ -307,7 +308,8 @@ footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
   </div>
   <div class="card" id="submitCard">
     <h3>Ολοκλήρωση</h3>
-    <p class="small">Πατήστε όταν τελειώσετε, για να σταλεί η τελική εικόνα των απαντήσεών σας στην έρευνα. Μπορείτε να το πατήσετε ξανά αν αλλάξετε κάτι.</p>
+    <p class="small" id="subNoRes" style="display:none">Δεν συμμετέχετε στην έρευνα, οπότε η σελίδα δεν στέλνει τίποτα γι’ αυτήν. Συμπληρώστε μόνο το POST ερωτηματολόγιο του προγράμματος, με το κουμπί ή τον σύνδεσμο στο chat.</p>
+    <p class="small" id="subResTxt">Πατήστε όταν τελειώσετε, για να σταλεί η τελική εικόνα των απαντήσεών σας στην έρευνα. Μπορείτε να το πατήσετε ξανά αν αλλάξετε κάτι.</p>
     <div class="row"><button class="btn acc" id="subBtn">Υποβολή για την έρευνα</button><a class="btn" id="postBtn" target="_blank" rel="noopener" style="display:none;text-decoration:none">📝 POST ερωτηματολόγιο →</a><button class="btn sec" id="jsonBtn">Λήψη αρχείου καταγραφής (.json)</button></div>
     <div class="fb" id="subFb"></div>
   </div>
@@ -690,6 +692,8 @@ document.getElementById('subBtn').onclick=()=>{const fb=document.getElementById(
     .catch(()=>{fb.className='fb no';fb.textContent='Δεν υπάρχει σύνδεση. Οι απαντήσεις έμειναν στη συσκευή· πατήστε ξανά αργότερα ή κατεβάστε το .json.'})};
 document.getElementById('jsonBtn').onclick=()=>{trackPhase();dl('htkite_log_'+(RES.meta.code||'anon')+'_'+RES.sid+'.json',JSON.stringify({snapshot:snapshot(),events:RES.all},null,1),'application/json')};
 (function(){const u=window.KITE_POST_URL||'';if(/^https:\/\//.test(u)&&!/\/edit(\?|$)/.test(u)){const b=document.getElementById('postBtn');b.href=u;b.style.display='inline-block';b.onclick=()=>LOG('open_post',{})}})();
+function syncSubmit(){const on=!!RES.on;document.getElementById('subBtn').style.display=on?'':'none';document.getElementById('subResTxt').style.display=on?'':'none';document.getElementById('subNoRes').style.display=on?'none':''}
+['jYes','jNo'].forEach(id=>document.getElementById(id).addEventListener('click',syncSubmit));syncSubmit();
 renderData();go(RES.decided?store.get('phase','INTRO'):'JOIN');
 </script>
 </body>
