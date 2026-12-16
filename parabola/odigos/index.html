@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Οδηγός επιμορφωτή/τριας | Το Όνειρο της Παραβολής | DM-PARAB-01</title>
+<style>
+:root{--ink:#16313a;--ink2:#4a626b;--sky:#eaf4f7;--line:#cfdfe4;--acc:#e07a1f;--acc2:#0f6f7c}
+*{box-sizing:border-box}body{margin:0;font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--sky);line-height:1.5}
+header{background:var(--ink);color:#fff;padding:14px 20px}header h1{margin:0;font-size:1.25rem}header .meta{font-size:.82rem;opacity:.8}
+nav.toc{background:#fff;border-bottom:1px solid var(--line);padding:8px 20px;display:flex;flex-wrap:wrap;gap:6px}nav.toc a{font-size:.85rem;color:var(--acc2);border:1px solid var(--line);border-radius:14px;padding:3px 10px;text-decoration:none}
+main{max-width:1000px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.ct{font-size:.8rem;color:var(--acc2);font-weight:700;letter-spacing:.03em}h2{margin:2px 0 8px;font-size:1.15rem}h3{font-size:1rem;margin:12px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#f4f9fa}
+.small{font-size:.85rem;color:var(--ink2)}code{background:#f4f9fa;padding:1px 5px;border-radius:4px}
+.story{background:#fff7ef;border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;font-style:italic}
+.rule{background:#fff7ef;border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:10px 0}
+.scr{display:block;margin:4px 0}.hat{display:inline-block;background:#ffbf00;color:#3b2a00;border-radius:12px 12px 4px 4px;padding:2px 8px;font-size:.85rem}.blk{display:inline-block;background:#cf63cf;color:#fff;border-radius:4px;padding:2px 8px;font-size:.85rem;margin-left:4px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:800px){.cards{grid-template-columns:1fr}}
+.cc{border:2px dashed var(--ink2);border-radius:10px;padding:12px;background:#fff}.cc h3{margin-top:0}
+details{margin-top:8px}summary{cursor:pointer;color:var(--acc2);font-weight:600}
+.btn{background:var(--acc2);color:#fff;border:0;border-radius:6px;padding:7px 14px;font:inherit;cursor:pointer}
+.ws td{height:64px}
+@media print{nav.toc,.btn,.noprint{display:none}body{background:#fff}.card{break-inside:avoid;border:0}details{display:block}details>summary{display:none}.pb{break-before:page}}
+</style><link rel="stylesheet" href="../../assets/eu-footer.css"></head><body>
+<header><h1>📈 Οδηγός επιμορφωτή/τριας | Το Όνειρο της Παραβολής</h1><div class="meta">DM-PARAB-01 | DM&amp;PS | TC2 | STEAM-CT Erasmus+ | Science View | υλικό για online, υβριδικό και δια ζώσης workshop</div></header>
+<nav class="toc"><a href="#links">Σύνδεσμοι</a><a href="#case">Η περίπτωση</a><a href="#stage">Η πραγματική σκηνή</a><a href="#ws">Φύλλο εργασίας</a><a href="#rub">Ρουμπρίκα</a><a href="#mis">Παρανοήσεις</a><a href="#q">Ερωτήσεις</a><a href="#fb">Χωρίς εφαρμογή</a><button class="btn" onclick="print()" style="margin-left:auto">🖨 Εκτύπωση</button></nav>
+<main>
+<div class="card" id="links"><div class="ct">ΠΡΙΝ ΑΠΟ ΤΟ WORKSHOP</div><h2>Σύνδεσμοι και ρυθμίσεις</h2>
+<table><tr><th>Τι</th><th>Σύνδεσμος</th><th>Σημείωση</th></tr>
+<tr><td>Προσομοίωση (συμμετέχοντες/ουσες)</td><td><a href="../" id="L1"></a></td><td>Ατομικά, φάση-φάση.</td></tr>
+<tr><td>Κοινός πίνακας (προβολή)</td><td><a href="../live/" id="L2"></a></td><td>Αυτόματα νέος πίνακας κάθε μέρα, ανανεώνεται κάθε 10″.</td></tr>
+<tr><td>Προηγούμενοι πίνακες</td><td><a href="../live/?all=1" id="L3"></a></td><td>Όλα τα workshop.</td></tr>
+<tr><td>Πίνακας με δεδομένα επίδειξης</td><td><a href="../live/?demo=1" id="L4"></a></td><td>Για να δείξετε τον πίνακα πριν έρθουν αποτελέσματα.</td></tr>
+<tr><td>Αρχικό μάθημα και παράσταση LSTT</td><td><a href="https://lstt.eu/lessons/the-dream-of-the-parabola/" target="_blank" rel="noopener">lstt.eu/lessons/the-dream-of-the-parabola</a></td><td>Βίντεο της παράστασης για το INTRO και το ARGUE.</td></tr>
+<tr><td>Δεύτερο workshop την ίδια μέρα</td><td><code>?s=όνομα</code></td><td>Προσθέστε το και στην προσομοίωση και στον πίνακα.</td></tr></table>
+<p class="small">Η καταγραφή γίνεται μόνο για όσους/όσες δηλώσουν συμμετοχή στην έρευνα (φάση 0). Ο κοινός πίνακας δείχνει μόνο ανώνυμους αριθμούς. Το PRE του προγράμματος στέλνεται πριν από το workshop, το POST συμπληρώνεται στο τέλος από το κουμπί της φάσης TRANSFER.</p></div>
+
+<div class="card" id="case"><div class="ct">TEST</div><h2>Η περίπτωση και η «λύση» (μόνο για επιμορφωτή/τρια)</h2>
+<p>Μετατόπιση της y = x² κατά <b>(4, −1)</b>. Ανταγωνιστικές προτάσεις: g₁(x) = (x + 4)² − 1 και g₂(x) = (x − 4)² − 1 (στο TEST ακούγονται και οι (x − 4)² + 1 και (x + 4)² + 1).</p>
+<details><summary>Λύση και στοιχεία των ελέγχων</summary><table>
+<tr><th>Έλεγχος</th><th>g₁ = (x + 4)² − 1</th><th>g₂ = (x − 4)² − 1</th></tr>
+<tr><td>Κορυφή από τον τύπο</td><td>(−4, −1): λάθος πλευρά</td><td>(4, −1) ✔</td></tr>
+<tr><td>Αντικατάσταση x = 4</td><td>g₁(4) = 63</td><td>g₂(4) = −1 ✔</td></tr>
+<tr><td>Σημείο A′(3, 0)</td><td>g₁(3) = 48</td><td>g₂(3) = 0 ✔</td></tr>
+<tr><td>Δοκιμή στη σκηνή</td><td>οι χορευτές/τριες πάνε στα (−5, 0), (−4, −1), (−3, 0)</td><td>πατούν τα σημάδια (3, 0), (4, −1), (5, 0)</td></tr>
+<tr><td>Κοιτάζω το πρόσημο / πλειοψηφία</td><td colspan="2">δεν δίνουν τεκμήριο (η «πλειοψηφία» στην εφαρμογή προτιμά τη λάθος g₁)</td></tr></table>
+<p class="small">Θέσεις: A′(3, 0), O′(4, −1), B′(5, 0), άξονας x = 4, το σχήμα δεν αλλάζει. TRANSFER: y = (x + 2)² + 3, κορυφή (−2, 3), το (1, 1) πάει στο (−1, 4). Η πρόταση (x − 2)² + 3 έχει κορυφή (2, 3).</p></details></div>
+
+<div class="card" id="stage"><div class="ct">ΥΒΡΙΔΙΚΟ / ΔΙΑ ΖΩΣΗΣ</div><h2>Η πραγματική σκηνή</h2>
+<ol><li>Άξονες με ταινία στο πάτωμα: 1 μονάδα = 1 βήμα (περίπου 50 εκ.). Αριθμοί από −5 ως 6 στον x και από −2 ως 4 στον y.</li>
+<li>Τρεις μαθητές/τριες με κάρτες A(−1, 1), O(0, 0), B(1, 1) στέκονται πάνω στην y = x².</li>
+<li>Ο/Η επιμορφωτής/τρια σημαδεύει με ταινία σε άλλο χρώμα (✕) τις θέσεις-στόχους (3, 0), (4, −1), (5, 0).</li>
+<li>Κάθε ομάδα δοκιμάζει την εξίσωσή της: οι χορευτές/τριες πηγαίνουν στην κορυφή που δίνει ο τύπος και στα δύο συμμετρικά σημεία. Μετά, έναν αριθμητικό έλεγχο (κορυφή ή αντικατάσταση).</li>
+<li>Ρόλοι που εναλλάσσονται: ομιλητής/τρια, μαθηματικός, χορογράφος, αμφισβητίας. Ο/Η αμφισβητίας ρωτά πάντα «ποια παρατήρηση θα έδειχνε ότι το σχέδιό μας είναι λάθος;».</li></ol>
+<div class="rule"><b>Δύο είδη τεκμηρίων:</b> η δοκιμή στη σκηνή είναι τεκμήριο σκηνής. Το Best Practice ζητά και ένα αριθμητικό ή γραφικό (κορυφή, αντικατάσταση, σημείο), γιατί μια κίνηση μπορεί να βγει λάθος για άλλους λόγους. Η συμμετοχή δεν εξαρτάται από την υποκριτική: ένα μοντέλο σε θρανίο με χαρτί μιλιμετρέ μετρά το ίδιο.</div></div>
+
+<div class="card pb" id="ws"><div class="ct">ΓΙΑ ΕΚΤΥΠΩΣΗ</div><h2>Φύλλο εργασίας (Group Decision Record)</h2>
+<table class="ws"><tr><th style="width:26%">Βήμα</th><th>Τι καταγράφω</th></tr>
+<tr><td><b>Ισχυρισμός</b><br><span class="small">Μια μετατόπιση δεξιά γράφεται με …, επειδή …</span></td><td></td></tr>
+<tr><td><b>Τι θα με διέψευδε</b><br><span class="small">ποια παρατήρηση ή ποιος έλεγχος;</span></td><td></td></tr>
+<tr><td><b>Επιλογή που εξετάσαμε</b></td><td></td></tr>
+<tr><td><b>Τεκμήριο υπέρ της επιλογής μας</b></td><td></td></tr>
+<tr><td><b>Αντι-τεκμήριο για την άλλη επιλογή</b></td><td></td></tr>
+<tr><td><b>A′, O′, B′, άξονας, σχήμα</b></td><td>A′(&nbsp;&nbsp;,&nbsp;&nbsp;) O′(&nbsp;&nbsp;,&nbsp;&nbsp;) B′(&nbsp;&nbsp;,&nbsp;&nbsp;) x = &nbsp;&nbsp;&nbsp; σχήμα: ίδιο / άλλο</td></tr>
+<tr><td><b>Τρεις κανόνες συγχρονισμού</b></td><td></td></tr>
+<tr><td><b>Η τελική απόφαση της ομάδας</b></td><td></td></tr></table></div>
+
+<div class="card" id="rub"><div class="ct">REFLECT</div><h2>Ρουμπρίκα L1–L3</h2>
+<table><tr><th>Κριτήριο</th><th>L1 — όχι ακόμη</th><th>L2 — μερικώς</th><th>L3 — πλήρως</th></tr>
+<tr><td><b>Αναπαράσταση (LO3)</b></td><td>Χωρίς σημειωμένο γράφημα ή σημεία, ασαφής κατεύθυνση</td><td>Σχετική αναπαράσταση με παραλείψεις</td><td>Σαφές, σωστά σημειωμένο διάγραμμα, πίνακας ή σωματικό μοντέλο του (+4, −1)</td></tr>
+<tr><td><b>Επιλογή εξίσωσης (LO2)</b></td><td>Επιλογή χωρίς τεκμήριο ή λάθος κατεύθυνση</td><td>Σωστή g(x), χωρίς έλεγχο της κατεύθυνσης</td><td>(x − 4)² − 1 με έλεγχο κορυφής και απόρριψη της (x + 4)² − 1</td></tr>
+<tr><td><b>Σημεία αναφοράς</b></td><td>Κανένα σωστό σημείο ή έλεγχος</td><td>Μερικά σωστά, ελλιπής έλεγχος</td><td>(3, 0), (4, −1), (5, 0) με σαφή κανόνα</td></tr>
+<tr><td><b>Ομαδική απόφαση (LO1)</b></td><td>Χωρίς κοινή απόφαση ή αποφασίζει ένας/μία</td><td>Κοινό σχέδιο με αδύναμα επιχειρήματα</td><td>Αντίπαλες ιδέες συζητήθηκαν, απόφαση και κανόνες με τεκμήρια</td></tr>
+<tr><td><b>Μεταφορά</b></td><td>Δεν εφαρμόζει τη ρουτίνα σε νέο πλαίσιο</td><td>Μερική μεταφορά χωρίς αντι-έλεγχο</td><td>(x + 2)² + 3 με κορυφή (−2, 3) και τεκμηρίωση</td></tr></table></div>
+
+<div class="card" id="mis"><div class="ct">ΑΠΟ ΤΟ BEST PRACTICE</div><h2>Παρανοήσεις και λάθη σκέψης</h2>
+<table><tr><th>Παρανόηση / λάθος</th><th>Πώς απαντάμε</th></tr>
+<tr><td>«Το (x − 4)² πάει αριστερά, γιατί το πρόσημο είναι αρνητικό.»</td><td>Έλεγχος: g(4) = −1, άρα η κορυφή είναι στο x = +4.</td></tr>
+<tr><td>Μετακινούν μόνο κάποια σημεία ή νομίζουν ότι η παραβολή «ανοίγει».</td><td>Όλα τα σημεία κάνουν το ίδιο διάνυσμα (4, −1). Αποστάσεις, σχήμα και συμμετρία μένουν ίδια.</td></tr>
+<tr><td>Προσθέτουν 4 στο y ή αφαιρούν 1 από το x.</td><td>(x, y) → (x + 4, y − 1), π.χ. A(−1, 1) → A′(3, 0).</td></tr>
+<tr><td>Διαλέγουν την πιο «δυνατή» ή πιο όμορφη ιδέα χωρίς έλεγχο.</td><td>«Ποια παρατήρηση θα έδειχνε ότι το σχέδιό μας είναι λάθος;»</td></tr>
+<tr><td>Χρησιμοποιούν τη σκηνή ως απόδειξη χωρίς αριθμητικό έλεγχο.</td><td>Δύο είδη τεκμηρίων: τι δείχνει η σκηνή και έναν έλεγχο με αριθμούς ή γράφημα.</td></tr>
+<tr><td>Αποφασίζει ένας/μία για όλη την ομάδα.</td><td>Εναλλασσόμενοι ρόλοι και σύντομο κοινό αρχείο απόφασης.</td></tr></table></div>
+
+<div class="card" id="q"><div class="ct">ΣΥΝΤΟΝΙΣΜΟΣ</div><h2>Ενδεικτικές ερωτήσεις</h2><ul>
+<li>«Τι πρέπει να μείνει ίδιο όταν η παραβολή κινείται στη σκηνή;»</li>
+<li>«Ποια λεπτομέρεια της σκηνής στηρίζει μια μαθηματική ερμηνεία, και τι θα τη διέψευδε;»</li>
+<li>«Είναι το “κοιτάζω το πρόσημο” έλεγχος, ή είναι ο κανόνας για τον οποίο διαφωνούμε;»</li>
+<li>Στην ολομέλεια, με τον κοινό πίνακα: «Πόσοι/ες ξεκίνησαν με την (x + 4)²; Τι τους έπεισε να αλλάξουν;»</li>
+<li>«Θα προστάτευε η ίδια ρουτίνα ελέγχου ένα σχέδιο μηχανικού από λάθος πρόσημο;»</li></ul></div>
+
+<div class="card" id="fb"><div class="ct">ΑΝ ΑΠΟΤΥΧΕΙ Η ΕΦΑΡΜΟΓΗ</div><h2>Εναλλακτική χωρίς σύνδεση</h2>
+<ul><li>Χαρτί μιλιμετρέ ή GeoGebra στην κοινή οθόνη, με τα σημεία A, O, B και τα σημάδια-στόχους.</li><li>Το φύλλο εργασίας σε χαρτί ή σε κοινόχρηστο έγγραφο.</li><li>Ολομέλεια: ψηφοφορία στο chat («ποια εξίσωση αρχικά; ποια τελικά; τι σας έπεισε;»).</li></ul></div>
+</main>
+<footer class="euf">
+ <div class="euf-in">
+  <div class="euf-logos">
+   <div class="euf-eu"><img src="../../assets/eu-cofunded-en.png" width="229" height="48" alt="Co-funded by the European Union — Με τη συγχρηματοδότηση της Ευρωπαϊκής Ένωσης"></div>
+   <a class="euf-proj" href="https://steamct-project.eu/" target="_blank" rel="noopener"><img src="../../assets/steam-ct-logo.svg" width="114" height="40" alt="STEAM-CT — ιστότοπος του έργου"></a>
+  </div>
+  <p class="euf-id">STEAM-CT: Transforming STEAM education with integrated Critical Thinking | Erasmus+ KA220-HED | Αρ. έργου 2025-1-DE01-KA220-HED-000363105 | <a href="https://steamct-project.eu/" target="_blank" rel="noopener">steamct-project.eu</a></p>
+  <p class="euf-disc" lang="el">Χρηματοδοτείται από την Ευρωπαϊκή Ένωση. Οι απόψεις και οι γνώμες που διατυπώνονται εκφράζουν αποκλειστικά τις απόψεις του/των δημιουργού/ών και δεν αντικατοπτρίζουν απαραίτητα τις απόψεις της Ευρωπαϊκής Ένωσης ή της Εθνικής Μονάδας Erasmus+ για την Ανώτατη Εκπαίδευση (Γερμανική Υπηρεσία Ακαδημαϊκών Ανταλλαγών, NA DAAD). Ούτε η Ευρωπαϊκή Ένωση ούτε η NA DAAD μπορούν να θεωρηθούν υπεύθυνες γι’ αυτές.</p>
+  <p class="euf-disc" lang="en">Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the Erasmus+ National Agency for Higher Education (German Academic Exchange Service, NA DAAD). Neither the European Union nor the NA DAAD can be held responsible for them.</p>
+  <p class="euf-meta">Υλικό επιμορφωτή/τριας. Βασισμένο στο Best Practice STEAMCT-GR-DMPS-01 «The Dream of the Parabola» (Μενέλαος Σωτηρίου, Science View, 2026), με αφετηρία την παράσταση LSTT του Γενικού Λυκείου Αγίας Τριάδας. | © 2026 Science View | STEAM-CT | Άδεια <a href="https://creativecommons.org/licenses/by/4.0/deed.el" target="_blank" rel="noopener license">CC BY 4.0</a></p>
+ </div>
+</footer>
+<script>['L1','L2','L3','L4'].forEach(id=>{const a=document.getElementById(id);a.textContent=a.href.replace(/^https?:\/\//,'')})</script>
+</body></html>

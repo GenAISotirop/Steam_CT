@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Το Όνειρο της Παραβολής — Προσομοίωση | DM-PARAB-01</title>
+<style>
+:root{--ink:#16313a;--ink2:#4a626b;--sky:#eaf4f7;--line:#cfdfe4;--acc:#e07a1f;--acc2:#0f6f7c;--ok:#2e7d4f;--bad:#b23a2e;--warn:#b7791f;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--sky);line-height:1.5}
+header{background:var(--ink);color:#fff;padding:14px 20px}
+header h1{margin:0;font-size:1.25rem}
+header .meta{font-size:.82rem;opacity:.8;margin-top:2px}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:20px;cursor:pointer;font:inherit;font-size:.88rem}
+nav button.on{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+nav button .code{font-weight:700;letter-spacing:.02em}
+main{max-width:1100px;margin:0 auto;padding:20px}
+section.phase{display:none}
+section.phase.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+h2{margin:0 0 6px;font-size:1.2rem}
+h3{margin:0 0 8px;font-size:1rem}
+.lead{color:var(--ink2);margin:0 0 12px}
+.dq{border-left:4px solid var(--acc);padding:8px 12px;background:#fff7ef;font-weight:600;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+textarea{width:100%;min-height:70px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;resize:vertical}
+select,input[type=text]{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px}
+.btn{background:var(--acc2);color:#fff;border:0;border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer}
+.btn.sec{background:#fff;color:var(--acc2);border:1px solid var(--acc2)}
+.btn.acc{background:var(--acc)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.opt{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin:3px 4px 3px 0;cursor:pointer;background:#fff}
+.opt.dis{opacity:.45;cursor:not-allowed}
+.fb{margin-top:8px;padding:8px 10px;border-radius:6px;font-size:.92rem;display:none}
+.fb.ok{display:block;background:#e9f6ee;border:1px solid #b5dcc3}
+.fb.no{display:block;background:#fbecea;border:1px solid #efc1bb}
+.fb.info{display:block;background:#eef5f7;border:1px solid var(--line)}
+.tag{display:inline-block;font-size:.75rem;padding:1px 7px;border-radius:10px;background:#eef5f7;border:1px solid var(--line);margin-left:4px}
+.tag.flag{background:#fbecea;border-color:#efc1bb;color:var(--bad)}
+.tag.pilot{background:#fff4e0;border-color:#f0d7a8;color:var(--warn)}
+.ct{font-size:.82rem;color:var(--acc2);font-weight:700;letter-spacing:.03em}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.steps span{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:.85rem;background:#fff}
+.steps span.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.steps span.cur{background:var(--acc);color:#fff;border-color:var(--acc)}
+.mc label{display:block;padding:6px 8px;border:1px solid var(--line);border-radius:6px;margin:5px 0;cursor:pointer;background:#fff}
+.mc label:hover{background:#f6fafb}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+th{background:#f4f9fa}
+.lock{font-size:.8rem;color:var(--ink2)}
+canvas{width:100%;height:auto;background:#fbfdfd;border:1px solid var(--line);border-radius:8px;display:block}
+.readout{display:flex;gap:16px;font-variant-numeric:tabular-nums;font-size:.92rem;margin-top:6px;color:var(--ink2)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:700px){.three{grid-template-columns:1fr}}
+.three div{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fbfdfd}
+.three b{display:block;font-size:.85rem;color:var(--acc2);margin-bottom:4px}
+.small{font-size:.85rem;color:var(--ink2)}
+.navbtns{display:flex;justify-content:space-between;margin-top:10px}
+.hyp{font-size:1rem;line-height:2.1}
+.real{border-left:4px solid #378add;background:#eef5fb;border-radius:8px;padding:10px 14px;margin:0 0 16px}
+.real b.h{display:block;color:#245f99;margin-bottom:4px}
+.verdict{padding:10px 12px;border-radius:8px;margin-top:10px}
+footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
+@media print{nav,.btn,footer{display:none}section.phase{display:block}}
+.story{background:#fff7ef;border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;font-style:italic;margin:8px 0}
+.pw{margin:8px 0}
+.keys{display:flex;gap:8px;flex-wrap:wrap}
+.pk{flex:1;min-width:70px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;transition:border-color .15s}
+.pk:hover{background:#f6fafb}.pk .who{font-size:1.5rem;line-height:1}
+.kbrow{display:flex;gap:6px;align-items:center;margin-top:8px}.kb{border:1px solid var(--ink2);background:#f4f6f7;border-radius:5px;padding:3px 12px;font:inherit;cursor:pointer}
+.gnd{display:block;margin-top:8px}
+.out{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfdfd;min-height:46px}
+.out .dot{width:26px;height:26px;border-radius:50%;background:#cfd8dc;flex:none}.out .otxt{font-size:1.1rem}.out .mon{margin-left:auto;font-size:.85rem;color:var(--ink2)}
+.out.flash{animation:fl .5s}@keyframes fl{from{background:#fff4e0}to{background:#fbfdfd}}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:8px}
+.chain .node{border:1px solid var(--line);border-radius:8px;padding:5px 7px;background:#fff;font-size:.78rem;display:flex;flex-direction:column;min-width:78px}
+.chain .node span{color:var(--ink2)}.chain .node.hl{border-color:var(--acc);background:#fff7ef}.chain .node.go{background:#e9f6ee;border-color:var(--ok)}
+.chain .arr{color:var(--ink2)}
+.log .le{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;background:#fff}.log .le.fix{background:#fff7ef}
+.log .res{margin-top:4px;font-size:.92rem}
+.scr{display:block;margin:4px 0}.scr .hat{display:inline-block;background:#ffbf00;color:#3b2a00;border-radius:12px 12px 4px 4px;padding:2px 8px;font-size:.82rem}
+.scr .blk{display:inline-block;background:#cf63cf;color:#fff;border-radius:4px;padding:2px 8px;font-size:.82rem;margin-left:4px}
+.mc label.dis{opacity:.5;cursor:not-allowed}
+.rub td,.rub th{vertical-align:top;font-size:.85rem}.rub label{display:block;cursor:pointer}
+details.fig summary{cursor:pointer;color:var(--acc2);font-weight:600;margin:6px 0}
+.stage{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fbfdfd;margin:6px 0}
+.eqs{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 10px}.eq{font-family:Cambria,Georgia,serif;font-weight:700;white-space:nowrap}.eqs .eq{font-size:1.15rem;padding:6px 12px;border-radius:8px;background:#f4f9fa}
+.eq.g1{color:#c55a1c}.eq.g2{color:#1f66b8}.eq.g3{color:#8e44ad}.eq.g4{color:#8a6c00}
+b.ok{color:var(--ok)}b.no{color:var(--bad)}
+.ci{width:52px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:5px;text-align:center}
+.ptab{width:auto}.ptab td,.ptab th{padding:4px 12px}
+</style>
+<link rel="stylesheet" href="../assets/eu-footer.css">
+<script>document.write('<script src="config.js?v='+Date.now()+'"><\/script>')</script>
+</head>
+<body>
+<header>
+  <h1>Το Όνειρο της Παραβολής — Βήμα-βήμα προσομοίωση</h1>
+  <div class="meta">DM-PARAB-01 | CT Skill: DM&amp;PS (Decision Making &amp; Problem Solving) | Task Class: TC2 | STEAM-CT Erasmus+ | Science View</div>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<!-- ===================== JOIN ===================== -->
+<section class="phase" data-phase="JOIN">
+  <div class="card">
+    <div class="ct">ΣΥΜΜΕΤΟΧΗ ΣΤΗΝ ΕΡΕΥΝΑ | προαιρετική</div>
+    <h2>Πριν ξεκινήσετε</h2>
+    <p class="lead">Η προσομοίωση χρησιμοποιείται και σε έρευνα για το πώς φοιτητές/τριες και εκπαιδευτικοί παίρνουν αποφάσεις όταν δύο λύσεις ανταγωνίζονται. Αν συμμετέχετε, καταγράφεται <b>τι κάνετε</b> μέσα στη σελίδα. Αν όχι, η προσομοίωση δουλεύει κανονικά και δεν στέλνεται τίποτα για την έρευνα.</p>
+    <div class="card" style="background:#fbfdfd">
+      <b>Τι καταγράφεται:</b> οι απαντήσεις στα «Γιατί;» (και πόσες προσπάθειες χρειάστηκαν), ποια εξίσωση επιλέγετε και πόσο βέβαιοι/ες είστε, ποιους ελέγχους κάνετε και με ποια σειρά, πότε αλλάζετε γνώμη, οι συντεταγμένες που υπολογίζετε, τα κείμενα που γράφετε και ο χρόνος σε κάθε φάση. <b>Δεν</b> καταγράφεται όνομα, email ή IP. Τα δεδομένα συνδέονται με τα ερωτηματολόγια PRE/POST μόνο μέσω του ανώνυμου προσωπικού κωδικού.<br>
+      <b>Υπεύθυνος:</b> Δρ. Δημήτριος Σωτηρόπουλος | Επικοινωνία και ανάκληση συναίνεσης: dsotiropoulos@uth.gr (με τον προσωπικό σας κωδικό).
+    </div>
+    <label class="opt" style="display:flex"><input type="checkbox" class="cons"> Διάβασα τις πληροφορίες και συμμετέχω εθελοντικά, μπορώ να αποσυρθώ οποτεδήποτε.</label>
+    <label class="opt" style="display:flex"><input type="checkbox" class="cons"> Είμαι άνω των 18 ετών.</label>
+    <label class="opt" style="display:flex"><input type="checkbox" class="cons"> Συναινώ στην ανώνυμη επεξεργασία των δεδομένων για ερευνητικούς σκοπούς (δημοσιεύσεις μόνο σε συγκεντρωτική μορφή).</label>
+  </div>
+  <div class="card">
+    <h3>Στοιχεία συμμετοχής</h3>
+    <p class="small"><b>Προσωπικός κωδικός</b> — ο ίδιος με τα ερωτηματολόγια PRE/POST. Χρησιμοποιώντας τους παρακάτω κανόνες, δημιουργήστε έναν ανώνυμο κωδικό αναγνώρισης στα <b>ΛΑΤΙΝΙΚΑ</b>:</p>
+    <ul class="small" style="margin:4px 0 8px;padding-left:20px">
+      <li>Το 1ο γράμμα της χώρας στην οποία κατοικείτε (G), ακολουθούμενο από</li>
+      <li>το 3ο γράμμα του μικρού σας ονόματος, ακολουθούμενο από</li>
+      <li>το 1ο γράμμα του μικρού ονόματος της μητέρας σας, ακολουθούμενο από</li>
+      <li>το 3ο γράμμα του μικρού ονόματος του πατέρα σας, ακολουθούμενο από</li>
+      <li>την ημέρα των γενεθλίων κάποιου συγγενικού σας προσώπου (1–31).</li>
+    </ul>
+    <p class="small">π.χ. <b>GMCJ10</b></p>
+    <input type="text" id="jCode" maxlength="12" placeholder="π.χ. GMCJ10" style="text-transform:uppercase">
+    <div class="grid2" style="margin-top:10px">
+      <div><p class="small"><b>Ιδιότητα</b></p><select id="jRole"><option value="">— επιλέξτε —</option><option value="preservice">Φοιτητής/τρια (μελλοντικός/ή εκπαιδευτικός)</option><option value="inservice">Εν ενεργεία εκπαιδευτικός</option><option value="other">Άλλο</option></select></div>
+      <div><p class="small"><b>Μορφή συμμετοχής</b></p><select id="jMode"><option value="">— επιλέξτε —</option><option value="inperson">Δια ζώσης</option><option value="online">Εξ αποστάσεως</option><option value="hybrid">Υβριδικά</option><option value="self">Μόνος/η (εκτός workshop)</option></select></div>
+      <div><p class="small"><b>Κωδικός ομάδας</b> (αν δουλεύετε σε ομάδα, π.χ. Ο3)</p><input type="text" id="jGroup" maxlength="8"></div>
+      <div><p class="small"><b>Διδάσκετε (ή θα διδάξετε) μαθηματικά;</b></p><select id="jExp"><option value="">— επιλέξτε —</option><option value="math">Ναι, μαθηματικά</option><option value="stem">Άλλο μάθημα STEM</option><option value="other">Άλλο</option></select></div>
+    </div>
+    <p class="small" style="margin-top:12px">📝 <b>PRE ερωτηματολόγιο:</b> αν συμμετέχετε σε workshop, το συμπληρώνετε <b>πριν</b> από αυτό, με τον σύνδεσμο της πρόσκλησης και τον ίδιο κωδικό. Αν δεν το έχετε συμπληρώσει, ενημερώστε τον/την επιμορφωτή/τρια πριν ξεκινήσετε.</p>
+        <div class="row" style="margin-top:12px"><button class="btn" id="jYes">Συμμετέχω και ξεκινώ →</button><button class="btn sec" id="jNo">Συνέχεια χωρίς συμμετοχή</button></div>
+    <p class="small" style="margin-top:10px">Κοινός υπολογιστής; Πριν ξεκινήσει η επόμενη ομάδα: <a href="#" id="jReset">νέα συνεδρία (διαγράφει ό,τι υπάρχει σε αυτή τη συσκευή)</a>.</p>
+    <div class="fb" id="jFb"></div>
+  </div>
+</section>
+
+
+
+<!-- ===================== INTRO ===================== -->
+<section class="phase" data-phase="INTRO">
+  <div class="card">
+    <div class="ct">INTRO | Supportive information</div>
+    <h2>Μπορεί μια παραβολή να χορέψει και να θυμάται την εξίσωσή της;</h2>
+    <div class="story">Μια θεατρική ομάδα σχολείου θέλει να ξαναστήσει το «Όνειρο της Παραβολής», μια παράσταση όπου μια συνάρτηση γίνεται χαρακτήρας και χορεύει ένα «μαθηματικό χασάπικο». Η νέα σκηνή πρέπει να δείχνει την παραβολή <b>4 μονάδες δεξιά και 1 μονάδα κάτω</b>. Δύο μέλη της ομάδας διαφωνούν: η εξίσωση έχει <b>(x + 4)</b> ή <b>(x − 4)</b>; Οι χορευτές/τριες χρειάζονται συντεταγμένες που μπορούν να εμπιστευτούν.</div>
+    <p class="small">Βασίζεται στο Best Practice STEAMCT-GR-DMPS-01 «The Dream of the Parabola» (Μενέλαος Σωτηρίου, Science View, 2026), με αφετηρία την παράσταση LSTT του Γενικού Λυκείου Αγίας Τριάδας. Το αρχικό μάθημα και η παράσταση: <a href="https://lstt.eu/lessons/the-dream-of-the-parabola/" target="_blank" rel="noopener">lstt.eu</a>.</p>
+  </div>
+  <div class="card">
+    <h3>Η σκηνή: y = x² με τρεις χορευτές/τριες</h3>
+    <p class="lead">Ο Α, η Ο και η Β στέκονται πάνω στη γραφική παράσταση της y = x². Πατήστε «Χορός»: όλη η ομάδα κινείται μαζί και επιστρέφει.</p>
+    <div id="stIntro" class="stage"></div>
+    <div class="row"><button class="btn sec" id="danceBtn">♪ Χορός</button><span class="small" id="danceTxt"></span></div>
+    <div class="grid2" style="margin-top:10px">
+      <div><h3>Όταν όλη η παραβολή μετακινείται, τι <b>αλλάζει</b>; <span class="tag">βασική</span></h3><textarea data-save="intro_change"></textarea></div>
+      <div><h3>Τι <b>μένει ίδιο</b>;</h3><textarea data-save="intro_same"></textarea></div>
+    </div>
+  </div>
+  <div class="real"><b class="h">🎭 Στην πραγματική σκηνή</b>Στην παράσταση οι μαθητές/τριες ήταν τα σημεία: στέκονταν πάνω σε άξονες κολλημένους με ταινία στο πάτωμα, κρατούσαν κάρτες με συντεταγμένες και κινούνταν όλοι μαζί, σαν χορός. Ένα βήμα πάνω στη σκηνή ήταν μία μονάδα στους άξονες.</div>
+  <div class="navbtns"><span></span><button class="btn" onclick="go('BUILD')">Στο BUILD →</button></div>
+</section>
+
+<!-- ===================== BUILD ===================== -->
+<section class="phase" data-phase="BUILD">
+  <div class="card">
+    <div class="ct">BUILD | Part-task Practice (πρόσθετη φάση)</div>
+    <h2>Πώς κινείται μια ολόκληρη παραβολή;</h2>
+    <p class="lead">Πριν από τη διαφωνία για την εξίσωση, μετακινούμε την ομάδα με τα βελάκια και κοιτάμε τι συμβαίνει στα σημεία. Σε κάθε βήμα απαντήστε στο «Γιατί;».</p>
+    <div class="steps" id="bSteps"></div>
+    <div class="grid2">
+      <div><div id="stBuild" class="stage"></div>
+        <div class="row" id="moveCtl"><span class="small">Μετακίνηση όλης της ομάδας:</span><button class="btn sec mv" data-d="-1,0">←</button><button class="btn sec mv" data-d="1,0">→</button><button class="btn sec mv" data-d="0,1">↑</button><button class="btn sec mv" data-d="0,-1">↓</button><button class="btn sec" id="mvReset">↺</button><label class="small" id="wideLab" style="display:none"><input type="checkbox" id="wideChk"> ο Α και η Β απλώνονται πιο έξω</label></div>
+        <div id="bTable" class="small" style="margin-top:6px"></div></div>
+      <div>
+        <h3 id="bTitle"></h3>
+        <p id="bText"></p>
+        <div class="card" style="background:#fbfdfd">
+          <b>Γιατί;</b> <span id="bQ"></span>
+          <div class="mc" id="bOpts"></div>
+          <div class="fb" id="bFb"></div>
+        </div>
+        <div class="navbtns"><button class="btn sec" id="bPrev">← Προηγούμενο</button><button class="btn" id="bNext" disabled>Επόμενο βήμα →</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="real"><b class="h">🎭 Στην πραγματική σκηνή</b>Αν ένας/μία χορευτής/τρια κάνει ένα βήμα παραπάνω, το σχήμα χαλάει: η παραβολή «ανοίγει» ή γέρνει. Γι' αυτό οι χορευτές/τριες χρειάζονται κανόνες συγχρονισμού, όχι μόνο μια εξίσωση.</div>
+</section>
+
+<!-- ===================== ARGUE ===================== -->
+<section class="phase" data-phase="ARGUE">
+  <div class="card">
+    <div class="ct">ARGUE | Procedural information</div>
+    <h2>Ισχυρισμός, τεκμήριο και τι θα μας διέψευδε</h2>
+    <p class="lead">Η ομάδα θέλει την παραβολή <b>4 μονάδες δεξιά και 1 μονάδα κάτω</b>. Δύο προτάσεις:</p>
+    <div class="eqs"><span class="eq g1">g₁(x) = (x + 4)² − 1</span><span class="eq g2">g₂(x) = (x − 4)² − 1</span></div>
+    <h3>1. Ο ισχυρισμός σας <span class="tag">βασική</span></h3>
+    <div class="mc" id="aClaim"></div>
+    <div class="row"><span class="small">Πόσο βέβαιος/η είστε;</span><span id="aConf"></span></div>
+    <p class="small" style="margin-top:8px"><b>ΕΠΕΙΔΗ</b> … (γιατί αυτή;)</p>
+    <textarea data-save="a_because"></textarea>
+  </div>
+  <div class="card">
+    <h3>2. Τι θα σας έδειχνε ότι <b>κάνετε λάθος</b>; <span class="tag">βασική</span></h3>
+    <p class="small">Διαλέξτε τον έλεγχο που θα μπορούσε να διαψεύσει τον ισχυρισμό σας.</p>
+    <div class="mc" id="aRefute"></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="aCheck">Ελέγχω το σχέδιό μου</button><span class="small">Δεν βαθμολογείται. Σας λέει αν ο έλεγχος μπορεί πράγματι να σας διαψεύσει.</span></div>
+    <div class="fb" id="aFb"></div>
+  </div>
+  <div class="real"><b class="h">🎭 Στην πραγματική σκηνή</b>Σε μια ομάδα, συχνά κερδίζει η πιο δυνατή φωνή ή η πιο όμορφη ιδέα για τη σκηνή. Ένας κανόνας που βοηθά: πριν αποφασίσουμε, ο/η «αμφισβητίας» της ομάδας ρωτά «ποια παρατήρηση θα έδειχνε ότι το σχέδιό μας είναι λάθος;».</div>
+  <div class="navbtns"><button class="btn sec" onclick="go('BUILD')">← BUILD</button><button class="btn" onclick="go('TEST')">Στο TEST →</button></div>
+</section>
+
+<!-- ===================== TEST ===================== -->
+<section class="phase" data-phase="TEST">
+  <div class="card">
+    <div class="ct">TEST | Learning task</div>
+    <h2>Ποια εξίσωση θα χορέψουμε;</h2>
+    <p class="lead">Ο/Η σκηνοθέτης/τρια έβαλε με ταινία στο πάτωμα τα σημάδια (✕) όπου πρέπει να σταθούν οι χορευτές/τριες. Ελέγξτε τις προτάσεις. Μετά από κάθε έλεγχο δηλώστε ποια εξίσωση θεωρείτε σωστή τώρα.</p>
+    <div class="grid2">
+      <div>
+        <div id="stTest" class="stage"></div>
+        <p class="small"><b>Εξίσωση που ελέγχω:</b></p><div class="mc" id="tEq"></div>
+        <p class="small"><b>Έλεγχος:</b></p><div class="mc" id="tChk"></div>
+        <button class="btn" id="tRun">Κάνω τον έλεγχο</button>
+      </div>
+      <div>
+        <h3>Ημερολόγιο ελέγχων</h3>
+        <div id="tLog" class="log"></div>
+        <div class="card" id="tBelief" style="display:none;background:#fbfdfd">
+          <b>Ποια εξίσωση θεωρείτε τώρα σωστή;</b>
+          <div class="mc" id="tBel"></div>
+          <div class="row"><span class="small">Πόσο βέβαιος/η είστε;</span><span id="tBelConf"></span></div>
+          <button class="btn sec" id="tBelOk" style="margin-top:6px">Καταγραφή</button>
+        </div>
+        <button class="btn acc" id="tDecideBtn" style="margin-top:8px">Αποφασίζω →</button>
+      </div>
+    </div>
+  </div>
+  <div class="card" id="tDecide" style="display:none">
+    <h3>Η απόφαση της ομάδας (Group Decision Record)</h3>
+    <div class="grid2">
+      <div><p class="small"><b>Η εξίσωση που θα χορέψουμε:</b></p><div class="mc" id="dEq"></div></div>
+      <div><p class="small"><b>Αντι-τεκμήριο για την άλλη πρόταση:</b> ποιο σημείο ή έλεγχος τη διαψεύδει;</p><textarea data-save="d_counter"></textarea></div>
+    </div>
+    <h3 style="margin-top:10px">Οι θέσεις των χορευτών/τριών μετά τη μετατόπιση (+4, −1)</h3>
+    <table class="ptab"><tr><th>Πριν</th><th>Μετά</th></tr>
+      <tr><td>A(−1, 1)</td><td>A′( <input class="ci" id="pAx"> , <input class="ci" id="pAy"> )</td></tr>
+      <tr><td>O(0, 0)</td><td>O′( <input class="ci" id="pOx"> , <input class="ci" id="pOy"> )</td></tr>
+      <tr><td>B(1, 1)</td><td>B′( <input class="ci" id="pBx"> , <input class="ci" id="pBy"> )</td></tr></table>
+    <div class="row" style="margin-top:6px"><span class="small">Νέος άξονας συμμετρίας: x =</span><input class="ci" id="pAxis"><span class="small" style="margin-left:14px">Αλλάζει το σχήμα (πλάτος) της παραβολής;</span><label class="opt"><input type="radio" name="pShape" value="yes"> ναι</label><label class="opt"><input type="radio" name="pShape" value="no"> όχι</label></div>
+    <p class="small" style="margin-top:8px"><b>Τρεις κανόνες συγχρονισμού</b> για τους χορευτές/τριες και τον έλεγχο της εξίσωσης:</p><textarea data-save="d_rules"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn acc" id="dApply">Δοκιμή στη σκηνή</button></div>
+    <div class="fb" id="dFb"></div>
+    <div id="dAfter" style="display:none;margin-top:10px">
+      <div class="card" style="background:#fbfdfd">
+        <b>Κοινός πίνακας</b> <span class="small">Στείλτε την πορεία σας (ανώνυμα: αρχική και τελική επιλογή, ποιος έλεγχος σας έπεισε, αν βρήκατε τις θέσεις). Δεν στέλνεται κείμενο ούτε κωδικός.</span>
+        <div class="row" style="margin-top:6px"><button class="btn" id="boardBtn">Αποστολή στον κοινό πίνακα</button><a class="small" id="boardLink" target="_blank" rel="noopener">Άνοιγμα πίνακα ↗</a></div>
+        <div class="fb" id="boardFb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="real"><b class="h">🎭 Στην πραγματική σκηνή</b>Στην πρόβα το λάθος φαίνεται αμέσως: με τη λάθος εξίσωση οι χορευτές/τριες πηγαίνουν στην άλλη άκρη της σκηνής. Το να «δοκιμάσουμε στη σκηνή» είναι όμως τεκμήριο σκηνής, στην τάξη θέλουμε και έναν αριθμητικό έλεγχο, γιατί μια κίνηση μπορεί να γίνει λάθος για άλλους λόγους.</div>
+</section>
+
+<!-- ===================== REFLECT ===================== -->
+<section class="phase" data-phase="REFLECT">
+  <div class="card">
+    <div class="ct">REFLECT | Part-task practice</div>
+    <h2>Ποιο τεκμήριο άλλαξε (ή στήριξε) την απόφασή μου;</h2>
+    <div class="verdict" id="refSummary" style="background:#f4f9fa"></div>
+  </div>
+  <div class="card">
+    <h3>1. Ποιος έλεγχος σας έπεισε περισσότερο; <span class="tag">βασική</span></h3>
+    <div class="mc" id="rPers"></div><p class="small">Γιατί;</p><textarea data-save="r1"></textarea>
+    <h3>2. Ένα γρήγορο «ρουτίνα-τεστ» που θα κάνατε πριν από κάθε πρόβα, σε μία φράση <span class="tag">βασική</span></h3><textarea data-save="r2"></textarea>
+    <h3>3. Μετά την ολομέλεια: πώς θα έπαιρνε η ομάδα σας την απόφαση, αν δύο μέλη επέμεναν σε διαφορετική εξίσωση;</h3><textarea data-save="r3"></textarea>
+  </div>
+  <div class="card">
+    <h3>Αυτοαξιολόγηση L1–L3</h3>
+    <table class="rub" id="rubric"></table>
+    <p class="small">Ο ίδιος πίνακας χρησιμοποιείται για ανατροφοδότηση, όχι για βαθμό.</p>
+  </div>
+  <div class="card">
+    <h3>4. Τι λείπει από την προσομοίωση σε σχέση με την πραγματική σκηνή; <span class="tag">βασική</span></h3><textarea data-save="r4"></textarea>
+    <div class="row" style="margin-top:6px"><span class="small"><b>Πόσο βέβαιος/η είστε για την τελική σας απόφαση;</b></span><span id="confOpts"></span></div>
+    <div class="row" style="margin-top:6px"><span class="small"><b>Πόσο ρεαλιστική ήταν η προσομοίωση;</b></span><span id="realOpts"></span></div>
+    <div class="row" style="margin-top:10px"><button class="btn sec" id="expBtn">Λήψη φύλλου εργασίας (.txt)</button></div>
+  </div>
+  <div class="real"><b class="h">🎭 Στην πραγματική σκηνή</b>Η προσομοίωση δεν έχει: ανθρώπους που κουράζονται ή κάνουν μισό βήμα, μουσική που ορίζει τον ρυθμό, σκηνή με όρια, και κυρίως μια ομάδα που πρέπει να συμφωνήσει. Εδώ η απόφαση είναι δική σας, στην τάξη είναι κοινή.</div>
+</section>
+
+<!-- ===================== TRANSFER ===================== -->
+<section class="phase" data-phase="TRANSFER">
+  <div class="card">
+    <div class="ct">TRANSFER | Bridge to next task</div>
+    <h2>Η αψίδα της σκηνής</h2>
+    <p class="lead">Μια διακοσμητική παραβολική αψίδα περιγράφεται από την y = x². Πρέπει να μετακινηθεί <b>2 μονάδες αριστερά και 3 μονάδες πάνω</b>. Ένα μέλος της ομάδας προτείνει <b>y = (x − 2)² + 3</b>.</p>
+    <div class="grid2">
+      <div><div id="stTr" class="stage"></div></div>
+      <div>
+        <p class="small"><b>1. Η δική σας εξίσωση:</b></p><div class="mc" id="trEq"></div>
+        <div class="row"><span class="small"><b>2. Νέα κορυφή:</b> (</span><input class="ci" id="trVx"><span>,</span><input class="ci" id="trVy"><span>)</span>
+          <span class="small" style="margin-left:12px"><b>3. Το (1, 1) πάει στο</b> (</span><input class="ci" id="trPx"><span>,</span><input class="ci" id="trPy"><span>)</span></div>
+        <p class="small"><b>4. Αντι-τεκμήριο για την πρόταση του μέλους της ομάδας:</b></p><textarea data-save="t_counter"></textarea>
+        <button class="btn" id="trCheck" style="margin-top:6px">Έλεγχος</button><div class="fb" id="trFb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Σχέδιο για την τάξη σας</h3>
+    <p class="small">Πώς θα κάνατε αυτή τη διαδικασία απόφασης με τους/τις μαθητές/τριές σας; Γράψτε σύντομα: <b>μαθησιακός στόχος</b> | <b>ερώτημα DM&amp;PS</b> | <b>τρόπος συμμετοχής</b> των μαθητών/τριών | <b>τεκμήριο μάθησης</b>.</p>
+    <textarea data-save="t3" style="min-height:120px"></textarea>
+  </div>
+  <div class="card" id="submitCard">
+    <h3>Ολοκλήρωση</h3>
+    <p class="small" id="subNoRes" style="display:none">Δεν συμμετέχετε στην έρευνα, οπότε η σελίδα δεν στέλνει τίποτα γι’ αυτήν. Συμπληρώστε μόνο το POST ερωτηματολόγιο του προγράμματος, με το κουμπί ή τον σύνδεσμο στο chat.</p>
+    <p class="small" id="subResTxt">Πατήστε όταν τελειώσετε, για να σταλεί η τελική εικόνα των απαντήσεών σας στην έρευνα. Μπορείτε να το πατήσετε ξανά αν αλλάξετε κάτι.</p>
+    <div class="row"><button class="btn acc" id="subBtn">Υποβολή για την έρευνα</button><a class="btn" id="postBtn" target="_blank" rel="noopener" style="display:none;text-decoration:none">📝 POST ερωτηματολόγιο →</a><button class="btn sec" id="jsonBtn">Λήψη αρχείου καταγραφής (.json)</button></div>
+    <div class="fb" id="subFb"></div>
+  </div>
+</section>
+
+
+</section>
+
+</main>
+<footer class="euf">
+ <div class="euf-in">
+  <div class="euf-logos">
+   <div class="euf-eu"><img src="../assets/eu-cofunded-en.png" width="229" height="48" alt="Co-funded by the European Union — Με τη συγχρηματοδότηση της Ευρωπαϊκής Ένωσης"></div>
+   <a class="euf-proj" href="https://steamct-project.eu/" target="_blank" rel="noopener"><img src="../assets/steam-ct-logo.svg" width="114" height="40" alt="STEAM-CT — ιστότοπος του έργου"></a>
+  </div>
+  <p class="euf-id">STEAM-CT: Transforming STEAM education with integrated Critical Thinking | Erasmus+ KA220-HED | Αρ. έργου 2025-1-DE01-KA220-HED-000363105 | <a href="https://steamct-project.eu/" target="_blank" rel="noopener">steamct-project.eu</a></p>
+  <p class="euf-disc" lang="el">Χρηματοδοτείται από την Ευρωπαϊκή Ένωση. Οι απόψεις και οι γνώμες που διατυπώνονται εκφράζουν αποκλειστικά τις απόψεις του/των δημιουργού/ών και δεν αντικατοπτρίζουν απαραίτητα τις απόψεις της Ευρωπαϊκής Ένωσης ή της Εθνικής Μονάδας Erasmus+ για την Ανώτατη Εκπαίδευση (Γερμανική Υπηρεσία Ακαδημαϊκών Ανταλλαγών, NA DAAD). Ούτε η Ευρωπαϊκή Ένωση ούτε η NA DAAD μπορούν να θεωρηθούν υπεύθυνες γι’ αυτές.</p>
+  <p class="euf-disc" lang="en">Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the Erasmus+ National Agency for Higher Education (German Academic Exchange Service, NA DAAD). Neither the European Union nor the NA DAAD can be held responsible for them.</p>
+  <p class="euf-meta">Ψηφιακό μοντέλο για διδακτική χρήση — δεν αντικαθιστά την πραγματική σκηνή. | © 2026 Science View | STEAM-CT | Άδεια <a href="https://creativecommons.org/licenses/by/4.0/deed.el" target="_blank" rel="noopener license">CC BY 4.0</a></p>
+ </div>
+</footer>
+<script>
+/* ================= CONFIG ================= */
+const P_=new URLSearchParams(location.search);
+const CONFIG={
+  research:{endpoint:(window.KITE_ENDPOINT||''),study:'DM-PARAB-01-SIM',version:'1.0',flushSeconds:60},
+  session:'parab-'+(((P_.get('s')||'').replace(/[^\w-]/g,'').slice(0,30))||new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'}))
+};
+/* ================= ΜΑΘΗΜΑΤΙΚΑ ================= */
+const EQ={g1:{p:-4,q:-1,t:'(x + 4)² − 1',c:'#f47230'},g2:{p:4,q:-1,t:'(x − 4)² − 1',c:'#257de0'},g3:{p:4,q:1,t:'(x − 4)² + 1',c:'#8e44ad'},g4:{p:-4,q:1,t:'(x + 4)² + 1',c:'#b08900'}};
+const TARGET={h:4,k:-1},MARKS=[[3,0],[4,-1],[5,0]],CORRECT='g2';
+const f=(e,x)=>(x-EQ[e].p)**2+EQ[e].q;
+const fmt=v=>(v<0?'−'+Math.abs(v):String(v));
+const pt=(x,y)=>'('+fmt(x)+', '+fmt(y)+')';
+const BASE=[['A',-1,1,'#257de0'],['O',0,0,'#e07a1f'],['B',1,1,'#00a383']];
+
+/* ================= ΣΚΗΝΗ (SVG) ================= */
+const U=40,OX=300,OY=260,XMIN=-7,XMAX=8,YMIN=-2,YMAX=6;
+const X=x=>OX+x*U,Y=y=>OY-y*U;
+const ST={};
+function stage(id,cfg){ST[id]=Object.assign(ST[id]||{},cfg);draw(id)}
+function draw(id){const c=ST[id],el=document.getElementById(id);let s='<svg viewBox="0 0 640 360" width="100%" role="img" aria-label="Σκηνή με άξονες, παραβολή και χορευτές/τριες">';
+  s+='<rect x="0" y="0" width="640" height="360" fill="#fbfdfd"/>';
+  for(let x=XMIN;x<=XMAX;x++)s+='<line x1="'+X(x)+'" y1="'+Y(YMAX)+'" x2="'+X(x)+'" y2="'+Y(YMIN)+'" stroke="#e3ecef"/>';
+  for(let y=YMIN;y<=YMAX;y++)s+='<line x1="'+X(XMIN)+'" y1="'+Y(y)+'" x2="'+X(XMAX)+'" y2="'+Y(y)+'" stroke="#e3ecef"/>';
+  s+='<line x1="'+X(XMIN)+'" y1="'+Y(0)+'" x2="'+X(XMAX)+'" y2="'+Y(0)+'" stroke="#4a626b" stroke-width="1.5"/><line x1="'+X(0)+'" y1="'+Y(YMIN)+'" x2="'+X(0)+'" y2="'+Y(YMAX)+'" stroke="#4a626b" stroke-width="1.5"/>';
+  for(let x=XMIN+1;x<XMAX;x++)if(x)s+='<text x="'+X(x)+'" y="'+(Y(0)+14)+'" font-size="10" fill="#4a626b" text-anchor="middle">'+fmt(x)+'</text>';
+  for(let y=YMIN+1;y<YMAX;y++)if(y)s+='<text x="'+(X(0)-6)+'" y="'+(Y(y)+4)+'" font-size="10" fill="#4a626b" text-anchor="end">'+fmt(y)+'</text>';
+  s+='<text x="'+(X(XMAX)-4)+'" y="'+(Y(0)-6)+'" font-size="12" fill="#4a626b" text-anchor="end">x</text><text x="'+(X(0)+6)+'" y="'+(Y(YMAX)+12)+'" font-size="12" fill="#4a626b">y</text>';
+  (c.axis||[]).forEach(a=>s+='<line x1="'+X(a.x)+'" y1="'+Y(YMAX)+'" x2="'+X(a.x)+'" y2="'+Y(YMIN)+'" stroke="'+(a.c||'#0f6f7c')+'" stroke-dasharray="6 5" stroke-width="1.5"/>');
+  (c.curves||[]).forEach(k=>{const a=k.a||1;let d='';for(let x=XMIN;x<=XMAX+0.001;x+=0.05){const y=a*(x-k.p)**2+k.q;if(y>YMAX+0.3){d+=' M';continue}d+=(d===''||d.endsWith('M')?'M':'L')+X(x).toFixed(1)+' '+Y(y).toFixed(1)+' '}
+    d=d.replace(/ M(?= M| *$)/g,'').replace(/^ M/,'');s+='<path d="'+d.replace(/ M M/g,' M')+'" fill="none" stroke="'+(k.c||'#16313a')+'" stroke-width="'+(k.w||2.5)+'"'+(k.dash?' stroke-dasharray="7 5"':'')+' opacity="'+(k.op||1)+'"/>';
+    if(k.lab)s+='<text x="'+(X(k.p)+8)+'" y="'+(Y(k.q)+18)+'" font-size="12" fill="'+(k.c||'#16313a')+'">'+k.lab+'</text>'});
+  (c.marks||[]).forEach(([x,y])=>s+='<g stroke="#b23a2e" stroke-width="3"><line x1="'+(X(x)-7)+'" y1="'+(Y(y)-7)+'" x2="'+(X(x)+7)+'" y2="'+(Y(y)+7)+'"/><line x1="'+(X(x)+7)+'" y1="'+(Y(y)-7)+'" x2="'+(X(x)-7)+'" y2="'+(Y(y)+7)+'"/></g>');
+  if(c.vec){const [x1,y1,x2,y2]=c.vec;s+='<defs><marker id="va'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e07a1f"/></marker></defs><line x1="'+X(x1)+'" y1="'+Y(y1)+'" x2="'+X(x2)+'" y2="'+Y(y2)+'" stroke="#e07a1f" stroke-width="3" marker-end="url(#va'+id+')"/>'}
+  (c.dancers||[]).forEach(d=>{const x=Math.max(XMIN-0.6,Math.min(XMAX+0.6,d.x)),off=d.x<XMIN||d.x>XMAX;
+    s+='<g opacity="'+(off?0.45:1)+'"><circle cx="'+X(x)+'" cy="'+(Y(d.y)-26)+'" r="7" fill="#f3d2b3" stroke="#16313a" stroke-width="1.5"/><line x1="'+X(x)+'" y1="'+(Y(d.y)-19)+'" x2="'+X(x)+'" y2="'+(Y(d.y)-6)+'" stroke="#16313a" stroke-width="2"/>'+
+    '<circle cx="'+X(x)+'" cy="'+Y(d.y)+'" r="10" fill="'+d.c+'" stroke="#fff" stroke-width="2"/><text x="'+X(x)+'" y="'+(Y(d.y)+4)+'" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">'+d.l+'</text></g>';
+    if(off)s+='<text x="'+X(x)+'" y="'+(Y(d.y)+24)+'" font-size="10" fill="#b23a2e" text-anchor="middle">εκτός σκηνής</text>'});
+  if(c.note)s+='<text x="12" y="18" font-size="12" fill="#16313a">'+c.note+'</text>';
+  el.innerHTML=s+'</svg>'}
+function dancersAt(h,k,wide){return BASE.map(([l,x,y,c])=>({l,x:(wide&&l!=='O'?x*2:x)+h,y:y+k,c}))}
+function animate(id,from,to,ms,cb){const t0=performance.now();(function step(t){const u=Math.min(1,(t-t0)/ms),e=u<.5?2*u*u:1-(-2*u+2)**2/2;
+  ST[id].dancers=from.map((d,i)=>({l:d.l,c:d.c,x:d.x+(to[i].x-d.x)*e,y:d.y+(to[i].y-d.y)*e}));if(ST[id].follow){const o=ST[id].dancers[1];ST[id].curves[ST[id].follow-1]=Object.assign(ST[id].curves[ST[id].follow-1],{p:o.x,q:o.y})}
+  draw(id);if(u<1)requestAnimationFrame(step);else if(cb)cb()})(t0)}
+
+/* ================= STATE / STORAGE ================= */
+const store={get(k,d){try{const v=localStorage.getItem('htparab_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('htparab_'+k,JSON.stringify(v))}catch(e){}}};
+const S={claim:store.get('claim',''),conf:store.get('conf0',''),refute:store.get('refute',''),checks:store.get('checks',[]),beliefs:store.get('beliefs',[]),decided:store.get('decided',false),
+  dEq:store.get('dEq',''),attempts:store.get('attempts',[]),pers:store.get('pers',''),rub:store.get('rub',{}),tr:store.get('tr',null)};
+function save(){['claim','refute','checks','beliefs','decided','dEq','attempts','pers','rub','tr'].forEach(k=>store.set(k,S[k]));store.set('conf0',S.conf)}
+document.querySelectorAll('[data-save]').forEach(el=>{el.value=store.get('t_'+el.dataset.save,'');el.addEventListener('input',()=>store.set('t_'+el.dataset.save,el.value));
+  el.addEventListener('change',()=>{const k='rev_'+el.dataset.save,n=store.get(k,0)+1;store.set(k,n);if(typeof LOG==='function')LOG('text',{field:el.dataset.save,revision:n,chars:el.value.length,text:el.value})})});
+
+/* ================= ΕΡΕΥΝΑ ================= */
+const RES={on:store.get('res_on',false),decided:store.get('res_decided',false),
+  sid:store.get('sid',null)||(()=>{const v=Array.from(crypto.getRandomValues(new Uint8Array(6))).map(b=>b.toString(16).padStart(2,'0')).join('');store.set('sid',v);return v})(),
+  meta:store.get('res_meta',{}),q:store.get('res_q',[]),all:store.get('res_all',[]),seq:store.get('res_seq',0),
+  phaseT:store.get('res_phaseT',{}),phase:null,enterT:Date.now(),busy:false,
+  save(){store.set('res_q',this.q);store.set('res_all',this.all);store.set('res_seq',this.seq);store.set('res_phaseT',this.phaseT)},
+  post(body){return fetch(CONFIG.research.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})},
+  flush(){if(!this.on||!CONFIG.research.endpoint||!this.q.length||this.busy)return;const batch=this.q.slice(0,200);this.busy=true;
+    this.post({kind:'events',study:CONFIG.research.study,version:CONFIG.research.version,events:batch})
+      .then(()=>{this.q.splice(0,batch.length);this.save()}).catch(()=>{}).finally(()=>{this.busy=false})}};
+function LOG(type,data){if(!RES.on)return;RES.seq++;
+  const ev={sid:RES.sid,code:RES.meta.code||'',group:RES.meta.group||'',seq:RES.seq,ts:new Date().toISOString(),phase:RES.phase||'',type,data:JSON.stringify(data||{})};
+  RES.q.push(ev);RES.all.push(ev);RES.save()}
+function trackPhase(){const now=Date.now();if(RES.phase)RES.phaseT[RES.phase]=(RES.phaseT[RES.phase]||0)+Math.round((now-RES.enterT)/1000);RES.enterT=now;RES.save()}
+setInterval(()=>RES.flush(),CONFIG.research.flushSeconds*1000);
+addEventListener('pagehide',()=>{trackPhase();if(RES.on&&CONFIG.research.endpoint&&RES.q.length&&navigator.sendBeacon){
+  const ok=navigator.sendBeacon(CONFIG.research.endpoint,new Blob([JSON.stringify({kind:'events',study:CONFIG.research.study,version:CONFIG.research.version,events:RES.q.slice(0,200)})],{type:'text/plain;charset=utf-8'}));
+  if(ok){RES.q.splice(0,200);RES.save()}}});
+const evs=t=>RES.all.filter(e=>e.type===t);
+
+/* ================= NAV ================= */
+const PHASES=[['JOIN','Συμμετοχή'],['INTRO','Εισαγωγή'],['BUILD','Η μετατόπιση'],['ARGUE','Ισχυρισμός'],['TEST','Απόφαση'],['REFLECT','Αναστοχασμός'],['TRANSFER','Μεταφορά']];
+const nav=document.getElementById('nav');
+function go(p){if(RES.phase!==p){trackPhase();LOG('phase_enter',{from:RES.phase,to:p});RES.phase=p;RES.flush()}document.querySelectorAll('section.phase').forEach(s=>s.classList.toggle('on',s.dataset.phase===p));
+  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));store.set('phase',p);
+  if(p==='TEST')renderTest();if(p==='REFLECT')reflectSummary();if(p==='ARGUE')renderArgue();if(p==='TRANSFER')renderTr();window.scrollTo(0,0)}
+PHASES.forEach(([c,g],i)=>{const b=document.createElement('button');b.dataset.p=c;b.innerHTML=(c==='JOIN'?'0':i)+'. <span class="code">'+c+'</span> | '+g;b.onclick=()=>go(c);nav.appendChild(b)});
+function radioList(id,list,val,name,onch,dis){document.getElementById(id).innerHTML=list.map(([v,t])=>'<label'+(dis&&dis(v)?' class="dis"':'')+'><input type="radio" name="'+name+'" value="'+v+'" '+(val===v?'checked':'')+(dis&&dis(v)?' disabled':'')+'> '+t+'</label>').join('');
+  document.querySelectorAll('#'+id+' input').forEach(i=>i.onchange=()=>onch(i.value))}
+function rate(id,name,cur,onch,lab){document.getElementById(id).innerHTML=[1,2,3,4,5].map(v=>'<label class="opt"><input type="radio" name="'+name+'" value="'+v+'" '+(String(cur)===String(v)?'checked':'')+'> '+v+'</label>').join('')+(lab?'<span class="small">'+lab+'</span>':'');
+  document.querySelectorAll('[name='+name+']').forEach(i=>i.onchange=()=>onch(+i.value))}
+const eqLab=e=>'<span class="eq '+e+'">g(x) = '+EQ[e].t+'</span>';
+
+/* ================= INTRO ================= */
+stage('stIntro',{curves:[{p:0,q:0,c:'#16313a'}],dancers:dancersAt(0,0),follow:1});
+document.getElementById('danceBtn').onclick=()=>{const seq=[[1,0,'όλοι μαζί: 1 βήμα δεξιά'],[0,0,'πίσω στη θέση τους'],[0,1,'όλοι μαζί: 1 βήμα πάνω'],[0,0,'πίσω'],[-1,0,'1 βήμα αριστερά'],[0,0,'πίσω']];let i=0;LOG('intro_dance',{});
+  (function next(){if(i>=seq.length){document.getElementById('danceTxt').textContent='';return}const [h,k,t]=seq[i++];document.getElementById('danceTxt').textContent=t;animate('stIntro',ST.stIntro.dancers,dancersAt(h,k),650,()=>setTimeout(next,250))})()};
+
+/* ================= BUILD ================= */
+const BSTEPS=[
+ {t:'Τρία σημεία αναφοράς',x:'Ο Α(−1, 1), η Ο(0, 0) και η Β(1, 1) στέκονται πάνω στην y = x². Η Ο είναι η κορυφή, η διακεκομμένη γραμμή είναι ο άξονας συμμετρίας x = 0.',
+  q:'Γιατί ο Α(−1, 1) και η Β(1, 1) έχουν το ίδιο y;',o:[['Γιατί η παραβολή είναι συμμετρική ως προς τον άξονα x = 0: (−1)² = 1² = 1',1,'Σωστά. Συμμετρικά σημεία ως προς τον άξονα έχουν το ίδιο ύψος. Αυτό θα μας χρησιμεύσει ως έλεγχος.'],['Κατά τύχη στέκονται στο ίδιο ύψος',0,'Όχι τυχαία: το y = x² δίνει το ίδιο αποτέλεσμα για x και −x.'],['Γιατί η Ο είναι ακριβώς ανάμεσά τους',0,'Η Ο είναι ανάμεσα στο x, αλλά το ίδιο ύψος του Α και της Β οφείλεται στη συμμετρία της y = x².']]},
+ {t:'Όλη η ομάδα κινείται μαζί',move:1,x:'Με τα βελάκια μετακινείτε όλη την ομάδα: κάθε χορευτής/τρια κάνει ακριβώς τα ίδια βήματα. Ο πίνακας δείχνει τις νέες θέσεις.',
+  q:'Αν όλοι κάνουν 2 βήματα δεξιά, τι γίνεται με τις συντεταγμένες κάθε χορευτή/τριας;',o:[['Το x αυξάνεται κατά 2, το y μένει ίδιο',1,'Ακριβώς: (x, y) → (x + 2, y). Δεξιά σημαίνει μεγαλύτερα x.'],['Το x μειώνεται κατά 2',0,'Δοκιμάστε με τα βελάκια: η Ο από το (0, 0) πάει στο (2, 0). Δεξιά = μεγαλύτερο x.'],['Αλλάζουν και το x και το y',0,'Όχι: μόνο οριζόντια κίνηση, άρα το y δεν αλλάζει.']]},
+ {t:'Τι δεν είναι μετατόπιση',move:1,wide:1,x:'Τσεκάρετε «ο Α και η Β απλώνονται πιο έξω» και συγκρίνετε με μια κίνηση όλης της ομάδας.',
+  q:'Ποια κίνηση ΔΕΝ είναι μετατόπιση;',o:[['Ο Α και η Β απλώνονται πιο έξω ενώ η Ο μένει στη θέση της',1,'Σωστά. Εκεί αλλάζει το σχήμα (η παραβολή «ανοίγει»). Στη μετατόπιση όλοι κάνουν τα ίδια βήματα και το σχήμα μένει ίδιο.'],['Όλοι κάνουν 1 βήμα πάνω',0,'Αυτό είναι μετατόπιση: όλοι κάνουν το ίδιο βήμα.'],['Όλοι κάνουν 3 βήματα αριστερά',0,'Κι αυτό είναι μετατόπιση: ίδια κίνηση για όλους/ες.']]},
+ {t:'Ο άξονας συμμετρίας',move:1,x:'Μετακινήστε την ομάδα και παρακολουθήστε τη διακεκομμένη γραμμή.',
+  q:'Αν η ομάδα μετακινηθεί κατά (3, 2), πού είναι ο νέος άξονας συμμετρίας;',o:[['x = 3, γιατί ο άξονας περνά πάντα από την κορυφή, που πήγε στο (3, 2)',1,'Σωστά. Ο άξονας «ακολουθεί» την κορυφή οριζόντια.'],['x = 0, ο άξονας δεν αλλάζει',0,'Δοκιμάστε: ο άξονας μετακινείται μαζί με την ομάδα.'],['y = 2',0,'Ο άξονας συμμετρίας της παραβολής είναι κατακόρυφη γραμμή (x = …), όχι οριζόντια.']]},
+ {t:'Ο κανόνας της μετατόπισης',move:1,x:'Ένα διάνυσμα (h, k) λέει πόσα βήματα δεξιά (h) και πόσα πάνω (k). Προσέξτε: εδώ μιλάμε για το πού πάνε τα σημεία. Το τι γράφεται μέσα στην παρένθεση της εξίσωσης είναι το θέμα της διαφωνίας στο ARGUE.',
+  q:'Με μετατόπιση κατά (h, k), πού πάει ένα σημείο (x, y);',o:[['(x + h, y + k)',1,'Σωστά. Κάθε σημείο, και η κορυφή, μετακινείται κατά το ίδιο διάνυσμα.'],['(x − h, y − k)',0,'Αυτή είναι η αντίθετη κίνηση. Δοκιμάστε με τα βελάκια.'],['(x + h, y)',0,'Ξεχάσατε την κατακόρυφη κίνηση k.']]}];
+let bi=store.get('bi',0),bAns=store.get('bAns',{}),bTries=store.get('bTries',{}),MV=[0,0],WIDE=false;
+function renderMove(){const d=dancersAt(MV[0],MV[1],WIDE);stage('stBuild',{curves:[{p:0,q:0,c:'#9fbcc4',w:1.5,dash:1},{p:MV[0],q:MV[1],a:WIDE?0.25:1,c:'#16313a'}],dancers:d,axis:[{x:MV[0]}],vec:(MV[0]||MV[1])?[0,0,MV[0],MV[1]]:null});
+  document.getElementById('bTable').innerHTML='Διάνυσμα: <b>'+pt(MV[0],MV[1])+'</b> | '+d.map(x=>x.l+'′'+pt(x.x,x.y)).join(' | ')+' | άξονας x = '+fmt(MV[0])+(WIDE?' | <b style="color:#b23a2e">το σχήμα άλλαξε</b>':'')}
+document.querySelectorAll('.mv').forEach(b=>b.onclick=()=>{const [dx,dy]=b.dataset.d.split(',').map(Number);MV=[Math.max(-5,Math.min(6,MV[0]+dx)),Math.max(-1,Math.min(4,MV[1]+dy))];LOG('build_move',{step:bi+1,h:MV[0],k:MV[1]});renderMove()});
+document.getElementById('mvReset').onclick=()=>{MV=[0,0];WIDE=false;document.getElementById('wideChk').checked=false;renderMove()};
+document.getElementById('wideChk').onchange=e=>{WIDE=e.target.checked;LOG('build_wide',{on:WIDE});renderMove()};
+function renderBuild(){const st=BSTEPS[bi];document.getElementById('bTitle').textContent=(bi+1)+'. '+st.t;document.getElementById('bText').textContent=st.x;document.getElementById('bQ').textContent=st.q;
+  document.getElementById('moveCtl').style.display=st.move?'':'none';document.getElementById('wideLab').style.display=st.wide?'':'none';if(!st.wide&&WIDE){WIDE=false;document.getElementById('wideChk').checked=false}
+  if(!st.move)MV=[0,0];renderMove();
+  document.getElementById('bSteps').innerHTML=BSTEPS.map((_,i)=>'<span class="'+(i===bi?'cur':(bAns[i]?'done':''))+'">'+(i+1)+'</span>').join('');
+  const fb=document.getElementById('bFb');fb.className='fb';
+  document.getElementById('bOpts').innerHTML=st.o.map((o,i)=>'<label><input type="radio" name="bq" value="'+i+'"> '+o[0]+'</label>').join('');
+  document.querySelectorAll('#bOpts input').forEach(inp=>inp.onchange=()=>{const o=st.o[+inp.value];(bTries[bi]=bTries[bi]||[]).push(+inp.value);store.set('bTries',bTries);
+    LOG('build_answer',{step:bi+1,choice:+inp.value,correct:!!o[1],attempt:bTries[bi].length,already_solved:!!bAns[bi]});fb.className='fb '+(o[1]?'ok':'no');fb.textContent=o[2];
+    if(o[1]){bAns[bi]=1;store.set('bAns',bAns);document.getElementById('bNext').disabled=false;document.getElementById('bSteps').innerHTML=BSTEPS.map((_,i)=>'<span class="'+(i===bi?'cur':(bAns[i]?'done':''))+'">'+(i+1)+'</span>').join('')}});
+  if(bAns[bi]){const ci=st.o.findIndex(o=>o[1]);document.querySelectorAll('#bOpts input')[ci].checked=true;fb.className='fb ok';fb.textContent=st.o[ci][2]}
+  document.getElementById('bNext').disabled=!bAns[bi];document.getElementById('bNext').textContent=bi===BSTEPS.length-1?'Στο ARGUE →':'Επόμενο βήμα →';document.getElementById('bPrev').disabled=bi===0;store.set('bi',bi)}
+document.getElementById('bNext').onclick=()=>{if(bi<BSTEPS.length-1){bi++;renderBuild()}else go('ARGUE')};
+document.getElementById('bPrev').onclick=()=>{if(bi>0){bi--;renderBuild()}};
+renderBuild();
+
+/* ================= ARGUE ================= */
+const CHECKS=[['sub','Βάζω στην εξίσωση x = 4 (εκεί όπου πρέπει να πάει η κορυφή) και βλέπω τι y δίνει'],['vertex','Βρίσκω από τον τύπο πού είναι η κορυφή της εξίσωσης'],
+  ['point','Ελέγχω αν ένα μετακινημένο σημείο αναφοράς (A′) ανήκει στη γραφική'],['stage','Βάζω τους χορευτές/τριες να σταθούν εκεί που λέει η εξίσωση και κοιτάζω τα σημάδια'],
+  ['look','Κοιτάζω το πρόσημο: στους άξονες το «μείον» είναι προς τα αριστερά'],['vote','Ρωτάω τι πιστεύει η πλειοψηφία της ομάδας']];
+const KN=Object.fromEntries(CHECKS);
+const KS={sub:'Αντικατάσταση x = 4',vertex:'Κορυφή από τον τύπο',point:'Σημείο αναφοράς A′',stage:'Δοκιμή στη σκηνή',look:'Κοιτάζω το πρόσημο',vote:'Πλειοψηφία'};
+const KIND={sub:'math',vertex:'math',point:'math',stage:'scene',look:'none',vote:'none'};
+function renderArgue(){radioList('aClaim',[['g1','Η σωστή είναι η '+eqLab('g1')],['g2','Η σωστή είναι η '+eqLab('g2')]],S.claim,'claim',v=>{LOG('argue_select',{field:'claim',from:S.claim,to:v});S.claim=v;save()});
+  rate('aConf','aconf',S.conf,v=>{S.conf=v;save();LOG('argue_conf',{value:v})},'1 = καθόλου, 5 = απόλυτα');
+  radioList('aRefute',CHECKS,S.refute,'refute',v=>{LOG('argue_select',{field:'refute',from:S.refute,to:v});S.refute=v;save()})}
+document.getElementById('aCheck').onclick=()=>{const fb=document.getElementById('aFb');if(!S.claim||!S.refute||!S.conf){fb.className='fb no';fb.textContent='Διαλέξτε ισχυρισμό, βεβαιότητα και έλεγχο.';return}
+  const k=KIND[S.refute];const msg={math:'✔ Αριθμητικός έλεγχος: δίνει διαφορετικό αποτέλεσμα για τη g₁ και τη g₂, άρα μπορεί πράγματι να σας διαψεύσει. Στο TEST θα τον κάνετε.',
+    scene:'Τεκμήριο σκηνής: χρήσιμο και πειστικό. Το Best Practice ζητά όμως δύο είδη τεκμηρίων: συνδυάστε το και με έναν αριθμητικό έλεγχο (κορυφή ή σημείο).',
+    none:S.refute==='look'?'✘ Αυτός δεν είναι έλεγχος: είναι ο ίδιος ο κανόνας για τον οποίο διαφωνεί η ομάδα. Δεν μπορεί να σας διαψεύσει, μόνο να σας επιβεβαιώσει.':'✘ Η πλειοψηφία δεν είναι τεκμήριο: μια ολόκληρη ομάδα μπορεί να κάνει το ίδιο λάθος πρόσημο.'}[k];
+  LOG('design_check',{claim:S.claim,conf:S.conf,refute:S.refute,kind:k});fb.className='fb '+(k==='math'?'ok':k==='scene'?'info':'no');fb.textContent=msg};
+
+/* ================= TEST ================= */
+let tEq='',belSel=null,belConf=null;
+function result(e,chk){const p=EQ[e].p,q=EQ[e].q;
+  if(chk==='sub'){const v=f(e,4);return 'g(4) = (4 '+(p<0?'+ '+(-p):'− '+p)+')² '+(q<0?'− '+(-q):'+ '+q)+' = <b>'+fmt(v)+'</b>. Η κορυφή πρέπει να είναι στο σημάδι (4, −1): '+(v===-1?'<b class="ok">ταιριάζει</b>.':'<b class="no">δεν ταιριάζει</b> (το σημείο (4, '+fmt(v)+') είναι μακριά από το σημάδι).')}
+  if(chk==='vertex')return 'Η παρένθεση μηδενίζεται όταν x = '+fmt(p)+', άρα η κορυφή είναι στο <b>'+pt(p,q)+'</b>. Σημάδι της κορυφής: (4, −1): '+(p===4&&q===-1?'<b class="ok">ταιριάζει</b>.':'<b class="no">δεν ταιριάζει</b>.');
+  if(chk==='point'){const v=f(e,3);return 'Ο A(−1, 1) με (+4, −1) πάει στο A′(3, 0). g(3) = <b>'+fmt(v)+'</b>: '+(v===0?'<b class="ok">το A′ ανήκει στη γραφική</b>.':'<b class="no">το A′ δεν ανήκει στη γραφική</b>.')}
+  if(chk==='stage'){const d=dancersAt(p,q);const ok=p===4&&q===-1;return 'Οι χορευτές/τριες πήγαν στα '+d.map(x=>x.l+pt(x.x,x.y)).join(', ')+'. Σημάδια: A′(3, 0), O′(4, −1), B′(5, 0): '+(ok?'<b class="ok">πάτησαν τα σημάδια</b>.':'<b class="no">δεν πάτησαν τα σημάδια</b>'+(p<-6?' (βγήκαν από τη σκηνή)':'')+'.')}
+  if(chk==='look')return 'Μέσα στην παρένθεση το πρόσημο είναι «'+(p<0?'+':'−')+'». Αυτό <b>δεν είναι νέο στοιχείο</b>: είναι ακριβώς ο κανόνας για τον οποίο διαφωνεί η ομάδα.';
+  if(chk==='vote')return 'Ρωτήσατε την ομάδα: 4 στους 7 προτιμούν τη (x + 4)² − 1, «γιατί δεξιά είναι το συν». <b>Η πλειοψηφία δεν είναι τεκμήριο.</b>'}
+function informative(e,chk){if(KIND[chk]==='none')return '';const p=EQ[e].p,q=EQ[e].q;
+  if(chk==='sub')return f(e,4)===-1?1:0;if(chk==='vertex'||chk==='stage')return p===4&&q===-1?1:0;if(chk==='point')return f(e,3)===0?1:0}
+function testStage(dancers){stage('stTest',{curves:[{p:0,q:0,c:'#9fbcc4',w:1.5,dash:1}].concat(tEq?[{p:EQ[tEq].p,q:EQ[tEq].q,c:EQ[tEq].c,lab:'g(x) = '+EQ[tEq].t}]:[]),marks:MARKS,dancers:dancers||ST.stTest&&ST.stTest.dancers||dancersAt(0,0),note:'✕ = σημάδια του/της σκηνοθέτη/τριας (4 δεξιά, 1 κάτω)'})}
+function renderTest(){if(!S.beliefs.length&&S.claim&&S.conf){S.beliefs.push({eq:S.claim,conf:S.conf,after:0,from:'argue'});save()}
+  testStage();
+  radioList('tEq',Object.keys(EQ).map(e=>[e,eqLab(e)+(e==='g3'||e==='g4'?' <span class="small">(ακούστηκε κι αυτή)</span>':'')]),tEq,'teq',v=>{tEq=v;testStage()});
+  radioList('tChk',CHECKS,null,'tchk',()=>{});
+  const needBel=S.beliefs.length<=S.checks.length;
+  document.getElementById('tLog').innerHTML=(S.beliefs[0]?'<div class="le"><span class="small">Αρχικά θεωρούσατε σωστή:</span> '+eqLab(S.beliefs[0].eq)+' ('+S.beliefs[0].conf+'/5)</div>':'')+
+    (S.checks.length?S.checks.map((c,i)=>'<div class="le"><b>'+(i+1)+'. '+KS[c.chk]+'</b> στην '+eqLab(c.eq)+'<div class="res">'+result(c.eq,c.chk)+'</div>'+(S.beliefs[i+1]?'<div class="small">→ τώρα σωστή θεωρείτε: '+eqLab(S.beliefs[i+1].eq)+' ('+S.beliefs[i+1].conf+'/5)</div>':'')+'</div>').join(''):'<p class="small">Δεν έχετε κάνει ακόμη έλεγχο. Διαλέξτε εξίσωση και έλεγχο.</p>');
+  document.getElementById('tBelief').style.display=needBel?'':'none';
+  if(needBel){document.querySelector('#tBelief b').textContent=S.checks.length?'Μετά από αυτόν τον έλεγχο, ποια εξίσωση θεωρείτε σωστή;':'Πριν από τον πρώτο έλεγχο: ποια εξίσωση θεωρείτε σωστή;';belSel=null;belConf=null;
+    radioList('tBel',Object.keys(EQ).map(e=>[e,eqLab(e)]),null,'tbel',v=>belSel=v);rate('tBelConf','tbc','',v=>belConf=v)}
+  document.getElementById('tRun').disabled=needBel;document.getElementById('tDecideBtn').disabled=needBel||!S.checks.length;
+  const dc=document.getElementById('tDecide');dc.style.display=S.decided?'':'none';if(S.decided)renderDecide()}
+function alertFb(id,t){const el=document.getElementById(id);const p=document.createElement('div');p.className='fb no';p.textContent=t;el.prepend(p);setTimeout(()=>p.remove(),3000)}
+document.getElementById('tBelOk').onclick=()=>{if(!belSel||!belConf){alertFb('tLog','Διαλέξτε εξίσωση και βεβαιότητα.');return}
+  const prev=S.beliefs[S.beliefs.length-1];S.beliefs.push({eq:belSel,conf:belConf,after:S.checks.length});save();
+  LOG('belief',{after_checks:S.checks.length,eq:belSel,conf:belConf,changed:prev?(prev.eq!==belSel?1:0):''});renderTest()};
+document.getElementById('tRun').onclick=()=>{const c=document.querySelector('#tChk input:checked');if(!tEq){alertFb('tLog','Διαλέξτε εξίσωση.');return}if(!c){alertFb('tLog','Διαλέξτε έλεγχο.');return}
+  S.checks.push({eq:tEq,chk:c.value});save();LOG('test_check',{order:S.checks.length,eq:tEq,chk:c.value,kind:KIND[c.value],supports_eq:informative(tEq,c.value),planned:S.refute});
+  if(c.value==='stage'){const p=EQ[tEq].p,q=EQ[tEq].q;animate('stTest',dancersAt(0,0),dancersAt(p,q),1100)}renderTest()};
+document.getElementById('tDecideBtn').onclick=()=>{S.decided=true;save();LOG('decide_open',{n_checks:S.checks.length});renderTest();document.getElementById('tDecide').scrollIntoView({behavior:'smooth'})};
+function renderDecide(){radioList('dEq',Object.keys(EQ).map(e=>[e,eqLab(e)]),S.dEq,'deq',v=>{S.dEq=v;save()});const P=store.get('pts',{});['pAx','pAy','pOx','pOy','pBx','pBy','pAxis'].forEach(k=>{const el=document.getElementById(k);el.value=P[k]===undefined?'':P[k];el.oninput=()=>{P[k]=el.value;store.set('pts',P)}});
+  const sh=store.get('pshape','');document.querySelectorAll('[name=pShape]').forEach(r=>{r.checked=r.value===sh;r.onchange=()=>store.set('pshape',r.value)});if(S.attempts.length)document.getElementById('dAfter').style.display=''}
+const num=v=>{const t=String(v).trim().replace('−','-').replace(',','.');return t===''?NaN:Number(t)};
+document.getElementById('dApply').onclick=()=>{const fb=document.getElementById('dFb');if(!S.dEq){fb.className='fb no';fb.textContent='Διαλέξτε εξίσωση.';return}
+  const g=id=>num(document.getElementById(id).value);const want={pAx:3,pAy:0,pOx:4,pOy:-1,pBx:5,pBy:0,pAxis:4};const wrong=Object.keys(want).filter(k=>g(k)!==want[k]);
+  const shape=(document.querySelector('[name=pShape]:checked')||{}).value||'';const eqOK=S.dEq===CORRECT,ptsOK=!wrong.filter(k=>k!=='pAxis').length,axOK=!wrong.includes('pAxis'),shOK=shape==='no';
+  S.attempts.push({eq:S.dEq,eqOK:eqOK?1:0,ptsOK:ptsOK?1:0,axOK:axOK?1:0,shOK:shOK?1:0});save();
+  LOG('decision',{eq:S.dEq,eq_ok:eqOK?1:0,pts_ok:ptsOK?1:0,wrong_fields:wrong,axis_ok:axOK?1:0,shape:shape,attempt:S.attempts.length,n_checks:S.checks.length});
+  tEq=S.dEq;testStage(dancersAt(0,0));animate('stTest',dancersAt(0,0),dancersAt(EQ[S.dEq].p,EQ[S.dEq].q),1100);document.getElementById('stTest').scrollIntoView({behavior:'smooth',block:'center'});
+  const m=[];m.push(eqOK?'✔ Οι χορευτές/τριες πάτησαν τα σημάδια: η '+EQ[CORRECT].t+' δίνει κορυφή (4, −1).':'✘ Οι χορευτές/τριες δεν πάτησαν τα σημάδια. Η κορυφή της εξίσωσής σας είναι '+pt(EQ[S.dEq].p,EQ[S.dEq].q)+'. Ξανακοιτάξτε τα τεκμήρια.');
+  m.push(ptsOK?'✔ Οι θέσεις A′, O′, B′ είναι σωστές.':'✘ Κάποια θέση δεν είναι σωστή. Θυμηθείτε: (x, y) → (x + 4, y − 1).');
+  m.push(axOK?'✔ Ο άξονας είναι x = 4.':'✘ Ο άξονας συμμετρίας περνά από την κορυφή.');m.push(shOK?'✔ Το σχήμα δεν αλλάζει: η μετατόπιση δεν «ανοίγει» την παραβολή.':(shape?'✘ Σε μια μετατόπιση όλοι κάνουν τα ίδια βήματα, το σχήμα μένει ίδιο.':'Απαντήστε αν αλλάζει το σχήμα.'));
+  fb.className='fb '+(eqOK&&ptsOK&&axOK&&shOK?'ok':'info');fb.innerHTML=m.join('<br>');document.getElementById('dAfter').style.display=''};
+document.getElementById('boardLink').href='live/'+(P_.get('s')?'?s='+encodeURIComponent(P_.get('s')):'');
+function beliefChanges(){let n=0;for(let i=1;i<S.beliefs.length;i++)if(S.beliefs[i].eq!==S.beliefs[i-1].eq)n++;return n}
+function levels(){const last=S.attempts[S.attempts.length-1]||{};const kinds={math:0,scene:0,none:0};S.checks.forEach(c=>kinds[KIND[c.chk]]++);
+  return {prior:(S.beliefs[0]||{}).eq||S.claim||'',prior_conf:(S.beliefs[0]||{}).conf||S.conf||'',final:S.dEq,final_conf:(S.beliefs[S.beliefs.length-1]||{}).conf||'',changed:beliefChanges()>0?1:0,
+    refute:S.refute,n:S.checks.length,math:kinds.math,scene:kinds.scene,none:kinds.none,eq_ok:last.eqOK||0,pts_ok:last.ptsOK||0,axis_ok:last.axOK||0,shape_ok:last.shOK||0,attempts:S.attempts.length,tr_ok:S.tr&&S.tr.ok?1:0,pers:S.pers}}
+document.getElementById('boardBtn').onclick=()=>{const fb=document.getElementById('boardFb');
+  if(!CONFIG.research.endpoint){fb.className='fb info';fb.textContent='Ο κοινός πίνακας δεν έχει ρυθμιστεί σε αυτή τη σελίδα. Πείτε τα αποτελέσματά σας στο chat.';return}
+  const lv=levels();const rec={kind:'board',study:CONFIG.research.study,version:CONFIG.research.version,session:CONFIG.session,sid:RES.sid,iv:'parab',crit:lv.prior,dir:lv.final,levels:lv,verdicts:{},ref:lv.refute};
+  fb.className='fb info';fb.textContent='Αποστολή…';LOG('board_send',lv);
+  fetch(CONFIG.research.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)})
+    .then(()=>{fb.className='fb ok';fb.textContent='Στάλθηκε στον κοινό πίνακα ('+CONFIG.session.slice(6)+').'})
+    .catch(()=>{fb.className='fb no';fb.textContent='Δεν υπάρχει σύνδεση. Δοκιμάστε ξανά σε λίγο.'})};
+
+/* ================= REFLECT ================= */
+const RUB=[['repr','Αναπαράσταση (LO3)','Χωρίς σημειωμένο γράφημα ή σημεία','Μερική αναπαράσταση με κενά','Σαφής αναπαράσταση του διανύσματος (+4, −1)'],
+  ['eq','Επιλογή εξίσωσης (LO2)','Επιλογή χωρίς τεκμήριο','Σωστή επιλογή χωρίς έλεγχο κατεύθυνσης','Επιλογή με έλεγχο κορυφής και απόρριψη της άλλης'],
+  ['pts','Σημεία αναφοράς (LO2/3)','Λάθος ή κανένα σημείο','Μερικά σωστά σημεία','Και τα τρία σωστά, με κανόνα'],
+  ['neg','Ομαδική απόφαση (LO1, ολομέλεια)','Χωρίς κοινή απόφαση ή αποφασίζει ένας/μία','Κοινή απόφαση με αδύναμα επιχειρήματα','Αντίπαλες ιδέες συζητήθηκαν, απόφαση με τεκμήρια']];
+function renderRubric(){document.getElementById('rubric').innerHTML='<tr><th>Κριτήριο</th><th>L1</th><th>L2</th><th>L3</th></tr>'+
+  RUB.map(r=>'<tr><td><b>'+r[1]+'</b></td>'+[1,2,3].map(l=>'<td><label><input type="radio" name="rub_'+r[0]+'" value="'+l+'" '+(S.rub[r[0]]===l?'checked':'')+'> '+r[l+1]+'</label></td>').join('')+'</tr>').join('');
+  document.querySelectorAll('#rubric input').forEach(i=>i.onchange=()=>{const k=i.name.slice(4);S.rub[k]=+i.value;save();LOG('rubric',{criterion:k,level:+i.value})})}
+renderRubric();
+radioList('rPers',[['vertex','Η κορυφή από τον τύπο'],['sub','Η αντικατάσταση x = 4'],['point','Το σημείο αναφοράς A′'],['stage','Η δοκιμή στη σκηνή'],['other','Κάτι άλλο (γράψτε το)']],S.pers,'pers',v=>{S.pers=v;save();LOG('persuaded',{by:v})});
+function reflectSummary(){const lv=levels();let h='<b>Ο ισχυρισμός σας στο ARGUE:</b> '+(S.claim?eqLab(S.claim):'—')+(S.conf?' ('+S.conf+'/5)':'')+' | <b>τι θα σας διέψευδε:</b> '+(S.refute?KS[S.refute]:'—')+'<br>';
+  h+='<b>Η πορεία σας:</b> '+(S.beliefs[0]?eqLab(S.beliefs[0].eq):'—')+S.checks.map((c,i)=>' → <i>'+KS[c.chk]+'</i>'+(S.beliefs[i+1]?' → '+eqLab(S.beliefs[i+1].eq):'')).join('')+'<br>';
+  h+='<b>Έλεγχοι:</b> '+lv.n+' (αριθμητικοί '+lv.math+', σκηνής '+lv.scene+', χωρίς τεκμήριο '+lv.none+') | <b>αλλαγές γνώμης:</b> '+beliefChanges()+' | <b>τελική εξίσωση:</b> '+(S.dEq?eqLab(S.dEq):'—')+(S.attempts.length?(lv.eq_ok?' ✔':' ✘'):'');
+  document.getElementById('refSummary').innerHTML=h}
+rate('confOpts','conf',store.get('conf',''),v=>{store.set('conf',v);LOG('confidence',{value:v})},'1 = καθόλου, 5 = απόλυτα');
+rate('realOpts','real',store.get('real',''),v=>{store.set('real',v);LOG('realism',{value:v})},'1 = καθόλου, 5 = πολύ');
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+document.getElementById('expBtn').onclick=()=>{LOG('download_notes',{});const q=k=>store.get('t_'+k,''),P=store.get('pts',{}),strip=s=>s.replace(/<[^>]+>/g,'');
+  const txt=['DM-PARAB-01 — Φύλλο εργασίας','','INTRO','Τι αλλάζει: '+q('intro_change'),'Τι μένει ίδιο: '+q('intro_same'),'','ARGUE','Ισχυρισμός: '+(S.claim?EQ[S.claim].t:'—')+' ('+S.conf+'/5)','Επειδή: '+q('a_because'),'Τι θα με διέψευδε: '+(KN[S.refute]||'—'),'',
+   'TEST',...S.checks.map((c,i)=>(i+1)+'. '+KS[c.chk]+' στην '+EQ[c.eq].t+': '+strip(result(c.eq,c.chk))+(S.beliefs[i+1]?' | μετά: '+EQ[S.beliefs[i+1].eq].t+' ('+S.beliefs[i+1].conf+'/5)':'')),
+   'Απόφαση: '+(S.dEq?EQ[S.dEq].t:'—'),'Αντι-τεκμήριο: '+q('d_counter'),"A′("+(P.pAx||'')+', '+(P.pAy||'')+")  O′("+(P.pOx||'')+', '+(P.pOy||'')+")  B′("+(P.pBx||'')+', '+(P.pBy||'')+")  άξονας x = "+(P.pAxis||''),'Κανόνες συγχρονισμού: '+q('d_rules'),'',
+   'REFLECT','Με έπεισε: '+S.pers+' | '+q('r1'),'Ρουτίνα-τεστ: '+q('r2'),'Ομαδική απόφαση: '+q('r3'),'Τι λείπει: '+q('r4'),'Αυτοαξιολόγηση: '+RUB.map(r=>r[1]+' L'+(S.rub[r[0]]||'-')).join(' | '),'','TRANSFER',(S.tr?'Εξίσωση: '+S.tr.eq+' | κορυφή '+S.tr.v+' | (1,1) → '+S.tr.p:''),'Αντι-τεκμήριο: '+q('t_counter'),'Σχέδιο για την τάξη: '+q('t3')].join('\n');
+  dl('parabola_worksheet.txt','﻿'+txt,'text/plain;charset=utf-8')};
+
+/* ================= TRANSFER ================= */
+const TR={t1:{p:-2,q:3,t:'y = (x + 2)² + 3'},t2:{p:2,q:3,t:'y = (x − 2)² + 3'},t3:{p:-2,q:-3,t:'y = (x + 2)² − 3'},t4:{p:2,q:-3,t:'y = (x − 2)² − 3'}};
+let trSel=(S.tr&&S.tr.key)||'';
+function renderTr(){radioList('trEq',Object.keys(TR).map(k=>[k,TR[k].t+(k==='t2'?' <span class="small">(η πρόταση του μέλους της ομάδας)</span>':'')]),trSel,'treq',v=>{trSel=v;drawTr()});drawTr()}
+function drawTr(){const cs=[{p:0,q:0,c:'#9fbcc4',w:1.5,dash:1},{p:2,q:3,c:'#b23a2e',dash:1,lab:'πρόταση: (x − 2)² + 3'}];if(trSel&&trSel!=='t2')cs.push({p:TR[trSel].p,q:TR[trSel].q,c:'#257de0',lab:'δική σας'});
+  stage('stTr',{curves:cs,marks:[[-2,3]],note:'✕ = εκεί όπου πρέπει να πάει η κορυφή της αψίδας'})}
+document.getElementById('trCheck').onclick=()=>{const fb=document.getElementById('trFb');if(!trSel){fb.className='fb no';fb.textContent='Διαλέξτε εξίσωση.';return}
+  const g=id=>num(document.getElementById(id).value);const eqOK=trSel==='t1',vOK=g('trVx')===-2&&g('trVy')===3,pOK=g('trPx')===-1&&g('trPy')===4;
+  S.tr={key:trSel,eq:TR[trSel].t,v:'('+document.getElementById('trVx').value+', '+document.getElementById('trVy').value+')',p:'('+document.getElementById('trPx').value+', '+document.getElementById('trPy').value+')',ok:eqOK&&vOK&&pOK};save();
+  LOG('transfer_check',{eq:trSel,eq_ok:eqOK?1:0,vertex_ok:vOK?1:0,point_ok:pOK?1:0});
+  fb.className='fb '+(S.tr.ok?'ok':'info');fb.innerHTML=[eqOK?'✔ Η εξίσωση δίνει κορυφή (−2, 3).':'✘ Η κορυφή της εξίσωσής σας είναι '+pt(TR[trSel].p,TR[trSel].q)+', όχι (−2, 3).',vOK?'✔ Σωστή κορυφή.':'✘ Η κορυφή: (0, 0) + (−2, 3).',pOK?'✔ Το (1, 1) πάει στο (−1, 4).':'✘ Το (1, 1) με (−2, 3) πάει στο (1 − 2, 1 + 3).','Η πρόταση (x − 2)² + 3 έχει κορυφή (2, 3): μετακινεί την αψίδα δεξιά. Το ίδιο λάθος πρόσημο, σε νέο πλαίσιο.'].join('<br>')};
+
+/* ================= JOIN / ΥΠΟΒΟΛΗ ================= */
+function snapshot(){const q=k=>store.get('t_'+k,''),P=store.get('pts',{}),lv=levels();
+  const build={};BSTEPS.forEach((_,i)=>{const tr=bTries[i]||[];build['b'+(i+1)+'_first']=tr.length?(BSTEPS[i].o[tr[0]][1]?1:0):'';build['b'+(i+1)+'_tries']=tr.length});
+  return Object.assign({kind:'snapshot',study:CONFIG.research.study,version:CONFIG.research.version,sid:RES.sid,ts:new Date().toISOString()},RES.meta,build,lv,{
+    intro_change:q('intro_change'),intro_same:q('intro_same'),a_because:q('a_because'),n_design_checks:evs('design_check').length,checks_seq:S.checks.map(c=>c.eq+':'+c.chk).join('|'),beliefs:JSON.stringify(S.beliefs),
+    d_counter:q('d_counter'),d_rules:q('d_rules'),points:JSON.stringify(P),shape:store.get('pshape',''),rubric:JSON.stringify(S.rub),confidence:store.get('conf',''),realism:store.get('real',''),
+    r1:q('r1'),r2:q('r2'),r3:q('r3'),r4:q('r4'),transfer:JSON.stringify(S.tr||{}),t_counter:q('t_counter'),t3:q('t3'),phase_seconds:JSON.stringify(RES.phaseT)})}
+(function(){const m=RES.meta;['code','role','mode','group','exp'].forEach(k=>{const el=document.getElementById('j'+k[0].toUpperCase()+k.slice(1));if(el&&m[k])el.value=m[k]})})();
+document.getElementById('jYes').onclick=()=>{const fb=document.getElementById('jFb');const cons=[...document.querySelectorAll('.cons')].every(c=>c.checked);
+  const meta={code:document.getElementById('jCode').value.trim().toUpperCase(),role:document.getElementById('jRole').value,mode:document.getElementById('jMode').value,group:document.getElementById('jGroup').value.trim().toUpperCase(),exp:document.getElementById('jExp').value};
+  const miss=[];if(!cons)miss.push('τσεκάρετε και τις τρεις δηλώσεις');if(meta.code.length<3)miss.push('συμπληρώστε τον προσωπικό κωδικό');if(/[Ͱ-Ͽἀ-῿]/.test(meta.code))miss.push('γράψτε τον κωδικό με λατινικούς χαρακτήρες, όπως στο ερωτηματολόγιο (π.χ. GMCJ10)');if(!meta.role)miss.push('επιλέξτε ιδιότητα');
+  if(miss.length){fb.className='fb no';fb.textContent='Για να συμμετέχετε: '+miss.join(', ')+'.';return}
+  RES.on=true;RES.decided=true;RES.meta=meta;store.set('res_on',true);store.set('res_decided',true);store.set('res_meta',meta);
+  LOG('session_start',Object.assign({ua_mobile:/Mobi/.test(navigator.userAgent),lang:navigator.language},meta));go('INTRO')};
+document.getElementById('jReset').onclick=e=>{e.preventDefault();const el=e.target;if(!el.dataset.arm){el.dataset.arm=1;el.textContent='πατήστε ξανά για επιβεβαίωση';return}
+  LOG('session_reset',{});if(RES.on&&CONFIG.research.endpoint&&RES.q.length&&navigator.sendBeacon)navigator.sendBeacon(CONFIG.research.endpoint,new Blob([JSON.stringify({kind:'events',study:CONFIG.research.study,version:CONFIG.research.version,events:RES.q.slice(0,200)})],{type:'text/plain;charset=utf-8'}));
+  RES.on=false;RES.q=[];RES.save=()=>{};Object.keys(localStorage).filter(k=>k.startsWith('htparab_')).forEach(k=>localStorage.removeItem(k));location.reload()};
+document.getElementById('jNo').onclick=()=>{if(RES.on)LOG('withdraw_logging',{});RES.on=false;RES.decided=true;store.set('res_on',false);store.set('res_decided',true);go('INTRO')};
+document.getElementById('subBtn').onclick=()=>{const fb=document.getElementById('subFb');
+  if(!RES.on){fb.className='fb info';fb.innerHTML='Δεν έχετε δηλώσει συμμετοχή στην έρευνα.';return}
+  trackPhase();const snap=snapshot();LOG('submit',{n_checks:snap.n});
+  if(!CONFIG.research.endpoint){fb.className='fb info';fb.textContent='Η αυτόματη αποστολή δεν έχει ρυθμιστεί. Κατεβάστε το αρχείο καταγραφής (.json) και στείλτε το στον/στην υπεύθυνο/η του workshop.';return}
+  fb.className='fb info';fb.textContent='Αποστολή…';
+  RES.post(snap).then(()=>{RES.flush();fb.className='fb ok';fb.textContent='Στάλθηκε. Ευχαριστούμε! Τώρα συμπληρώστε το POST ερωτηματολόγιο με τον ίδιο κωδικό ('+RES.meta.code+').'})
+    .catch(()=>{fb.className='fb no';fb.textContent='Δεν υπάρχει σύνδεση. Οι απαντήσεις έμειναν στη συσκευή, πατήστε ξανά αργότερα ή κατεβάστε το .json.'})};
+document.getElementById('jsonBtn').onclick=()=>{trackPhase();dl('parabola_log_'+(RES.meta.code||'anon')+'_'+RES.sid+'.json',JSON.stringify({snapshot:snapshot(),events:RES.all},null,1),'application/json')};
+(function(){const u=window.KITE_POST_URL||'';if(/^https:\/\//.test(u)&&!/\/edit(\?|$)/.test(u)){const b=document.getElementById('postBtn');b.href=u;b.style.display='inline-block';b.onclick=()=>LOG('open_post',{})}})();
+function syncSubmit(){const on=!!RES.on;document.getElementById('subBtn').style.display=on?'':'none';document.getElementById('subResTxt').style.display=on?'':'none';document.getElementById('subNoRes').style.display=on?'none':''}
+['jYes','jNo'].forEach(id=>document.getElementById(id).addEventListener('click',syncSubmit));syncSubmit();
+go(RES.decided?store.get('phase','INTRO'):'JOIN');
+</script>
+</body>
+</html>

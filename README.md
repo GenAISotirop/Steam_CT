@@ -7,6 +7,7 @@ Interactive simulations for lessons and teacher workshops of the STEAM-CT Erasmu
 | HT-KITE-01 · The Kite: Why Does It Fly? (rhombus kite) | `kite/` | HT (Hypothesis Testing), TC1–TC2 |
 | HT-KITE-01-HEX · The Kite: Why Does It Fly? (hexagonal kite) | `kite-hex/` | HT (Hypothesis Testing), TC1–TC2 |
 | DM-PIANO-01 · A Different… Human Piano (troubleshooting a Makey Makey–Scratch system) | `piano/` (board `piano/live/`, facilitator guide `piano/odigos/`) | DM&PS (Decision Making & Problem Solving), TC2 |
+| DM-PARAB-01 | The Dream of the Parabola (translating y = x², rival equations) | `parabola/` (board `parabola/live/`, facilitator guide `parabola/odigos/`) | DM&PS (Decision Making & Problem Solving), TC2 |
 
 Live site (GitHub Pages): https://genaisotirop.github.io/Steam_CT/
 
