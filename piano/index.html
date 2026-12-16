@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ένα διαφορετικό… ανθρώπινο πιάνο — Προσομοίωση | DM-PIANO-01</title>
+<style>
+:root{--ink:#16313a;--ink2:#4a626b;--sky:#eaf4f7;--line:#cfdfe4;--acc:#e07a1f;--acc2:#0f6f7c;--ok:#2e7d4f;--bad:#b23a2e;--warn:#b7791f;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--sky);line-height:1.5}
+header{background:var(--ink);color:#fff;padding:14px 20px}
+header h1{margin:0;font-size:1.25rem}
+header .meta{font-size:.82rem;opacity:.8;margin-top:2px}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:20px;cursor:pointer;font:inherit;font-size:.88rem}
+nav button.on{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+nav button .code{font-weight:700;letter-spacing:.02em}
+main{max-width:1100px;margin:0 auto;padding:20px}
+section.phase{display:none}
+section.phase.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+h2{margin:0 0 6px;font-size:1.2rem}
+h3{margin:0 0 8px;font-size:1rem}
+.lead{color:var(--ink2);margin:0 0 12px}
+.dq{border-left:4px solid var(--acc);padding:8px 12px;background:#fff7ef;font-weight:600;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+textarea{width:100%;min-height:70px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;resize:vertical}
+select,input[type=text]{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px}
+.btn{background:var(--acc2);color:#fff;border:0;border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer}
+.btn.sec{background:#fff;color:var(--acc2);border:1px solid var(--acc2)}
+.btn.acc{background:var(--acc)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.opt{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin:3px 4px 3px 0;cursor:pointer;background:#fff}
+.opt.dis{opacity:.45;cursor:not-allowed}
+.fb{margin-top:8px;padding:8px 10px;border-radius:6px;font-size:.92rem;display:none}
+.fb.ok{display:block;background:#e9f6ee;border:1px solid #b5dcc3}
+.fb.no{display:block;background:#fbecea;border:1px solid #efc1bb}
+.fb.info{display:block;background:#eef5f7;border:1px solid var(--line)}
+.tag{display:inline-block;font-size:.75rem;padding:1px 7px;border-radius:10px;background:#eef5f7;border:1px solid var(--line);margin-left:4px}
+.tag.flag{background:#fbecea;border-color:#efc1bb;color:var(--bad)}
+.tag.pilot{background:#fff4e0;border-color:#f0d7a8;color:var(--warn)}
+.ct{font-size:.82rem;color:var(--acc2);font-weight:700;letter-spacing:.03em}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.steps span{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:.85rem;background:#fff}
+.steps span.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.steps span.cur{background:var(--acc);color:#fff;border-color:var(--acc)}
+.mc label{display:block;padding:6px 8px;border:1px solid var(--line);border-radius:6px;margin:5px 0;cursor:pointer;background:#fff}
+.mc label:hover{background:#f6fafb}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+th{background:#f4f9fa}
+.lock{font-size:.8rem;color:var(--ink2)}
+canvas{width:100%;height:auto;background:#fbfdfd;border:1px solid var(--line);border-radius:8px;display:block}
+.readout{display:flex;gap:16px;font-variant-numeric:tabular-nums;font-size:.92rem;margin-top:6px;color:var(--ink2)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:700px){.three{grid-template-columns:1fr}}
+.three div{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fbfdfd}
+.three b{display:block;font-size:.85rem;color:var(--acc2);margin-bottom:4px}
+.small{font-size:.85rem;color:var(--ink2)}
+.navbtns{display:flex;justify-content:space-between;margin-top:10px}
+.hyp{font-size:1rem;line-height:2.1}
+.real{border-left:4px solid #378add;background:#eef5fb;border-radius:8px;padding:10px 14px;margin:0 0 16px}
+.real b.h{display:block;color:#245f99;margin-bottom:4px}
+.verdict{padding:10px 12px;border-radius:8px;margin-top:10px}
+footer{text-align:center;font-size:.78rem;color:var(--ink2);padding:20px}
+@media print{nav,.btn,footer{display:none}section.phase{display:block}}
+.story{background:#fff7ef;border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;font-style:italic;margin:8px 0}
+.pw{margin:8px 0}
+.keys{display:flex;gap:8px;flex-wrap:wrap}
+.pk{flex:1;min-width:70px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;transition:border-color .15s}
+.pk:hover{background:#f6fafb}.pk .who{font-size:1.5rem;line-height:1}
+.kbrow{display:flex;gap:6px;align-items:center;margin-top:8px}.kb{border:1px solid var(--ink2);background:#f4f6f7;border-radius:5px;padding:3px 12px;font:inherit;cursor:pointer}
+.gnd{display:block;margin-top:8px}
+.out{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfdfd;min-height:46px}
+.out .dot{width:26px;height:26px;border-radius:50%;background:#cfd8dc;flex:none}.out .otxt{font-size:1.1rem}.out .mon{margin-left:auto;font-size:.85rem;color:var(--ink2)}
+.out.flash{animation:fl .5s}@keyframes fl{from{background:#fff4e0}to{background:#fbfdfd}}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:8px}
+.chain .node{border:1px solid var(--line);border-radius:8px;padding:5px 7px;background:#fff;font-size:.78rem;display:flex;flex-direction:column;min-width:78px}
+.chain .node span{color:var(--ink2)}.chain .node.hl{border-color:var(--acc);background:#fff7ef}.chain .node.go{background:#e9f6ee;border-color:var(--ok)}
+.chain .arr{color:var(--ink2)}
+.log .le{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;background:#fff}.log .le.fix{background:#fff7ef}
+.log .res{margin-top:4px;font-size:.92rem}
+.scr{display:block;margin:4px 0}.scr .hat{display:inline-block;background:#ffbf00;color:#3b2a00;border-radius:12px 12px 4px 4px;padding:2px 8px;font-size:.82rem}
+.scr .blk{display:inline-block;background:#cf63cf;color:#fff;border-radius:4px;padding:2px 8px;font-size:.82rem;margin-left:4px}
+.mc label.dis{opacity:.5;cursor:not-allowed}
+.rub td,.rub th{vertical-align:top;font-size:.85rem}.rub label{display:block;cursor:pointer}
+</style>
+<link rel="stylesheet" href="../assets/eu-footer.css">
+<script>document.write('<script src="config.js?v='+Date.now()+'"><\/script>')</script>
+</head>
+<body>
+<header>
+  <h1>Ένα διαφορετικό… ανθρώπινο πιάνο — Βήμα-βήμα προσομοίωση</h1>
+  <div class="meta">DM-PIANO-01 · CT Skill: DM&amp;PS (Decision Making &amp; Problem Solving) · Task Class: TC2 · STEAM-CT Erasmus+ · Science View</div>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<!-- ===================== JOIN ===================== -->
+<section class="phase" data-phase="JOIN">
+  <div class="card">
+    <div class="ct">ΣΥΜΜΕΤΟΧΗ ΣΤΗΝ ΕΡΕΥΝΑ · προαιρετική</div>
+    <h2>Πριν ξεκινήσετε</h2>
+    <p class="lead">Η προσομοίωση χρησιμοποιείται και σε έρευνα για το πώς φοιτητές/τριες και εκπαιδευτικοί παίρνουν αποφάσεις όταν ψάχνουν τη βλάβη σε ένα σύστημα. Αν συμμετέχετε, καταγράφεται <b>τι κάνετε</b> μέσα στη σελίδα. Αν όχι, η προσομοίωση δουλεύει κανονικά και δεν στέλνεται τίποτα για την έρευνα.</p>
+    <div class="card" style="background:#fbfdfd">
+      <b>Τι καταγράφεται:</b> οι απαντήσεις στα «Γιατί;» (και πόσες προσπάθειες χρειάστηκαν), οι αιτίες που προτείνετε, ποιους ελέγχους επιλέγετε και με ποια σειρά, τι περιμένατε να δείξει ο καθένας, πότε αλλάζετε γνώμη, η απόφασή σας, τα κείμενα που γράφετε και ο χρόνος σε κάθε φάση. <b>Δεν</b> καταγράφεται όνομα, email ή IP. Τα δεδομένα συνδέονται με τα ερωτηματολόγια PRE/POST μόνο μέσω του ανώνυμου προσωπικού κωδικού.<br>
+      <b>Υπεύθυνος:</b> Δρ. Δημήτριος Σωτηρόπουλος · Επικοινωνία και ανάκληση συναίνεσης: dsotiropoulos@uth.gr (με τον προσωπικό σας κωδικό).
+    </div>
+    <label class="opt" style="display:flex"><input type="checkbox" class="cons"> Διάβασα τις πληροφορίες και συμμετέχω εθελοντικά· μπορώ να αποσυρθώ οποτεδήποτε.</label>
+    <label class="opt" style="display:flex"><input type="checkbox" class="cons"> Είμαι άνω των 18 ετών.</label>
+    <label class="opt" style="display:flex"><input type="checkbox" class="cons"> Συναινώ στην ανώνυμη επεξεργασία των δεδομένων για ερευνητικούς σκοπούς (δημοσιεύσεις μόνο σε συγκεντρωτική μορφή).</label>
+  </div>
+  <div class="card">
+    <h3>Στοιχεία συμμετοχής</h3>
+    <p class="small"><b>Προσωπικός κωδικός</b> — ο ίδιος με τα ερωτηματολόγια PRE/POST. Χρησιμοποιώντας τους παρακάτω κανόνες, δημιουργήστε έναν ανώνυμο κωδικό αναγνώρισης στα <b>ΛΑΤΙΝΙΚΑ</b>:</p>
+    <ul class="small" style="margin:4px 0 8px;padding-left:20px">
+      <li>Το 1ο γράμμα της χώρας στην οποία κατοικείτε (G), ακολουθούμενο από</li>
+      <li>το 3ο γράμμα του μικρού σας ονόματος, ακολουθούμενο από</li>
+      <li>το 1ο γράμμα του μικρού ονόματος της μητέρας σας, ακολουθούμενο από</li>
+      <li>το 3ο γράμμα του μικρού ονόματος του πατέρα σας, ακολουθούμενο από</li>
+      <li>την ημέρα των γενεθλίων κάποιου συγγενικού σας προσώπου (1–31).</li>
+    </ul>
+    <p class="small">π.χ. <b>GMCJ10</b></p>
+    <input type="text" id="jCode" maxlength="12" placeholder="π.χ. GMCJ10" style="text-transform:uppercase">
+    <div class="grid2" style="margin-top:10px">
+      <div><p class="small"><b>Ιδιότητα</b></p><select id="jRole"><option value="">— επιλέξτε —</option><option value="preservice">Φοιτητής/τρια (μελλοντικός/ή εκπαιδευτικός)</option><option value="inservice">Εν ενεργεία εκπαιδευτικός</option><option value="other">Άλλο</option></select></div>
+      <div><p class="small"><b>Μορφή συμμετοχής</b></p><select id="jMode"><option value="">— επιλέξτε —</option><option value="inperson">Δια ζώσης</option><option value="online">Εξ αποστάσεως</option><option value="hybrid">Υβριδικά</option><option value="self">Μόνος/η (εκτός workshop)</option></select></div>
+      <div><p class="small"><b>Κωδικός ομάδας</b> (αν δουλεύετε σε ομάδα, π.χ. Ο3)</p><input type="text" id="jGroup" maxlength="8"></div>
+      <div><p class="small"><b>Έχετε δουλέψει ποτέ με Scratch ή Makey Makey;</b></p><select id="jExp"><option value="">— επιλέξτε —</option><option value="never">Ποτέ</option><option value="scratch">Μόνο Scratch</option><option value="both">Scratch και Makey Makey</option></select></div>
+    </div>
+    <p class="small" style="margin-top:12px">📝 <b>PRE ερωτηματολόγιο:</b> αν συμμετέχετε σε workshop, το συμπληρώνετε <b>πριν</b> από αυτό, με τον σύνδεσμο της πρόσκλησης και τον ίδιο κωδικό. Αν δεν το έχετε συμπληρώσει, ενημερώστε τον/την επιμορφωτή/τρια πριν ξεκινήσετε.</p>
+    <p class="small">🔊 Η σελίδα παίζει ήχους. Κάθε ήχος φαίνεται <b>και</b> με χρώμα και όνομα, οπότε μπορείτε να δουλέψετε και χωρίς ηχεία.</p>
+    <div class="row" style="margin-top:12px"><button class="btn" id="jYes">Συμμετέχω και ξεκινώ →</button><button class="btn sec" id="jNo">Συνέχεια χωρίς συμμετοχή</button></div>
+    <p class="small" style="margin-top:10px">Κοινός υπολογιστής; Πριν ξεκινήσει η επόμενη ομάδα: <a href="#" id="jReset">νέα συνεδρία (διαγράφει ό,τι υπάρχει σε αυτή τη συσκευή)</a>.</p>
+    <div class="fb" id="jFb"></div>
+  </div>
+</section>
+
+<!-- ===================== INTRO ===================== -->
+<section class="phase" data-phase="INTRO">
+  <div class="card">
+    <div class="ct">INTRO · Supportive information</div>
+    <h2>Η ιστορία και το «SOU»</h2>
+    <div class="story">«Το πιάνο ήταν μια ομάδα από διαφορετικά πλήκτρα. Το καθένα είχε τον δικό του ήχο και όλα μαζί μπορούσαν να φτιάξουν μουσική. Σήμερα όμως κάτι παράξενο συνέβη: πατάμε διαφορετικά πλήκτρα και ακούμε το ίδιο «SOU». Μήπως δεν λειτουργεί σωστά ο κώδικας; Μήπως οι συνδέσεις; Ή μήπως δεν ακούμε αρκετά προσεκτικά τι μας δείχνει κάθε δοκιμή; Η ομάδα πρέπει να συζητήσει, να ελέγξει και να αποφασίσει πριν διορθώσει το πιάνο.»</div>
+    <p class="small">Σύντομη πρωτότυπη αφήγηση για το workshop. Βασίζεται στο Best Practice STEAMCT-GR-DMPS-02 «A Different… Human Piano»: θεατρική παράσταση της Maria Gkoutouloudi και των μαθητών/τριών της ΣΤ΄ τάξης του 19ου Δημοτικού Σχολείου Σερρών (2021–2022), εμπνευσμένη από την ιστορία «Si, Sou, Do» του Αντώνη Παπαθεοδούλου. Προσαρμογή για το STEAM-CT: Science View (2026). Η ιστορία και το σενάριο ανήκουν στους δημιουργούς τους.</p>
+    <p class="small">Το μήνυμα της ιστορίας: το πιάνο δουλεύει όταν <b>κάθε πλήκτρο κρατά τον δικό του ήχο</b> και όλα συνεργάζονται. Το διαφορετικό δεν είναι πρόβλημα· το «όλοι ίδιοι» είναι.</p>
+  </div>
+  <div class="card">
+    <h3>Ακούστε το πιάνο</h3>
+    <p class="lead">Τα τέσσερα «πλήκτρα» είναι άνθρωποι. Ο καθένας/η καθεμία κρατά ένα κροκοδειλάκι συνδεδεμένο στο Makey Makey. Πατήστε (αγγίξτε) κάθε πλήκτρο.</p>
+    <div class="pw" id="pwIntro"></div>
+    <div class="dq">Δεν αποφασίζουμε ακόμη τι χάλασε. Πρώτα περιγράφουμε με ακρίβεια τι παρατηρούμε. Προσοχή: είναι <i>όλα</i> τα πλήκτρα ίδια;</div>
+    <div class="grid2">
+      <div><h3>Τι ακριβώς παρατηρείτε; <span class="tag">βασική</span></h3><p class="small">Τι περιμένατε να ακούσετε και τι ακούσατε, πλήκτρο-πλήκτρο;</p><textarea data-save="intro_obs"></textarea></div>
+      <div><h3>Πρώτη εξήγηση</h3><p class="small">Με μια φράση: τι νομίζετε ότι φταίει; Είναι απλώς μια διαίσθηση· θα την ελέγξουμε.</p><textarea data-save="intro_guess"></textarea></div>
+    </div>
+  </div>
+  <div class="real"><b class="h">🎹 Στο πραγματικό πιάνο</b>Στην τάξη το πιάνο φτιάχνεται με Makey Makey, κροκοδειλάκια, φύλλα αλουμινίου και ένα πρόγραμμα Scratch. Οι μαθητές/τριες είναι τα πλήκτρα: όταν κάποιος/α αγγίζει το χέρι του/της συμμαθητή/τριας που κρατά τη γείωση, κλείνει το κύκλωμα και ακούγεται η νότα. Ό,τι βλέπετε εδώ συμβαίνει και με αληθινά καλώδια.</div>
+  <div class="navbtns"><span></span><button class="btn" onclick="go('BUILD')">Στο BUILD →</button></div>
+</section>
+
+<!-- ===================== BUILD ===================== -->
+<section class="phase" data-phase="BUILD">
+  <div class="card">
+    <div class="ct">BUILD · Part-task Practice (πρόσθετη φάση)</div>
+    <h2>Πώς δουλεύει το ανθρώπινο πιάνο;</h2>
+    <p class="lead">Πριν ψάξουμε τη βλάβη, γνωρίζουμε το σύστημα που <b>δουλεύει σωστά</b>. Ακολουθήστε το σήμα από το άγγιγμα ως τον ήχο. Σε κάθε βήμα απαντήστε στο «Γιατί;».</p>
+    <div class="steps" id="bSteps"></div>
+    <div class="grid2">
+      <div><div class="chain" id="bChain"></div><div class="pw" id="pwBuild"></div></div>
+      <div>
+        <h3 id="bTitle"></h3>
+        <p id="bText"></p>
+        <div class="card" style="background:#fbfdfd">
+          <b>Γιατί;</b> <span id="bQ"></span>
+          <div class="mc" id="bOpts"></div>
+          <div class="fb" id="bFb"></div>
+        </div>
+        <div class="navbtns"><button class="btn sec" id="bPrev">← Προηγούμενο</button><button class="btn" id="bNext" disabled>Επόμενο βήμα →</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="real"><b class="h">🎹 Στο πραγματικό πιάνο</b>Το Makey Makey «προσποιείται» πως είναι πληκτρολόγιο: ο υπολογιστής δεν ξέρει ότι άγγιξε άνθρωπος, μόνο ότι πατήθηκε το ↑. Γι' αυτό το ίδιο πρόγραμμα Scratch δουλεύει και με τα βελάκια του πληκτρολογίου. Αυτή η ιδιότητα θα φανεί πολύ χρήσιμη στη διάγνωση.</div>
+</section>
+
+<!-- ===================== ARGUE ===================== -->
+<section class="phase" data-phase="ARGUE">
+  <div class="card">
+    <div class="ct">ARGUE · Procedural information</div>
+    <h2>Δύο πιθανές αιτίες και ένα σχέδιο ελέγχου</h2>
+    <p class="lead">Στο TEST θα έχετε <b>μόνο <span class="budgetN"></span> ελέγχους</b> πριν αποφασίσετε· στην πράξη ο χρόνος στην τάξη είναι περιορισμένος. Γι' αυτό σχεδιάζουμε πρώτα.</p>
+    <h3>1. Το πρόβλημα <span class="tag">βασική</span></h3>
+    <div class="pw" id="pwArgue"></div>
+    <p class="small">Γράψτε τι περιμέναμε και τι παρατηρήσαμε (χωρίς ακόμη αιτία).</p>
+    <textarea data-save="a_desc" id="aDesc"></textarea>
+  </div>
+  <div class="card">
+    <h3>2. Δύο διαφορετικές αιτίες <span class="tag">βασική</span></h3>
+    <div class="grid2">
+      <div><p class="small"><b>Αιτία 1</b></p><div class="mc" id="aC1"></div></div>
+      <div><p class="small"><b>Αιτία 2</b></p><div class="mc" id="aC2"></div></div>
+    </div>
+    <p class="small" style="margin-top:8px">Αν διαλέξατε «Άλλο», γράψτε ποια είναι:</p><input type="text" data-save="a_other" style="width:100%">
+  </div>
+  <div class="card">
+    <h3>3. Ποιον έλεγχο κάνετε πρώτο; <span class="tag">βασική</span></h3>
+    <div class="mc" id="aChk"></div>
+    <p class="hyp" id="aIf"></p>
+    <p class="small">Τι αποτέλεσμα του ελέγχου θα <b>στήριζε</b> την αιτία 1 και τι την αιτία 2;</p>
+    <textarea data-save="a_expect" id="aExp"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" id="aCheck">Ελέγχω το σχέδιό μου</button><span class="small">Η απάντηση δεν βαθμολογείται· σας βοηθά να δείτε αν ο έλεγχος ξεχωρίζει τις δύο αιτίες.</span></div>
+    <div class="fb" id="aFb"></div>
+  </div>
+  <div class="real"><b class="h">🎹 Στο πραγματικό πιάνο</b>Στην τάξη ο πειρασμός είναι να αλλάζουμε πολλά πράγματα μαζί: να ξαναβάλουμε όλα τα καλώδια <i>και</i> να ξαναγράψουμε τον κώδικα. Αν μετά δουλέψει, δεν θα ξέρουμε τι έφταιγε, άρα δεν θα μάθουμε τίποτα για την επόμενη φορά. Αλλάζουμε ένα πράγμα τη φορά.</div>
+  <div class="navbtns"><button class="btn sec" onclick="go('BUILD')">← BUILD</button><button class="btn" onclick="go('TEST')">Στο TEST →</button></div>
+</section>
+
+<!-- ===================== TEST ===================== -->
+<section class="phase" data-phase="TEST">
+  <div class="card">
+    <div class="ct">TEST · Learning task</div>
+    <h2>Διάγνωση: <span id="tCaseName"></span></h2>
+    <p class="lead">Έχετε <b><span id="tLeft"></span></b> από <span class="budgetN"></span> ελέγχους. Πριν από κάθε έλεγχο γράψτε τι περιμένετε. Μετά από κάθε έλεγχο δηλώστε ποια αιτία θεωρείτε πιο πιθανή τώρα.</p>
+    <div class="grid2">
+      <div>
+        <div class="pw" id="pwTest"></div>
+        <h3 style="margin-top:12px">Διαθέσιμοι έλεγχοι</h3>
+        <div class="mc" id="tChecks"></div>
+        <p class="small">Τι περιμένετε να δείξει; (μία φράση)</p>
+        <input type="text" id="tPred" style="width:100%">
+        <div class="row" style="margin-top:8px"><button class="btn" id="tRun">Κάνω τον έλεγχο</button><button class="btn acc" id="tDecideBtn">Αποφασίζω τώρα →</button></div>
+      </div>
+      <div>
+        <h3>Ημερολόγιο ελέγχων</h3>
+        <div id="tLog" class="log"><p class="small">Δεν έχετε κάνει ακόμη έλεγχο.</p></div>
+        <div class="card" id="tBelief" style="display:none;background:#fbfdfd">
+          <b>Μετά από αυτόν τον έλεγχο, ποια αιτία θεωρείτε πιο πιθανή;</b>
+          <div class="mc" id="tBel"></div>
+          <div class="row"><span class="small">Πόσο βέβαιος/η είστε;</span><span id="tBelConf"></span></div>
+          <button class="btn sec" id="tBelOk" style="margin-top:6px">Καταγραφή</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card" id="tDecide" style="display:none">
+    <h3>Απόφαση</h3>
+    <div class="grid2">
+      <div><p class="small"><b>Ποια είναι η αιτία;</b></p><div class="mc" id="dCause"></div></div>
+      <div><p class="small"><b>Τι διορθώνετε;</b> (μία αλλαγή τη φορά)</p><div class="mc" id="dFix"></div></div>
+    </div>
+    <p class="small"><b>Ποιο τεκμήριο σας έπεισε;</b></p><textarea data-save="d_evidence"></textarea>
+    <p class="small"><b>Τι παραμένει αβέβαιο;</b></p><textarea data-save="d_uncertain" style="min-height:50px"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn acc" id="dApply">Εφαρμόζω τη διόρθωση και ξαναδοκιμάζω</button></div>
+    <div class="fb" id="dFb"></div>
+    <div id="dAfter" style="display:none;margin-top:10px">
+      <div class="pw" id="pwAfter"></div>
+      <div class="card" id="dBoardCard" style="background:#fbfdfd;margin-top:10px">
+        <b>Κοινός πίνακας</b> <span class="small">Στείλτε την πορεία σας (ανώνυμα: πρώτος έλεγχος, πόσοι έλεγχοι, αν αλλάξατε γνώμη, αν διορθώθηκε). Δεν στέλνεται κείμενο ούτε κωδικός.</span>
+        <div class="row" style="margin-top:6px"><button class="btn" id="boardBtn">Αποστολή στον κοινό πίνακα</button><a class="small" id="boardLink" target="_blank" rel="noopener">Άνοιγμα πίνακα ↗</a></div>
+        <div class="fb" id="boardFb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="real"><b class="h">🎹 Στο πραγματικό πιάνο</b>Στην τάξη οι έλεγχοι κοστίζουν χρόνο και προσοχή, και κάποιοι «χαλάνε» την εικόνα: αν ξεκολλήσετε όλα τα κροκοδειλάκια για να τα κοιτάξετε, χάνετε το πώς ήταν συνδεδεμένα. Γι' αυτό η σειρά των ελέγχων είναι απόφαση, όχι λεπτομέρεια.</div>
+</section>
+
+<!-- ===================== REFLECT ===================== -->
+<section class="phase" data-phase="REFLECT">
+  <div class="card">
+    <div class="ct">REFLECT · Part-task practice / reflection</div>
+    <h2>Πώς αναθεώρησα την απόφασή μου;</h2>
+    <div class="verdict" id="refSummary" style="background:#f4f9fa"></div>
+  </div>
+  <div class="card">
+    <h3>1. Ποια ήταν η πρώτη σας εξήγηση και ποια η τελική; Τι σας έκανε να αλλάξετε (ή να μην αλλάξετε) γνώμη; <span class="tag">βασική</span></h3><textarea data-save="r1"></textarea>
+    <h3>2. Ποιο στοιχείο θα μπορούσε να σας είχε οδηγήσει σε λάθος συμπέρασμα (αντι-τεκμήριο);</h3><textarea data-save="r2"></textarea>
+    <h3>3. Αν ξανάκανατε τη διάγνωση, θα αλλάζατε τη σειρά των ελέγχων; Γιατί; <span class="tag">βασική</span></h3><textarea data-save="r3"></textarea>
+    <h3>4. Μετά την ολομέλεια: ποια διαφορετική άποψη άλλου/άλλης άλλαξε ή βελτίωσε τη σκέψη σας;</h3><textarea data-save="r4"></textarea>
+  </div>
+  <div class="card">
+    <h3>Αυτοαξιολόγηση L1–L3</h3>
+    <table class="rub" id="rubric"></table>
+    <p class="small">L1 = αρχικό · L2 = μερικό · L3 = επαρκές. Ο ίδιος πίνακας χρησιμοποιείται για ανατροφοδότηση, όχι για βαθμό.</p>
+  </div>
+  <div class="card">
+    <h3>5. Τι λείπει από την προσομοίωση σε σχέση με ένα πραγματικό πιάνο στην τάξη; <span class="tag">βασική</span></h3><textarea data-save="r5"></textarea>
+    <div class="row" style="margin-top:6px"><span class="small"><b>Πόσο βέβαιος/η είστε για την τελική σας απόφαση;</b></span><span id="confOpts"></span></div>
+    <div class="row" style="margin-top:6px"><span class="small"><b>Πόσο ρεαλιστική ήταν η προσομοίωση;</b></span><span id="realOpts"></span></div>
+    <div class="row" style="margin-top:10px"><button class="btn sec" id="expBtn">Λήψη φύλλου διάγνωσης (Troubleshooting Worksheet, .txt)</button></div>
+  </div>
+  <div class="real"><b class="h">🎹 Στο πραγματικό πιάνο</b>Η προσομοίωση δεν έχει: φύλλα αλουμινίου που τσαλακώνονται, ιδρωμένα ή στεγνά χέρια που αλλάζουν την επαφή, κροκοδειλάκια που γλιστρούν όταν κινούνται οι μαθητές/τριες, καθυστέρηση του υπολογιστή, θόρυβο στην αίθουσα. Εδώ κάθε έλεγχος δίνει καθαρή απάντηση· στην τάξη συχνά δίνει θολή, και πρέπει να τον επαναλάβουμε.</div>
+</section>
+
+<!-- ===================== TRANSFER ===================== -->
+<section class="phase" data-phase="TRANSFER">
+  <div class="card">
+    <div class="ct">TRANSFER · Bridge to next task</div>
+    <h2>Μια νέα βλάβη</h2>
+    <p class="lead">Την επόμενη μέρα το πιάνο έχει άλλο πρόβλημα. Εφαρμόστε την ίδια διαδικασία, αυτή τη φορά με <b>2 ελέγχους</b>.</p>
+    <div class="grid2">
+      <div><div class="pw" id="pwTr"></div><div class="mc" id="trChecks"></div><button class="btn" id="trRun" style="margin-top:6px">Κάνω τον έλεγχο</button></div>
+      <div><div id="trLog" class="log"></div>
+        <p class="small"><b>Η διάγνωσή σας και ποιο τεκμήριο τη στηρίζει:</b></p><textarea data-save="t_diag"></textarea></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Σχέδιο για την τάξη σας</h3>
+    <p class="small">Πώς θα κάνατε αυτή τη διαδικασία διάγνωσης με τους/τις μαθητές/τριές σας; Γράψτε σύντομα: <b>μαθησιακός στόχος</b> · <b>ερώτημα DM&amp;PS</b> · <b>τρόπος συμμετοχής</b> των μαθητών/τριών · <b>τεκμήριο μάθησης</b> (από τι θα καταλάβετε ότι το έμαθαν).</p>
+    <textarea data-save="t3" style="min-height:120px"></textarea>
+  </div>
+  <div class="card" id="submitCard">
+    <h3>Ολοκλήρωση</h3>
+    <p class="small" id="subNoRes" style="display:none">Δεν συμμετέχετε στην έρευνα, οπότε η σελίδα δεν στέλνει τίποτα γι’ αυτήν. Συμπληρώστε μόνο το POST ερωτηματολόγιο του προγράμματος, με το κουμπί ή τον σύνδεσμο στο chat.</p>
+    <p class="small" id="subResTxt">Πατήστε όταν τελειώσετε, για να σταλεί η τελική εικόνα των απαντήσεών σας στην έρευνα. Μπορείτε να το πατήσετε ξανά αν αλλάξετε κάτι.</p>
+    <div class="row"><button class="btn acc" id="subBtn">Υποβολή για την έρευνα</button><a class="btn" id="postBtn" target="_blank" rel="noopener" style="display:none;text-decoration:none">📝 POST ερωτηματολόγιο →</a><button class="btn sec" id="jsonBtn">Λήψη αρχείου καταγραφής (.json)</button></div>
+    <div class="fb" id="subFb"></div>
+  </div>
+</section>
+
+</main>
+<footer class="euf">
+ <div class="euf-in">
+  <div class="euf-logos">
+   <div class="euf-eu"><img src="../assets/eu-cofunded-en.png" width="229" height="48" alt="Co-funded by the European Union — Με τη συγχρηματοδότηση της Ευρωπαϊκής Ένωσης"></div>
+   <a class="euf-proj" href="https://steamct-project.eu/" target="_blank" rel="noopener"><img src="../assets/steam-ct-logo.svg" width="114" height="40" alt="STEAM-CT — ιστότοπος του έργου"></a>
+  </div>
+  <p class="euf-id">STEAM-CT: Transforming STEAM education with integrated Critical Thinking · Erasmus+ KA220-HED · Αρ. έργου 2025-1-DE01-KA220-HED-000363105 · <a href="https://steamct-project.eu/" target="_blank" rel="noopener">steamct-project.eu</a></p>
+  <p class="euf-disc" lang="el">Χρηματοδοτείται από την Ευρωπαϊκή Ένωση. Οι απόψεις και οι γνώμες που διατυπώνονται εκφράζουν αποκλειστικά τις απόψεις του/των δημιουργού/ών και δεν αντικατοπτρίζουν απαραίτητα τις απόψεις της Ευρωπαϊκής Ένωσης ή της Εθνικής Μονάδας Erasmus+ για την Ανώτατη Εκπαίδευση (Γερμανική Υπηρεσία Ακαδημαϊκών Ανταλλαγών, NA DAAD). Ούτε η Ευρωπαϊκή Ένωση ούτε η NA DAAD μπορούν να θεωρηθούν υπεύθυνες γι’ αυτές.</p>
+  <p class="euf-disc" lang="en">Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the Erasmus+ National Agency for Higher Education (German Academic Exchange Service, NA DAAD). Neither the European Union nor the NA DAAD can be held responsible for them.</p>
+  <p class="euf-meta">Ψηφιακό μοντέλο για διδακτική χρήση — δεν αντικαθιστά το πραγματικό κύκλωμα. · © 2026 Science View · STEAM-CT · Άδεια <a href="https://creativecommons.org/licenses/by/4.0/deed.el" target="_blank" rel="noopener license">CC BY 4.0</a></p>
+ </div>
+</footer>
+<script>
+/* ================= CONFIG (επεξεργάσιμο) ================= */
+const P_=new URLSearchParams(location.search);
+const CONFIG={
+  budget:3, trBudget:2, // έλεγχοι πριν από την απόφαση (TEST) και στο TRANSFER
+  research:{endpoint:(window.KITE_ENDPOINT||''),study:'DM-PIANO-01-SIM',version:'1.0',flushSeconds:60},
+  // ΚΟΙΝΟΣ ΠΙΝΑΚΑΣ: αυτόματα ένας πίνακας ανά ημέρα· πρόθεμα piano- ώστε να μη μπερδεύεται με τον χαρταετό
+  session:'piano-'+(((P_.get('s')||'').replace(/[^\w-]/g,'').slice(0,30))||new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'}))
+};
+
+/* ================= ΜΟΝΤΕΛΟ ΣΥΣΤΗΜΑΤΟΣ ================= */
+const NOTES={do:{n:'Ντο',f:261.63,c:'#257de0'},re:{n:'Ρε',f:293.66,c:'#00a383'},mi:{n:'Μι',f:329.63,c:'#8e44ad'},fa:{n:'Φα',f:349.23,c:'#b08900'},sou:{n:'SOU',c:'#f47230'}};
+const KEYS=['do','re','mi','fa'];
+const INP={up:'↑',left:'←',down:'↓',right:'→',space:'SPACE'};
+const ARROWS=['up','left','down','right'];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const OK={wiring:{do:'up',re:'left',mi:'down',fa:'right'},scripts:{up:'do',left:'re',down:'mi',right:'fa'},contact:{do:1,re:1,mi:1,fa:1},ground:1,audio:1,note:{}};
+function mk(f){const s=clone(OK);f(s);return s}
+const CASES={
+  A:{name:'Περιστατικό 1',cause:'code',sys:mk(s=>{s.scripts={up:'sou',left:'sou',down:'sou',right:'fa'}})},
+  B:{name:'Περιστατικό 2',cause:'wiring',sys:mk(s=>{s.wiring={do:'space',re:'space',mi:'space',fa:'right'};s.scripts.space='sou';s.note.space='παλιό σενάριο από τη δοκιμή του εξοπλισμού'})},
+  C:{name:'Η νέα βλάβη',cause:'contact',sys:mk(s=>{s.contact.mi=0})}
+};
+function press(sys,k){if(!sys.ground||!sys.contact[k])return{input:null,sound:null};const input=sys.wiring[k];return{input,sound:sys.scripts[input]||null}}
+function sysOK(sys){return KEYS.every(k=>press(sys,k).sound===k)}
+function symptom(sys){return KEYS.map(k=>NOTES[k].n+' → '+(press(sys,k).sound?NOTES[press(sys,k).sound].n:'σιωπή')).join(' · ')}
+
+const CAUSES=[['code','Οι εντολές Scratch: πολλά σενάρια παίζουν τον ίδιο ήχο'],['wiring','Οι συνδέσεις: πολλά πλήκτρα καταλήγουν στην ίδια είσοδο του Makey Makey'],
+  ['contact','Η επαφή ενός πλήκτρου: χαλαρό κροκοδειλάκι, δεν κλείνει το κύκλωμα'],['ground','Η γείωση (EARTH)'],['audio','Τα ηχεία ή η ένταση'],['other','Άλλο (γράψτε το)']];
+const CN=Object.fromEntries(CAUSES);
+const CHECKS=[['in','Οθόνη εισόδων: πατάω κάθε πλήκτρο και βλέπω ποια είσοδος φτάνει στον υπολογιστή'],['sc','Ανοίγω τα σενάρια Scratch και τα διαβάζω'],
+  ['kb','Πατάω τα βελάκια του πληκτρολογίου (παρακάμπτω ανθρώπους, καλώδια και Makey Makey)'],['wr','Ακολουθώ κάθε καλώδιο από το πλήκτρο ως την υποδοχή του Makey Makey'],
+  ['gr','Ελέγχω τη γείωση (EARTH)'],['vol','Ελέγχω ηχεία και ένταση'],['sw','Αλλάζουν θέσεις δύο «πλήκτρα» (ο Ντο με τον Φα)']];
+const KN=Object.fromEntries(CHECKS);
+const KS={in:'Οθόνη εισόδων',sc:'Σενάρια Scratch',kb:'Βελάκια πληκτρολογίου',wr:'Καλώδια',gr:'Γείωση',vol:'Ηχεία/ένταση',sw:'Αλλαγή θέσεων'};
+// Τι θα έδειχνε κάθε έλεγχος ΑΝ ίσχυε κάθε αιτία (για την ανατροφοδότηση του σχεδίου στο ARGUE)
+const EXPECT={
+  in:{code:'διαφορετική είσοδο για κάθε πλήκτρο',wiring:'την ίδια είσοδο για τα πλήκτρα με SOU',contact:'καμία είσοδο από ένα πλήκτρο',ground:'καμία είσοδο από κανένα πλήκτρο',audio:'διαφορετική είσοδο για κάθε πλήκτρο'},
+  sc:{code:'τον ίδιο ήχο σε πολλά σενάρια',wiring:'σωστά σενάρια (ίσως και κάποιο επιπλέον)',contact:'σωστά σενάρια',ground:'σωστά σενάρια',audio:'σωστά σενάρια'},
+  kb:{code:'SOU και από το πληκτρολόγιο',wiring:'σωστές νότες από το πληκτρολόγιο',contact:'σωστές νότες από το πληκτρολόγιο',ground:'σωστές νότες από το πληκτρολόγιο',audio:'το ίδιο πρόβλημα ήχου'},
+  wr:{code:'κάθε καλώδιο σε άλλη υποδοχή',wiring:'πολλά καλώδια στην ίδια υποδοχή',contact:'ένα χαλαρό κροκοδειλάκι',ground:'κάθε καλώδιο σε άλλη υποδοχή',audio:'κάθε καλώδιο σε άλλη υποδοχή'},
+  gr:{code:'γείωση εντάξει',wiring:'γείωση εντάξει',contact:'γείωση εντάξει',ground:'γείωση αποσυνδεδεμένη',audio:'γείωση εντάξει'},
+  vol:{code:'ηχεία εντάξει',wiring:'ηχεία εντάξει',contact:'ηχεία εντάξει',ground:'ηχεία εντάξει',audio:'πρόβλημα στα ηχεία'},
+  sw:{code:'ο ήχος ακολουθεί τη θέση, όχι το πρόσωπο',wiring:'ο ήχος ακολουθεί τη θέση, όχι το πρόσωπο',contact:'ο ήχος ακολουθεί τη θέση, όχι το πρόσωπο',ground:'κανένα πλήκτρο δεν παίζει',audio:'ο ήχος ακολουθεί τη θέση, όχι το πρόσωπο'}};
+const WEAK={contact:'ένα χαλαρό κροκοδειλάκι θα έδινε σιωπή σε ένα πλήκτρο, όχι SOU σε τρία',ground:'χωρίς γείωση δεν θα έπαιζε κανένα πλήκτρο, αλλά ο Φα παίζει',audio:'ο Φα ακούγεται καθαρά, άρα τα ηχεία δουλεύουν'};
+const FIXES=[['fix_code','Αλλάζω τον ήχο στα σενάρια Scratch, ώστε κάθε πλήκτρο να παίζει τη δική του νότα'],['fix_wire','Μεταφέρω τα κροκοδειλάκια στις σωστές υποδοχές (Ντο ↑, Ρε ←, Μι ↓, Φα →)'],
+  ['del_space','Σβήνω το σενάριο «όταν πατηθεί SPACE»'],['fix_clip','Σφίγγω ή αλλάζω τα κροκοδειλάκια στο αλουμίνιο'],['fix_gnd','Ξανασυνδέω τη γείωση'],['fix_vol','Ανεβάζω την ένταση / αλλάζω ηχεία'],
+  ['redo_all','Ξαναστήνω τα πάντα από την αρχή (καλώδια και κώδικα)']];
+function applyFix(sys,f){if(f==='fix_code')ARROWS.forEach(i=>sys.scripts[i]=OK.scripts[i]);else if(f==='fix_wire')sys.wiring=clone(OK.wiring);
+  else if(f==='del_space')delete sys.scripts.space;else if(f==='fix_clip')KEYS.forEach(k=>sys.contact[k]=1);else if(f==='fix_gnd')sys.ground=1;
+  else if(f==='redo_all'){const n=clone(OK);Object.keys(n).forEach(k=>sys[k]=n[k])}}
+function result(chk,sys){const nm=k=>NOTES[k].n,snd=s=>s?'<b style="color:'+NOTES[s].c+'">'+NOTES[s].n+'</b>':'<i>σιωπή</i>';
+  if(chk==='in')return KEYS.map(k=>{const i=press(sys,k).input;return nm(k)+' → '+(i?'<b>'+INP[i]+'</b>':'<i>καμία είσοδος</i>')}).join(' · ');
+  if(chk==='sc')return Object.keys(sys.scripts).map(i=>'<span class="scr"><span class="hat">όταν πατηθεί το '+INP[i]+'</span><span class="blk">παίξε ήχο '+NOTES[sys.scripts[i]].n+'</span>'+(sys.note[i]?'<span class="small"> '+sys.note[i]+'</span>':'')+'</span>').join('');
+  if(chk==='kb')return ARROWS.map(i=>'πλήκτρο '+INP[i]+': '+snd(sys.scripts[i]||null)).join(' · ');
+  if(chk==='wr')return KEYS.map(k=>nm(k)+': υποδοχή <b>'+INP[sys.wiring[k]]+'</b>'+(sys.contact[k]?'':' — <b>το κροκοδειλάκι κρέμεται χαλαρό από το αλουμίνιο</b>')).join('<br>');
+  if(chk==='gr')return sys.ground?'Η γείωση είναι συνδεδεμένη και κάποιος/α την κρατά.':'Το καλώδιο της γείωσης έχει βγει από την υποδοχή EARTH.';
+  if(chk==='vol')return 'Ένταση στο 70%, ηχεία συνδεδεμένα. Ο ήχος δοκιμής του υπολογιστή ακούγεται καθαρά.';
+  if(chk==='sw'){const s2=clone(sys);[s2.contact.do,s2.contact.fa]=[sys.contact.fa,sys.contact.do];
+    return 'Ο Ντο και ο Φα αλλάζουν θέσεις και κρατούν ο καθένας το κροκοδειλάκι της νέας του θέσης. Ο Φα, στη θέση του Ντο, ακούγεται: '+snd(press(s2,'do').sound)+'. Ο Ντο, στη θέση του Φα, ακούγεται: '+snd(press(s2,'fa').sound)+'. Ο ήχος ακολουθεί τη θέση (το καλώδιο), όχι το πρόσωπο.'}}
+
+/* ================= ΗΧΟΣ ================= */
+let AC=null;function ac(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();return AC}
+function play(s){if(!s)return;try{const a=ac(),t=a.currentTime,g=a.createGain();g.connect(a.destination);
+  if(s==='sou'){const o=a.createOscillator(),f=a.createBiquadFilter();o.type='sawtooth';f.type='lowpass';f.frequency.value=900;o.frequency.setValueAtTime(470,t);o.frequency.exponentialRampToValueAtTime(240,t+.5);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.55);o.connect(f).connect(g);o.start(t);o.stop(t+.6)}
+  else{[1,2].forEach(m=>{const o=a.createOscillator();o.type=m===1?'triangle':'sine';o.frequency.value=NOTES[s].f*m;const gg=a.createGain();gg.gain.value=m===1?1:.25;o.connect(gg).connect(g);o.start(t);o.stop(t+.7)});
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.65)}}catch(e){}}
+
+/* ================= ΠΙΑΝΟ (widget) ================= */
+const PW={};
+function piano(id,getSys,opt){opt=opt||{};const el=document.getElementById(id);PW[id]={getSys,opt};
+  el.innerHTML='<div class="keys">'+KEYS.map(k=>'<button type="button" class="pk" data-k="'+k+'"><span class="who">🧍</span><b>'+NOTES[k].n+'</b><span class="small">πλήκτρο</span></button>').join('')+'</div>'+
+   (opt.kb?'<div class="kbrow"><span class="small">Πληκτρολόγιο:</span>'+ARROWS.map(i=>'<button type="button" class="kb" data-i="'+i+'">'+INP[i]+'</button>').join('')+'</div>':'')+
+   (opt.ground?'<label class="small gnd"><input type="checkbox" checked> κάποιος/α κρατά τη γείωση (EARTH)</label>':'')+
+   '<div class="out"><span class="dot"></span><span class="otxt">Πατήστε ένα πλήκτρο</span>'+(opt.mon?'<span class="mon"></span>':'')+'</div>';
+  const out=el.querySelector('.out'),show=(s,lab,inp)=>{out.querySelector('.dot').style.background=s?NOTES[s].c:'#cfd8dc';
+    out.querySelector('.otxt').innerHTML=s?(s==='sou'?'<b style="color:'+NOTES.sou.c+'">«SOU»</b>':'♪ <b style="color:'+NOTES[s].c+'">'+NOTES[s].n+'</b>'):'<i>— σιωπή —</i>';
+    if(opt.mon)out.querySelector('.mon').textContent=inp===undefined?'':'είσοδος: '+(inp?INP[inp]:'καμία');out.classList.remove('flash');void out.offsetWidth;out.classList.add('flash');play(s);if(opt.on)opt.on(lab,s,inp)};
+  el.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{const sys=clone(getSys());const g=el.querySelector('.gnd input');if(g&&!g.checked)sys.ground=0;const r=press(sys,b.dataset.k);
+    b.style.borderColor=r.sound?NOTES[r.sound].c:'#cfd8dc';setTimeout(()=>b.style.borderColor='',500);show(r.sound,b.dataset.k,r.input)});
+  el.querySelectorAll('.kb').forEach(b=>b.onclick=()=>{const sys=getSys();const s=sys.scripts[b.dataset.i]||null;show(s,'kb_'+b.dataset.i,b.dataset.i)})}
+
+/* ================= STATE / STORAGE ================= */
+const store={get(k,d){try{const v=localStorage.getItem('htpiano_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('htpiano_'+k,JSON.stringify(v))}catch(e){}}};
+const CARD=(()=>{const q=(P_.get('case')||'').toUpperCase();if(q==='A'||q==='B'){store.set('card',q);return q}let c=store.get('card',null);if(!c){c=Math.random()<.5?'A':'B';store.set('card',c)}return c})();
+const S={c1:store.get('c1',''),c2:store.get('c2',''),chk:store.get('chk',''),checks:store.get('checks',[]),beliefs:store.get('beliefs',[]),extra:store.get('extra',0),
+  sys:store.get('sys',null)||clone(CASES[CARD].sys),fixes:store.get('fixes',[]),dCause:store.get('dCause',''),dFix:store.get('dFix',''),decided:store.get('decided',false),
+  tr:store.get('tr',[]),rub:store.get('rub',{}),introPress:store.get('introPress',[])};
+function save(){['c1','c2','chk','checks','beliefs','extra','sys','fixes','dCause','dFix','decided','tr','rub','introPress'].forEach(k=>store.set(k,S[k]))}
+document.querySelectorAll('[data-save]').forEach(el=>{el.value=store.get('t_'+el.dataset.save,'');el.addEventListener('input',()=>store.set('t_'+el.dataset.save,el.value));
+  el.addEventListener('change',()=>{const k='rev_'+el.dataset.save,n=store.get(k,0)+1;store.set(k,n);if(typeof LOG==='function')LOG('text',{field:el.dataset.save,revision:n,chars:el.value.length,text:el.value})})});
+
+/* ================= ΕΡΕΥΝΑ: καταγραφή διαδικασίας ================= */
+const RES={on:store.get('res_on',false),decided:store.get('res_decided',false),
+  sid:store.get('sid',null)||(()=>{const v=Array.from(crypto.getRandomValues(new Uint8Array(6))).map(b=>b.toString(16).padStart(2,'0')).join('');store.set('sid',v);return v})(),
+  meta:store.get('res_meta',{}),q:store.get('res_q',[]),all:store.get('res_all',[]),seq:store.get('res_seq',0),
+  phaseT:store.get('res_phaseT',{}),phase:null,enterT:Date.now(),busy:false,
+  save(){store.set('res_q',this.q);store.set('res_all',this.all);store.set('res_seq',this.seq);store.set('res_phaseT',this.phaseT)},
+  post(body){return fetch(CONFIG.research.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})},
+  flush(){if(!this.on||!CONFIG.research.endpoint||!this.q.length||this.busy)return;const batch=this.q.slice(0,200);this.busy=true;
+    this.post({kind:'events',study:CONFIG.research.study,version:CONFIG.research.version,events:batch})
+      .then(()=>{this.q.splice(0,batch.length);this.save()}).catch(()=>{}).finally(()=>{this.busy=false})}};
+function LOG(type,data){if(!RES.on)return;RES.seq++;
+  const ev={sid:RES.sid,code:RES.meta.code||'',group:RES.meta.group||'',seq:RES.seq,ts:new Date().toISOString(),phase:RES.phase||'',type,data:JSON.stringify(Object.assign({card:CARD},data||{}))};
+  RES.q.push(ev);RES.all.push(ev);RES.save()}
+function trackPhase(){const now=Date.now();if(RES.phase)RES.phaseT[RES.phase]=(RES.phaseT[RES.phase]||0)+Math.round((now-RES.enterT)/1000);RES.enterT=now;RES.save()}
+setInterval(()=>RES.flush(),CONFIG.research.flushSeconds*1000);
+addEventListener('pagehide',()=>{trackPhase();if(RES.on&&CONFIG.research.endpoint&&RES.q.length&&navigator.sendBeacon){
+  const ok=navigator.sendBeacon(CONFIG.research.endpoint,new Blob([JSON.stringify({kind:'events',study:CONFIG.research.study,version:CONFIG.research.version,events:RES.q.slice(0,200)})],{type:'text/plain;charset=utf-8'}));
+  if(ok){RES.q.splice(0,200);RES.save()}}});
+const ev=t=>RES.all.filter(e=>e.type===t);
+function nChecksBeforeDecision(){const f=S.fixes[0];return f?f.n_checks:S.checks.length}
+function beliefChanges(){let n=0;for(let i=1;i<S.beliefs.length;i++)if(S.beliefs[i].cause!==S.beliefs[i-1].cause)n++;return n}
+function snapshot(){const q=k=>store.get('t_'+k,'');
+  const build={};BSTEPS.forEach((_,i)=>{const tr=bTries[i]||[];build['b'+(i+1)+'_first']=tr.length?(BSTEPS[i].o[tr[0]][1]?1:0):'';build['b'+(i+1)+'_tries']=tr.length});
+  return Object.assign({kind:'snapshot',study:CONFIG.research.study,version:CONFIG.research.version,sid:RES.sid,ts:new Date().toISOString()},RES.meta,build,{
+    card:CARD,intro_presses:S.introPress.length,intro_obs:q('intro_obs'),intro_guess:q('intro_guess'),a_desc:q('a_desc'),c1:S.c1,c2:S.c2,a_other:q('a_other'),first_check_plan:S.chk,a_expect:q('a_expect'),
+    n_design_checks:ev('design_check').length,design_first_ok:(ev('design_check')[0]?JSON.parse(ev('design_check')[0].data).discriminates:''),
+    checks_seq:S.checks.map(c=>c.chk).join('|'),predictions:JSON.stringify(S.checks.map(c=>c.pred)),first_check_done:(S.checks[0]||{}).chk||'',followed_plan:S.checks[0]?(S.checks[0].chk===S.chk?1:0):'',
+    beliefs:JSON.stringify(S.beliefs),n_belief_changes:beliefChanges(),prior:(S.beliefs[0]||{}).cause||'',n_checks_before_decision:nChecksBeforeDecision(),n_checks_total:S.checks.length,
+    decision_cause:S.dCause,fixes_seq:S.fixes.map(f=>f.fix).join('|'),n_fix_attempts:S.fixes.length,fixed:sysOK(S.sys)?1:0,
+    diagnosis_correct:(S.fixes.length?(S.fixes.find(f=>f.ok)||{}).cause===CASES[CARD].cause?1:0:''),redo_all:S.fixes.some(f=>f.fix==='redo_all')?1:0,
+    d_evidence:q('d_evidence'),d_uncertain:q('d_uncertain'),rubric:JSON.stringify(S.rub),confidence:store.get('conf',''),realism:store.get('real',''),
+    r1:q('r1'),r2:q('r2'),r3:q('r3'),r4:q('r4'),r5:q('r5'),tr_checks:S.tr.map(c=>c.chk).join('|'),t_diag:q('t_diag'),t3:q('t3'),phase_seconds:JSON.stringify(RES.phaseT)})}
+
+/* ================= NAV ================= */
+const PHASES=[['JOIN','Συμμετοχή'],['INTRO','Εισαγωγή'],['BUILD','Το σύστημα'],['ARGUE','Αιτίες'],['TEST','Διάγνωση'],['REFLECT','Αναστοχασμός'],['TRANSFER','Μεταφορά']];
+const nav=document.getElementById('nav');
+function go(p){if(RES.phase!==p){trackPhase();LOG('phase_enter',{from:RES.phase,to:p});RES.phase=p;RES.flush()}document.querySelectorAll('section.phase').forEach(s=>s.classList.toggle('on',s.dataset.phase===p));
+  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));store.set('phase',p);
+  if(p==='TEST')renderTest();if(p==='REFLECT')reflectSummary();if(p==='ARGUE')renderArgue();window.scrollTo(0,0)}
+PHASES.forEach(([c,g],i)=>{const b=document.createElement('button');b.dataset.p=c;b.innerHTML=(c==='JOIN'?'0':i)+'. <span class="code">'+c+'</span> · '+g;b.onclick=()=>go(c);nav.appendChild(b)});
+document.querySelectorAll('.budgetN').forEach(e=>e.textContent=CONFIG.budget);
+
+/* ================= INTRO ================= */
+piano('pwIntro',()=>CASES[CARD].sys,{on:(k,s)=>{S.introPress.push(k);save();LOG('intro_press',{key:k,sound:s})}});
+
+/* ================= BUILD ================= */
+const CHAIN=[['touch','Άγγιγμα + γείωση','κλείνει το κύκλωμα'],['mm','Makey Makey','υποδοχή εισόδου'],['usb','USB → υπολογιστής','«πατήθηκε το …»'],['scr','Scratch','σενάριο «όταν πατηθεί…»'],['outp','Έξοδος','ήχος + χρώμα']];
+const BSTEPS=[
+ {t:'Το κύκλωμα',hl:[0],x:'Κάθε «πλήκτρο» κρατά ένα κροκοδειλάκι που καταλήγει σε μια υποδοχή του Makey Makey. Ένας/μία ακόμη κρατά το καλώδιο της γείωσης (EARTH). Όταν το πλήκτρο αγγίξει το χέρι του/της, κλείνει το κύκλωμα. Δοκιμάστε: βγάλτε το τικ από τη γείωση και πατήστε ένα πλήκτρο.',
+  q:'Γιατί δεν ακούγεται τίποτα όταν κανείς/καμία δεν κρατά τη γείωση;',o:[['Γιατί το κύκλωμα δεν κλείνει: το μικρό ρεύμα του Makey Makey πρέπει να περάσει από το πλήκτρο, μέσα από τους ανθρώπους, πίσω στη γείωση',1,'Σωστά. Χωρίς γείωση δεν κλείνει το κύκλωμα, και το Makey Makey δεν «βλέπει» άγγιγμα σε κανένα πλήκτρο.'],['Γιατί η γείωση τροφοδοτεί τα ηχεία',0,'Όχι· τα ηχεία τροφοδοτούνται από τον υπολογιστή. Η γείωση κλείνει το κύκλωμα των αγγιγμάτων.'],['Γιατί χωρίς γείωση όλα τα πλήκτρα παίζουν τον ίδιο ήχο',0,'Όχι· χωρίς γείωση δεν παίζει κανένα. Κρατήστε τη διαφορά: «κανένα δεν παίζει» και «όλα παίζουν το ίδιο» είναι διαφορετικά συμπτώματα.']]},
+ {t:'Η είσοδος',hl:[1,2],mon:1,x:'Κάθε κροκοδειλάκι μπαίνει σε διαφορετική υποδοχή: Ντο ↑, Ρε ←, Μι ↓, Φα →. Το Makey Makey στέλνει στον υπολογιστή «πατήθηκε το ↑», όπως ένα πληκτρολόγιο. Πατήστε τα πλήκτρα και δείτε την είσοδο.',
+  q:'Όταν ο Ντο κλείσει το κύκλωμα, τι «ξέρει» ο υπολογιστής;',o:[['Ότι πατήθηκε το ↑· όχι ποιος άνθρωπος το προκάλεσε',1,'Ακριβώς. Ο υπολογιστής βλέπει μόνο είσοδο (↑), όχι πρόσωπα ή καλώδια.'],['Ότι άγγιξε ο Ντο',0,'Όχι· ο υπολογιστής δεν ξέρει ποιος/ποια άγγιξε. Ξέρει μόνο ποια υποδοχή (είσοδος) ενεργοποιήθηκε.'],['Το Makey Makey παίζει μόνο του τη νότα Ντο',0,'Συχνή παρανόηση: το Makey Makey δεν φτιάχνει ήχο. Μετατρέπει το άγγιγμα σε είσοδο (↑)· τη νότα την αποφασίζει και την παίζει το Scratch.']]},
+ {t:'Οι εντολές Scratch',hl:[3],x:'Στο Scratch κάθε σενάριο ξεκινά με «όταν πατηθεί το πλήκτρο …» και λέει ποιον ήχο να παίξει: «όταν πατηθεί ↑ → παίξε Ντο» κ.ο.κ.',
+  q:'Αν σε δύο σενάρια αφήσουμε κατά λάθος τον ίδιο ήχο, τι θα ακούσουμε;',o:[['Τον ίδιο ήχο από δύο διαφορετικά πλήκτρα, παρότι φτάνουν διαφορετικές είσοδοι',1,'Σωστά. Οι είσοδοι είναι σωστές· το λάθος είναι στο τι κάνει το πρόγραμμα με αυτές.'],['Τίποτα από τα δύο πλήκτρα',0,'Όχι· τα σενάρια ξεκινούν κανονικά, απλώς παίζουν τον ίδιο ήχο.'],['Το Scratch θα βγάλει μήνυμα λάθους',0,'Όχι· για το Scratch δεν είναι λάθος να παίζουν δύο σενάρια τον ίδιο ήχο. Το «λάθος» υπάρχει μόνο σε σχέση με τον σκοπό μας.']]},
+ {t:'Δύο καλώδια στην ίδια υποδοχή',hl:[1],x:'Τι γίνεται αν δύο πλήκτρα μπουν κατά λάθος στην ίδια υποδοχή του Makey Makey;',
+  q:'Αν ο Ντο και ο Ρε συνδεθούν και οι δύο στο ↑, τι θα ακούσουμε;',o:[['Τον ίδιο ήχο και από τους δύο, γιατί ο υπολογιστής βλέπει την ίδια είσοδο',1,'Σωστά. Ίδιο σύμπτωμα με το προηγούμενο βήμα, αλλά άλλη αιτία. Γι’ αυτό το σύμπτωμα μόνο του δεν αρκεί για διάγνωση.'],['Δύο διαφορετικούς ήχους, γιατί είναι διαφορετικοί άνθρωποι',0,'Όχι· ο υπολογιστής δεν ξέρει ποιος/ποια άγγιξε· βλέπει μόνο το ↑.'],['Τίποτα, γιατί το Makey Makey μπερδεύεται',0,'Όχι· η υποδοχή απλώς ενεργοποιείται από οποιοδήποτε από τα δύο καλώδια.']]},
+ {t:'Η έξοδος',hl:[4],x:'Το αποτέλεσμα είναι ήχος και χρώμα. Κάθε νότα έχει το δικό της χρώμα και όνομα.',
+  q:'Γιατί κάθε νότα έχει και χρώμα;',o:[['Για να φαίνεται το αποτέλεσμα και χωρίς ήχο (προσβασιμότητα, θορυβώδης τάξη) και για ένα δεύτερο τεκμήριο',1,'Σωστά. Δύο ανεξάρτητες ενδείξεις μειώνουν τα λάθη παρατήρησης.'],['Μόνο για διακόσμηση',0,'Όχι μόνο. Το χρώμα κάνει τη δραστηριότητα προσβάσιμη και δίνει δεύτερο τεκμήριο.'],['Γιατί το Makey Makey βγάζει χρώματα',0,'Όχι· τα χρώματα τα δίνει το Scratch.']]},
+ {t:'Παράκαμψη με το πληκτρολόγιο',hl:[2,3,4],kb:1,x:'Μπορούμε να πατήσουμε απευθείας τα βελάκια του πληκτρολογίου του υπολογιστή. Δοκιμάστε τα κουμπιά «Πληκτρολόγιο».',
+  q:'Αν πατήσουμε το ↑ στο πληκτρολόγιο, ποιο κομμάτι της αλυσίδας παρακάμπτουμε;',o:[['Τους ανθρώπους, τα κροκοδειλάκια και το Makey Makey: ελέγχουμε μόνο το Scratch και την έξοδο',1,'Ακριβώς. Ένας έλεγχος που απομονώνει ένα κομμάτι του συστήματος μάς λέει σε ποια πλευρά της αλυσίδας είναι η βλάβη.'],['Το Scratch',0,'Όχι· το Scratch συνεχίζει να αποφασίζει τον ήχο. Παρακάμπτουμε ό,τι υπάρχει πριν από τον υπολογιστή.'],['Τίποτα· είναι το ίδιο με το άγγιγμα',0,'Όχι εντελώς: το αποτέλεσμα στο Scratch είναι το ίδιο, αλλά δεν περνάμε από καλώδια και Makey Makey. Αυτό το κάνει χρήσιμο έλεγχο.']]}];
+let bi=store.get('bi',0),bAns=store.get('bAns',{}),bTries=store.get('bTries',{});
+function renderChain(hl,vals){document.getElementById('bChain').innerHTML=CHAIN.map((c,i)=>'<div class="node'+(hl.includes(i)?' hl':'')+'" data-i="'+i+'"><b>'+c[1]+'</b><span>'+((vals&&vals[i])||c[2])+'</span></div>'+(i<CHAIN.length-1?'<span class="arr">→</span>':'')).join('')}
+function pulse(vals){renderChain(BSTEPS[bi].hl,vals);document.querySelectorAll('#bChain .node').forEach((n,i)=>setTimeout(()=>{n.classList.add('go');setTimeout(()=>n.classList.remove('go'),350)},i*120))}
+function renderBuild(){const st=BSTEPS[bi];document.getElementById('bTitle').textContent=(bi+1)+'. '+st.t;document.getElementById('bText').textContent=st.x;document.getElementById('bQ').textContent=st.q;
+  renderChain(st.hl);
+  piano('pwBuild',()=>OK,{mon:!!st.mon||bi>0,kb:!!st.kb,ground:bi===0,on:(k,s,inp)=>{const kb=k.startsWith('kb_');pulse([kb?'(παρακάμφθηκε)':(inp?'κύκλωμα κλειστό':'ανοιχτό κύκλωμα'),kb?'(παρακάμφθηκε)':(inp?'υποδοχή '+INP[inp]:'—'),inp?'«πατήθηκε το '+INP[inp]+'»':'—',inp&&OK.scripts[inp]?'όταν πατηθεί '+INP[inp]+' → '+NOTES[OK.scripts[inp]].n:'—',s?NOTES[s].n:'σιωπή']);LOG('build_press',{step:bi+1,key:k,sound:s})}});
+  document.getElementById('bSteps').innerHTML=BSTEPS.map((_,i)=>'<span class="'+(i===bi?'cur':(bAns[i]?'done':''))+'">'+(i+1)+'</span>').join('');
+  const fb=document.getElementById('bFb');fb.className='fb';
+  document.getElementById('bOpts').innerHTML=st.o.map((o,i)=>'<label><input type="radio" name="bq" value="'+i+'"> '+o[0]+'</label>').join('');
+  document.querySelectorAll('#bOpts input').forEach(inp=>inp.onchange=()=>{const o=st.o[+inp.value];(bTries[bi]=bTries[bi]||[]).push(+inp.value);store.set('bTries',bTries);
+    LOG('build_answer',{step:bi+1,choice:+inp.value,correct:!!o[1],attempt:bTries[bi].length,already_solved:!!bAns[bi]});fb.className='fb '+(o[1]?'ok':'no');fb.textContent=o[2];
+    if(o[1]){bAns[bi]=1;store.set('bAns',bAns);document.getElementById('bNext').disabled=false;renderStepsOnly()}});
+  if(bAns[bi]){const ci=st.o.findIndex(o=>o[1]);document.querySelectorAll('#bOpts input')[ci].checked=true;fb.className='fb ok';fb.textContent=st.o[ci][2]}
+  document.getElementById('bNext').disabled=!bAns[bi];document.getElementById('bNext').textContent=bi===BSTEPS.length-1?'Στο ARGUE →':'Επόμενο βήμα →';document.getElementById('bPrev').disabled=bi===0;store.set('bi',bi)}
+function renderStepsOnly(){document.getElementById('bSteps').innerHTML=BSTEPS.map((_,i)=>'<span class="'+(i===bi?'cur':(bAns[i]?'done':''))+'">'+(i+1)+'</span>').join('')}
+document.getElementById('bNext').onclick=()=>{if(bi<BSTEPS.length-1){bi++;renderBuild()}else go('ARGUE')};
+document.getElementById('bPrev').onclick=()=>{if(bi>0){bi--;renderBuild()}};
+renderBuild();
+
+/* ================= ARGUE ================= */
+function radioList(id,list,val,name,onch,dis){document.getElementById(id).innerHTML=list.map(([v,t])=>'<label'+(dis&&dis(v)?' class="dis"':'')+'><input type="radio" name="'+name+'" value="'+v+'" '+(val===v?'checked':'')+(dis&&dis(v)?' disabled':'')+'> '+t+'</label>').join('');
+  document.querySelectorAll('#'+id+' input').forEach(i=>i.onchange=()=>onch(i.value))}
+function renderArgue(){piano('pwArgue',()=>CASES[CARD].sys,{});
+  radioList('aC1',CAUSES,S.c1,'c1',v=>{LOG('argue_select',{field:'c1',from:S.c1,to:v});S.c1=v;save();renderIf()});
+  radioList('aC2',CAUSES,S.c2,'c2',v=>{LOG('argue_select',{field:'c2',from:S.c2,to:v});S.c2=v;save();renderIf()});
+  radioList('aChk',CHECKS,S.chk,'chk',v=>{LOG('argue_select',{field:'first_check',from:S.chk,to:v});S.chk=v;save();renderIf()});renderIf()}
+function short(c){return c?CN[c].split(':')[0]:'…'}
+function renderIf(){document.getElementById('aIf').innerHTML='ΑΝ φταίει <b>'+short(S.c1)+'</b>, ΤΟΤΕ ο έλεγχος «'+(S.chk?KS[S.chk]:'…')+'» θα δείξει ……<br>ΑΝ φταίει <b>'+short(S.c2)+'</b>, ΤΟΤΕ θα δείξει ……'}
+document.getElementById('aCheck').onclick=()=>{const fb=document.getElementById('aFb'),m=[];
+  if(!S.c1||!S.c2||!S.chk){fb.className='fb no';fb.textContent='Διαλέξτε δύο αιτίες και έναν πρώτο έλεγχο.';return}
+  if(S.c1===S.c2){fb.className='fb no';fb.textContent='Διαλέξατε την ίδια αιτία δύο φορές. Η διάγνωση χρειάζεται δύο διαφορετικές εξηγήσεις για να έχει κάτι να ξεχωρίσει.';LOG('design_check',{c1:S.c1,c2:S.c2,chk:S.chk,discriminates:0,same:1});return}
+  [S.c1,S.c2].forEach(c=>{if(WEAK[c])m.push('⚠ Η παρατήρηση ήδη αποδυναμώνει την αιτία «'+short(c)+'»: '+WEAK[c]+'. Θέλετε να την κρατήσετε;')});
+  let disc='';if(S.c1==='other'||S.c2==='other')disc='Για την αιτία «Άλλο» σκεφτείτε μόνοι/ες σας τι θα έδειχνε ο έλεγχος.';
+  else{const e1=EXPECT[S.chk][S.c1],e2=EXPECT[S.chk][S.c2];disc=e1!==e2?'✔ Ο έλεγχος ξεχωρίζει τις δύο αιτίες σας: αν φταίει «'+short(S.c1)+'» θα δείξει '+e1+'· αν φταίει «'+short(S.c2)+'», '+e2+'. Συγκρίνετε με ό,τι γράψατε.':'✘ Αυτός ο έλεγχος θα έδειχνε το ίδιο και για τις δύο αιτίες σας ('+e1+'). Δεν θα σας βοηθούσε να διαλέξετε ανάμεσά τους· αξίζει να τον αφήσετε για αργότερα.'}
+  const ok=(S.c1!=='other'&&S.c2!=='other'&&EXPECT[S.chk][S.c1]!==EXPECT[S.chk][S.c2])?1:0;
+  LOG('design_check',{c1:S.c1,c2:S.c2,chk:S.chk,discriminates:ok,weak:[S.c1,S.c2].filter(c=>WEAK[c])});
+  fb.className='fb '+(ok&&!m.length?'ok':'info');fb.innerHTML=m.concat([disc]).join('<br>')};
+
+/* ================= TEST ================= */
+function budget(){return CONFIG.budget+S.extra}
+function belOpts(){return CAUSES}
+let belSel=null,belConf=null;
+function renderTest(){document.getElementById('tCaseName').textContent=CASES[CARD].name;
+  piano('pwTest',()=>CASES[CARD].sys,{on:(k,s)=>LOG('test_press',{key:k,sound:s})});
+  const left=budget()-S.checks.length;document.getElementById('tLeft').textContent=Math.max(0,left);
+  const used=new Set(S.checks.map(c=>c.chk));
+  radioList('tChecks',CHECKS.map(([v,t])=>[v,(used.has(v)?'✓ ':'')+t]),null,'tchk',()=>{},v=>used.has(v));
+  const needBel=S.beliefs.length<=S.checks.length;
+  document.getElementById('tLog').innerHTML=(S.beliefs[0]?'<div class="le"><span class="small">Πριν από τους ελέγχους πιο πιθανή θεωρούσατε:</span> <b>'+short(S.beliefs[0].cause)+'</b> ('+S.beliefs[0].conf+'/5)</div>':'')+
+    (S.checks.length?S.checks.map((c,i)=>'<div class="le"><b>'+(i+1)+'. '+KS[c.chk]+'</b><div class="small">Περιμένατε: «'+esc(c.pred)+'»</div><div class="res">'+result(c.chk,c.sys||CASES[CARD].sys)+'</div>'+(S.beliefs[i+1]?'<div class="small">→ τώρα πιο πιθανή: <b>'+short(S.beliefs[i+1].cause)+'</b> ('+S.beliefs[i+1].conf+'/5)</div>':'')+'</div>').join(''):'<p class="small">Δεν έχετε κάνει ακόμη έλεγχο.</p>')+
+    S.fixes.map(f=>'<div class="le fix"><b>Διόρθωση:</b> '+FIXES.find(x=>x[0]===f.fix)[1]+'<div class="small">Αποτέλεσμα: '+f.after+'</div></div>').join('');
+  document.getElementById('tBelief').style.display=needBel?'':'none';
+  if(needBel){document.querySelector('#tBelief b').textContent=S.checks.length?'Μετά από αυτόν τον έλεγχο, ποια αιτία θεωρείτε πιο πιθανή;':'Πριν από τον πρώτο έλεγχο: ποια αιτία θεωρείτε πιο πιθανή;';belSel=null;belConf=null;
+    radioList('tBel',belOpts(),null,'tbel',v=>belSel=v);
+    document.getElementById('tBelConf').innerHTML=[1,2,3,4,5].map(v=>'<label class="opt"><input type="radio" name="tbc" value="'+v+'"> '+v+'</label>').join('');
+    document.querySelectorAll('[name=tbc]').forEach(i=>i.onchange=()=>belConf=+i.value)}
+  document.getElementById('tRun').disabled=needBel||left<=0;document.getElementById('tDecideBtn').disabled=needBel||!S.checks.length;
+  const dc=document.getElementById('tDecide');dc.style.display=(S.decided||left<=0&&!needBel)?'':'none';if(dc.style.display==='')renderDecide();
+  if(sysOK(S.sys)&&S.fixes.length)showAfter()}
+function esc(t){return String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+document.getElementById('tBelOk').onclick=()=>{if(!belSel||!belConf){alertFb('tLog','Διαλέξτε αιτία και βεβαιότητα.');return}
+  const prev=S.beliefs[S.beliefs.length-1];S.beliefs.push({cause:belSel,conf:belConf,after:S.checks.length});save();
+  LOG('belief',{after_checks:S.checks.length,cause:belSel,conf:belConf,changed:prev?(prev.cause!==belSel?1:0):''});renderTest()};
+function alertFb(id,t){const el=document.getElementById(id);const p=document.createElement('div');p.className='fb no';p.textContent=t;el.prepend(p);setTimeout(()=>p.remove(),3000)}
+document.getElementById('tRun').onclick=()=>{const sel=document.querySelector('#tChecks input:checked'),pred=document.getElementById('tPred').value.trim();
+  if(!sel){alertFb('tLog','Διαλέξτε έλεγχο.');return}if(pred.length<3){alertFb('tLog','Γράψτε πρώτα με μία φράση τι περιμένετε να δείξει ο έλεγχος.');return}
+  if(S.checks.length>=budget())return;
+  S.checks.push({chk:sel.value,pred,sys:clone(S.sys)});save();document.getElementById('tPred').value='';
+  LOG('test_check',{order:S.checks.length,chk:sel.value,pred,planned_first:S.chk,matches_plan:S.checks.length===1?(sel.value===S.chk?1:0):'',after_fixes:S.fixes.length});renderTest()};
+document.getElementById('tDecideBtn').onclick=()=>{S.decided=true;save();LOG('decide_open',{n_checks:S.checks.length,budget_left:budget()-S.checks.length});renderTest();document.getElementById('tDecide').scrollIntoView({behavior:'smooth'})};
+function renderDecide(){radioList('dCause',CAUSES,S.dCause,'dc',v=>{S.dCause=v;save()});radioList('dFix',FIXES,S.dFix,'df',v=>{S.dFix=v;save()})}
+document.getElementById('dApply').onclick=()=>{const fb=document.getElementById('dFb');if(!S.dCause||!S.dFix){fb.className='fb no';fb.textContent='Διαλέξτε αιτία και διόρθωση.';return}
+  if(sysOK(S.sys)){fb.className='fb ok';fb.textContent='Το πιάνο ήδη παίζει σωστά.';return}
+  const before=symptom(S.sys);applyFix(S.sys,S.dFix);const ok=sysOK(S.sys),after=symptom(S.sys);
+  S.fixes.push({fix:S.dFix,cause:S.dCause,ok:ok?1:0,n_checks:S.checks.length,after});
+  LOG('fix_apply',{fix:S.dFix,cause:S.dCause,ok:ok?1:0,n_checks:S.checks.length,attempt:S.fixes.length,before,after,true_cause:CASES[CARD].cause});
+  if(ok){fb.className='fb ok';fb.innerHTML=S.dFix==='redo_all'?'Το πιάνο παίζει σωστά — αλλά αφού αλλάξατε τα πάντα μαζί, <b>δεν ξέρουμε τι έφταιγε</b>. Τι θα κάνατε την επόμενη φορά που θα συμβεί;':
+    (S.dCause===CASES[CARD].cause?'✔ Το πιάνο παίζει σωστά, και η διάγνωσή σας εξηγεί γιατί.':'Το πιάνο παίζει σωστά. Ταιριάζει όμως η αιτία που δηλώσατε με τη διόρθωση που έπιασε; Ξανακοιτάξτε τα τεκμήρια.')}
+  else{S.extra++;fb.className='fb no';fb.innerHTML='Μετά τη διόρθωση: '+after+(after===before?'. <b>Τίποτα δεν άλλαξε.</b>':'. <b>Κάτι άλλαξε — τι σας λέει αυτό;</b>')+' Κερδίζετε έναν επιπλέον έλεγχο· χρησιμοποιήστε τον πριν από την επόμενη απόφαση.'}
+  save();renderTest()};
+function showAfter(){document.getElementById('dAfter').style.display='';piano('pwAfter',()=>S.sys,{})}
+document.getElementById('boardLink').href='live/'+(P_.get('s')?'?s='+encodeURIComponent(P_.get('s')):'');
+document.getElementById('boardBtn').onclick=()=>{const fb=document.getElementById('boardFb');
+  if(!CONFIG.research.endpoint){fb.className='fb info';fb.textContent='Ο κοινός πίνακας δεν έχει ρυθμιστεί σε αυτή τη σελίδα. Πείτε τα αποτελέσματά σας στο chat.';return}
+  const fixOK=S.fixes.find(f=>f.ok);
+  const lv={first:(S.checks[0]||{}).chk||'',n:nChecksBeforeDecision(),fixed:sysOK(S.sys)?1:0,correct:fixOK&&fixOK.cause===CASES[CARD].cause&&fixOK.fix!=='redo_all'?1:0,
+    attempts:S.fixes.length,changed:beliefChanges()>0?1:0,prior:(S.beliefs[0]||{}).cause||'',final:S.dCause,plan:S.chk,redo:S.fixes.some(f=>f.fix==='redo_all')?1:0};
+  const rec={kind:'board',study:CONFIG.research.study,version:CONFIG.research.version,session:CONFIG.session,sid:RES.sid,iv:'piano',crit:CARD,dir:S.dCause,levels:lv,verdicts:{},ref:lv.first};
+  fb.className='fb info';fb.textContent='Αποστολή…';LOG('board_send',lv);
+  fetch(CONFIG.research.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)})
+    .then(()=>{fb.className='fb ok';fb.textContent='Στάλθηκε στον κοινό πίνακα ('+CONFIG.session.slice(6)+').'})
+    .catch(()=>{fb.className='fb no';fb.textContent='Δεν υπάρχει σύνδεση. Δοκιμάστε ξανά σε λίγο.'})};
+
+/* ================= REFLECT ================= */
+const RUB=[['causes','Αιτίες','Μία εικασία χωρίς τεκμήριο','Δύο πιθανές αιτίες χωρίς σαφή διάκριση','Δύο διακριτές και ελέγξιμες αιτίες'],
+  ['checks','Έλεγχος','Αλλαγές χωρίς σχέδιο','Ένας σχετικός έλεγχος με κενά','Σειρά ελέγχων με προβλεπόμενα στοιχεία'],
+  ['decision','Απόφαση','Λύση χωρίς τεκμήριο','Απόφαση με περιορισμένα στοιχεία','Απόφαση με στοιχεία και αναθεώρηση'],
+  ['collab','Συνεργασία (μετά την ολομέλεια)','Δεν άκουσα τον αντίλογο','Έλαβα υπόψη μερικές απόψεις','Άκουσα και σύγκρινα εναλλακτικές']];
+function renderRubric(){document.getElementById('rubric').innerHTML='<tr><th>Κριτήριο</th><th>L1 — αρχικό</th><th>L2 — μερικό</th><th>L3 — επαρκές</th></tr>'+
+  RUB.map(r=>'<tr><td><b>'+r[1]+'</b></td>'+[1,2,3].map(l=>'<td><label><input type="radio" name="rub_'+r[0]+'" value="'+l+'" '+(S.rub[r[0]]===l?'checked':'')+'> '+r[l+1]+'</label></td>').join('')+'</tr>').join('');
+  document.querySelectorAll('#rubric input').forEach(i=>i.onchange=()=>{const k=i.name.slice(4);S.rub[k]=+i.value;save();LOG('rubric',{criterion:k,level:+i.value})})}
+renderRubric();
+function reflectSummary(){const fixOK=S.fixes.find(f=>f.ok);
+  let h='<b>Οι αιτίες σας στο ARGUE:</b> '+short(S.c1)+' · '+short(S.c2)+' · πρώτος έλεγχος που σχεδιάσατε: '+(S.chk?KS[S.chk]:'—')+'<br>';
+  h+='<b>Η πορεία σας:</b> '+(S.beliefs[0]?'αρχικά «'+short(S.beliefs[0].cause)+'» ('+S.beliefs[0].conf+'/5)':'—')+S.checks.map((c,i)=>' → <i>'+KS[c.chk]+'</i>'+(S.beliefs[i+1]?' → «'+short(S.beliefs[i+1].cause)+'» ('+S.beliefs[i+1].conf+'/5)':'')).join('')+'<br>';
+  h+='<b>Έλεγχοι ως την πρώτη απόφαση:</b> '+nChecksBeforeDecision()+' · <b>αλλαγές γνώμης:</b> '+beliefChanges()+' · <b>διορθώσεις:</b> '+S.fixes.length+(fixOK?' · <b>το πιάνο διορθώθηκε</b> με «'+FIXES.find(x=>x[0]===fixOK.fix)[1]+'»':' · το πιάνο δεν έχει διορθωθεί ακόμη')+'<br>';
+  if(fixOK&&fixOK.fix!=='redo_all')h+='<span class="small">Η βλάβη ήταν: <b>'+short(CASES[CARD].cause)+'</b>. '+(CARD==='A'?'Τα σενάρια ↑, ←, ↓ είχαν μείνει με τον ίδιο ήχο «SOU»· οι είσοδοι ήταν σωστές.':'Ο Ντο, ο Ρε και ο Μι ήταν και οι τρεις στην υποδοχή SPACE, όπου είχε μείνει ένα παλιό σενάριο «SOU»· τα σενάρια των βελών ήταν σωστά.')+' Οι συμμετέχοντες/ουσες είχαν διαφορετικά περιστατικά με <b>το ίδιο σύμπτωμα</b>· θα τα συγκρίνουμε στην ολομέλεια.</span>';
+  document.getElementById('refSummary').innerHTML=h}
+function rate(id,key,lab){document.getElementById(id).innerHTML=[1,2,3,4,5].map(v=>'<label class="opt"><input type="radio" name="'+key+'" value="'+v+'" '+(String(store.get(key,''))===String(v)?'checked':'')+'> '+v+'</label>').join('')+'<span class="small">'+lab+'</span>';
+  document.querySelectorAll('[name='+key+']').forEach(i=>i.onchange=()=>{store.set(key,+i.value);LOG(key==='conf'?'confidence':'realism',{value:+i.value})})}
+rate('confOpts','conf','1 = καθόλου · 5 = απόλυτα');rate('realOpts','real','1 = καθόλου · 5 = πολύ');
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+document.getElementById('expBtn').onclick=()=>{LOG('download_notes',{});const q=k=>store.get('t_'+k,'');
+  const txt=['DM-PIANO-01 — Troubleshooting Worksheet','Περιστατικό: '+CASES[CARD].name,'',
+   '1. Παρατηρώ',q('a_desc')||q('intro_obs'),'','2. Υποθέτω','Αιτία 1: '+(CN[S.c1]||'—'),'Αιτία 2: '+(CN[S.c2]||'—'),q('a_other'),'',
+   '3. Σχεδιάζω','Πρώτος έλεγχος: '+(KN[S.chk]||'—'),'Τι θα στήριζε κάθε αιτία: '+q('a_expect'),'',
+   '4. Ελέγχω',...S.checks.map((c,i)=>(i+1)+'. '+KN[c.chk]+' | περίμενα: '+c.pred+' | έδειξε: '+result(c.chk,c.sys).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')+(S.beliefs[i+1]?' | μετά: '+short(S.beliefs[i+1].cause)+' ('+S.beliefs[i+1].conf+'/5)':'')),'',
+   '5. Αποφασίζω','Αιτία: '+(CN[S.dCause]||'—'),...S.fixes.map(f=>'Διόρθωση: '+FIXES.find(x=>x[0]===f.fix)[1]+' → '+f.after),'Τεκμήριο: '+q('d_evidence'),'Αβέβαιο: '+q('d_uncertain'),'',
+   '6. Συνεργάζομαι (μετά την ολομέλεια)',q('r4'),'','REFLECT',...[1,2,3,5].map(i=>i+'. '+q('r'+i)),'Αυτοαξιολόγηση: '+RUB.map(r=>r[1]+' L'+(S.rub[r[0]]||'-')).join(' · '),'','TRANSFER',q('t_diag'),'Σχέδιο για την τάξη: '+q('t3')].join('\n');
+  dl('piano_worksheet.txt','﻿'+txt,'text/plain;charset=utf-8')};
+
+/* ================= TRANSFER ================= */
+function renderTr(){piano('pwTr',()=>CASES.C.sys,{on:(k,s)=>LOG('transfer_press',{key:k,sound:s})});const used=new Set(S.tr.map(c=>c.chk)),left=CONFIG.trBudget-S.tr.length;
+  radioList('trChecks',CHECKS.map(([v,t])=>[v,(used.has(v)?'✓ ':'')+t]),null,'trc',()=>{},v=>used.has(v)||left<=0);document.getElementById('trRun').disabled=left<=0;
+  document.getElementById('trLog').innerHTML='<p class="small">Έλεγχοι: '+S.tr.length+' από '+CONFIG.trBudget+'</p>'+S.tr.map((c,i)=>'<div class="le"><b>'+(i+1)+'. '+KS[c.chk]+'</b><div class="res">'+result(c.chk,CASES.C.sys)+'</div></div>').join('')}
+document.getElementById('trRun').onclick=()=>{const sel=document.querySelector('#trChecks input:checked');if(!sel)return;if(S.tr.length>=CONFIG.trBudget)return;S.tr.push({chk:sel.value});save();LOG('transfer_check',{order:S.tr.length,chk:sel.value});renderTr()};
+renderTr();
+
+/* ================= ΕΡΕΥΝΑ: JOIN / ΥΠΟΒΟΛΗ ================= */
+(function(){const m=RES.meta;['code','role','mode','group','exp'].forEach(k=>{const el=document.getElementById('j'+k[0].toUpperCase()+k.slice(1));if(el&&m[k])el.value=m[k]})})();
+document.getElementById('jYes').onclick=()=>{const fb=document.getElementById('jFb');const cons=[...document.querySelectorAll('.cons')].every(c=>c.checked);
+  const meta={code:document.getElementById('jCode').value.trim().toUpperCase(),role:document.getElementById('jRole').value,mode:document.getElementById('jMode').value,group:document.getElementById('jGroup').value.trim().toUpperCase(),exp:document.getElementById('jExp').value};
+  const miss=[];if(!cons)miss.push('τσεκάρετε και τις τρεις δηλώσεις');if(meta.code.length<3)miss.push('συμπληρώστε τον προσωπικό κωδικό');if(/[Ͱ-Ͽἀ-῿]/.test(meta.code))miss.push('γράψτε τον κωδικό με λατινικούς χαρακτήρες, όπως στο ερωτηματολόγιο (π.χ. GMCJ10)');if(!meta.role)miss.push('επιλέξτε ιδιότητα');
+  if(miss.length){fb.className='fb no';fb.textContent='Για να συμμετέχετε: '+miss.join(', ')+'.';return}
+  RES.on=true;RES.decided=true;RES.meta=meta;store.set('res_on',true);store.set('res_decided',true);store.set('res_meta',meta);
+  LOG('session_start',Object.assign({ua_mobile:/Mobi/.test(navigator.userAgent),lang:navigator.language},meta));go('INTRO')};
+document.getElementById('jReset').onclick=e=>{e.preventDefault();const el=e.target;if(!el.dataset.arm){el.dataset.arm=1;el.textContent='πατήστε ξανά για επιβεβαίωση';return}
+  LOG('session_reset',{});if(RES.on&&CONFIG.research.endpoint&&RES.q.length&&navigator.sendBeacon)navigator.sendBeacon(CONFIG.research.endpoint,new Blob([JSON.stringify({kind:'events',study:CONFIG.research.study,version:CONFIG.research.version,events:RES.q.slice(0,200)})],{type:'text/plain;charset=utf-8'}));
+  RES.on=false;RES.q=[];RES.save=()=>{};Object.keys(localStorage).filter(k=>k.startsWith('htpiano_')).forEach(k=>localStorage.removeItem(k));location.reload()};
+document.getElementById('jNo').onclick=()=>{if(RES.on)LOG('withdraw_logging',{});RES.on=false;RES.decided=true;store.set('res_on',false);store.set('res_decided',true);go('INTRO')};
+document.getElementById('subBtn').onclick=()=>{const fb=document.getElementById('subFb');
+  if(!RES.on){fb.className='fb info';fb.innerHTML='Δεν έχετε δηλώσει συμμετοχή στην έρευνα.';return}
+  trackPhase();const snap=snapshot();LOG('submit',{n_checks:snap.n_checks_total});
+  if(!CONFIG.research.endpoint){fb.className='fb info';fb.textContent='Η αυτόματη αποστολή δεν έχει ρυθμιστεί. Κατεβάστε το αρχείο καταγραφής (.json) και στείλτε το στον/στην υπεύθυνο/η του workshop.';return}
+  fb.className='fb info';fb.textContent='Αποστολή…';
+  RES.post(snap).then(()=>{RES.flush();fb.className='fb ok';fb.textContent='Στάλθηκε. Ευχαριστούμε! Τώρα συμπληρώστε το POST ερωτηματολόγιο με τον ίδιο κωδικό ('+RES.meta.code+').'})
+    .catch(()=>{fb.className='fb no';fb.textContent='Δεν υπάρχει σύνδεση. Οι απαντήσεις έμειναν στη συσκευή· πατήστε ξανά αργότερα ή κατεβάστε το .json.'})};
+document.getElementById('jsonBtn').onclick=()=>{trackPhase();dl('piano_log_'+(RES.meta.code||'anon')+'_'+RES.sid+'.json',JSON.stringify({snapshot:snapshot(),events:RES.all},null,1),'application/json')};
+(function(){const u=window.KITE_POST_URL||'';if(/^https:\/\//.test(u)&&!/\/edit(\?|$)/.test(u)){const b=document.getElementById('postBtn');b.href=u;b.style.display='inline-block';b.onclick=()=>LOG('open_post',{})}})();
+function syncSubmit(){const on=!!RES.on;document.getElementById('subBtn').style.display=on?'':'none';document.getElementById('subResTxt').style.display=on?'':'none';document.getElementById('subNoRes').style.display=on?'none':''}
+['jYes','jNo'].forEach(id=>document.getElementById(id).addEventListener('click',syncSubmit));syncSubmit();
+go(RES.decided?store.get('phase','INTRO'):'JOIN');
+</script>
+</body>
+</html>
